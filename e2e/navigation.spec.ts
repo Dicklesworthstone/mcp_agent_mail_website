@@ -108,7 +108,9 @@ test.describe("Primary user journeys", () => {
     await page.locator("section.chapter#console").scrollIntoViewIfNeeded();
     await expect(page.locator("section.chapter#console")).toBeInViewport();
     await page.reload();
-    await page.waitForTimeout(1_000);
+    // The shell sets __amShell in the same effect, just before it decides whether to scroll, so
+    // once the flag is up the decision has been made.
+    await page.waitForFunction(() => (window as Window & { __amShell?: boolean }).__amShell === true);
     await expect(page.locator("section.chapter#console")).toBeInViewport();
     diagnostics.breadcrumb("Reload restored the place past the chapter");
   });

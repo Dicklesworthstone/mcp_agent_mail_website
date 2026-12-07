@@ -4,8 +4,15 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import ErrorBoundary from "@/components/error-boundary";
 
+/** The page the browser loaded this document at, and whether a client navigation has left it since. */
+let firstPath: string | null = null;
+let leftFirstPage = false;
+
 /**
  * The page's few behaviours, all on observers rather than scroll handlers:
+ * - a chapter's own page opens at its chapter on a fresh visit, while a reload or a history visit
+ *   keeps the place the browser restores;
+ * - chapter links stay in the page on the tour and point at the home page elsewhere;
  * - `.reveal` blocks rise into place the first time they come into view (the `js` class that
  *   arms them is set by an inline script in the layout, before the first paint);
  * - the header's ground fades in once the page has scrolled;
@@ -15,10 +22,6 @@ import ErrorBoundary from "@/components/error-boundary";
  *   when the window widens past it;
  * - `#main-content` takes focus when the skip link is followed.
  */
-/** The page the browser loaded this document at, and whether a client navigation has left it since. */
-let firstPath: string | null = null;
-let leftFirstPage = false;
-
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 

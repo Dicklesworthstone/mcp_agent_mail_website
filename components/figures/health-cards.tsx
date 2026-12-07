@@ -47,7 +47,7 @@ const toEngine = (x: Inputs) => ({
 });
 
 type Kind = "ack_discipline" | "reservation_discipline" | "contact_policy_compliance" | "response_time" | "activity_recency";
-/** The drill-down's labels for agent_health.rs's five signals. */
+/** Each signal's `label()` (agent_health.rs:33-39); the engine sends the kind, not the label. */
 const LABELS: Record<Kind, string> = {
   ack_discipline: "Ack discipline",
   reservation_discipline: "Reservation discipline",
@@ -141,7 +141,7 @@ async function gradeAll() {
         attention: grade === "C" || grade === "D" || grade === "F",
         metrics: c.metrics.map((m) => ({
           kind: m.kind,
-          label: LABELS[m.kind],
+          label: LABELS[m.kind] ?? m.kind,
           weight: m.weight_bp,
           available: m.available,
           score: m.raw_score,
@@ -168,8 +168,8 @@ function ladderAt(score: number): number {
 const gradeVar = (g: Grade) => `var(--g${g})`;
 
 export default async function HealthCards() {
-  const CARDS = await gradeAll();
-  const flagged = CARDS.filter((c) => c.card.attention).length;
+  const cards = await gradeAll();
+  const flagged = cards.filter((c) => c.card.attention).length;
   return (
     <Figure
       title="Health grades for a working swarm"
@@ -183,7 +183,7 @@ export default async function HealthCards() {
       }
     >
       <div className={s.root}>
-        <div className={s.ladder} role="img" aria-label={`Grade bands with ${CARDS.map((c) => `${c.name} ${c.card.grade} ${c.card.score}`).join(", ")}`}>
+        <div className={s.ladder} role="img" aria-label={`Grade bands with ${cards.map((c) => `${c.name} ${c.card.grade} ${c.card.score}`).join(", ")}`}>
           <div className={s.bands}>
             {BANDS.map((b) => (
               <span key={b.g} style={{ "--g": gradeVar(b.g) } as CSSProperties}>
@@ -198,7 +198,7 @@ export default async function HealthCards() {
               </span>
             ))}
           </div>
-          {CARDS.map((c, i) => (
+          {cards.map((c, i) => (
             <span
               key={c.name}
               className={`${s.pin} ${i % 2 === 0 ? s.up : s.down}`}
@@ -219,7 +219,7 @@ export default async function HealthCards() {
         </p>
 
         <div className={s.cards}>
-          {CARDS.map(({ name, program, colour, card }) => (
+          {cards.map(({ name, program, colour, card }) => (
             <article
               key={name}
               className={`${s.card} ${card.attention ? s.flag : ""}`}
