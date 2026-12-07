@@ -17,7 +17,7 @@ const addressing = [
   {
     icon: AtSign,
     title: "Across projects",
-    body: "Write to Name@project once two projects have an approved contact link. A product bus searches and summarizes threads across every linked repository.",
+    body: "Write to Name@project once two projects have an approved contact link. Switch on the product bus (WORKTREES_ENABLED) to search and summarize threads across every linked repository.",
   },
   {
     icon: Hash,

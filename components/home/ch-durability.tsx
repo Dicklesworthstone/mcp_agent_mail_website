@@ -74,7 +74,7 @@ export default function Durability() {
             A doctor that <em className="g">can undo its own work.</em>
           </>
         }
-        kicker={`am doctor knows ${c.failureModes} ways a mailbox can go wrong, across eleven subsystems. It looks before it touches anything, backs up every byte it changes, never deletes, and puts things back exactly with am doctor undo.`}
+        kicker={`am doctor knows ${c.failureModes} ways a mailbox can go wrong, across eleven subsystems. Its fixes look before they touch anything, back up every byte they change, never delete, and come back out exactly with am doctor undo.`}
       >
         <DoctorMap />
       </Section>

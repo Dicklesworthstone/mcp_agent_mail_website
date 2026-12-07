@@ -39,17 +39,17 @@ export default function GettingStartedPage() {
     {
       icon: Stethoscope,
       title: "am doctor check",
-      body: `Diagnoses ${c.failureModes} known failure modes across the database, the Git archive, the server process, client configs and the guard.`,
+      body: "Runs every mailbox check, across the database, the Git archive, the server process, client configs and the guard, and names the primary issue.",
     },
     {
       icon: LifeBuoy,
       title: "am doctor fix",
-      body: `Repairs ${c.autoFixable} of them by itself. Run it with --dry-run first to see every change it would make.`,
+      body: `Knows ${c.failureModes} failure modes (--list shows them) and repairs ${c.autoFixable} by itself with --only <id>. Add --dry-run to see every change first.`,
     },
     {
       icon: RotateCcw,
       title: "am doctor undo",
-      body: "Every fix backs up what it touches, byte for byte, so any run can be put back exactly.",
+      body: "A fix run with --only backs up what it touches, byte for byte, so the run can be put back exactly.",
     },
     {
       icon: Gauge,

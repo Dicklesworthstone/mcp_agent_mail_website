@@ -344,7 +344,7 @@ export const gettingStartedFaq: GettingStartedFaqItem[] = [
   {
     question: "What if something goes wrong?",
     answer:
-      "`am doctor check` diagnoses 65 known failure modes and `am doctor fix` repairs 27 of them automatically, backing up everything it changes; `am doctor undo` puts it back exactly.",
+      "`am doctor check` runs every mailbox check and names the primary issue. `am doctor fix --only <id>` repairs any of the 27 self-fixing failure modes (of 65 it knows), backing up everything it changes so `am doctor undo` can put it back exactly.",
   },
   {
     question: "Can this work across multiple repos/projects?",
@@ -1389,13 +1389,13 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Agent Mail",
     short: "Mail, file leases and air traffic control for coding agents",
-    long: `One Rust binary that gives coding agents names, threaded inboxes, file leases a Git hook enforces, and a searchable Git ledger of every message. It serves ${g.tools} MCP tools and ${g.resources} resources, a ${g.tuiScreens}-screen console, a web UI and the \`am\` CLI.`,
+    long: `A Rust server and CLI that give coding agents names, threaded inboxes, file leases a Git hook enforces, and a searchable Git ledger of every message. The \`am\` binary serves ${g.tools} MCP tools and ${g.resources} resources, a ${g.tuiScreens}-screen console, a web UI and the CLI, with \`mcp-agent-mail\` beside it for stdio clients.`,
     chapter: "coordination",
   },
   {
     term: "am doctor",
     short: "Diagnoses and repairs a mailbox",
-    long: `\`am doctor check\` looks for ${g.failureModes} known failure modes and \`am doctor fix\` repairs ${g.autoFixable} of them by itself. Every fix backs up what it touches, never deletes (it quarantines by renaming), and \`am doctor undo\` restores any run byte for byte.`,
+    long: `\`am doctor check\` runs every mailbox check, and \`am doctor fix --list\` runs the detectors for ${g.failureModes} known failure modes, ${g.autoFixable} of which can repair themselves. A fix run with \`--only <id>\` backs up what it touches, never deletes (it quarantines by renaming), and \`am doctor undo\` restores that run byte for byte.`,
     chapter: "durability",
   },
   {
@@ -1419,7 +1419,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Build slot",
     short: "A lease on build-heavy work",
-    long: "A named, time-limited advisory lease (`acquire_build_slot`, `renew_build_slot`, `release_build_slot`) that stops agents sharing one checkout from running heavy builds and test suites at once. `am am-run` and `am verify` hold one while their command runs.",
+    long: "A named, time-limited advisory lease (`acquire_build_slot`, `renew_build_slot`, `release_build_slot`) that stops agents sharing one checkout from running heavy builds and test suites at once, switched on with `WORKTREES_ENABLED`. `am verify` always runs its lane under one, and `am am-run` does once slots are on.",
     chapter: "leases",
   },
   {
@@ -1491,7 +1491,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "FrankenSQLite",
     short: "The SQLite engine the mailbox runs on",
-    long: "A Rust rewrite of SQLite, which Agent Mail uses for its live database through SQLModel on the Asupersync runtime. The files stay in the SQLite format, and canonical C SQLite is used only to cross-check during recovery.",
+    long: "A Rust rewrite of SQLite, which Agent Mail uses for its live mailbox database through SQLModel on the Asupersync runtime. The files stay in the SQLite format, and canonical C SQLite appears only at the edges: recovery cross-checks, ATC's telemetry sidecar and the search index of share exports.",
     chapter: "durability",
   },
   {
@@ -1521,7 +1521,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Importance",
     short: "low, normal, high or urgent",
-    long: "Every message carries one of four levels. Urgent unread mail has its own view (`resource://views/urgent-unread/{agent}`) and comes first in `am robot inbox`.",
+    long: "Every message carries one of four levels. Unread urgent and high mail comes first in `am robot inbox` and has its own view, `resource://views/urgent-unread/{agent}`.",
     chapter: "mail",
   },
   {
@@ -1563,19 +1563,19 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Pane identity",
     short: "One agent name per tmux pane",
-    long: "`resolve_pane_identity` reads a single identity file per tmux pane, shared by the Claude Code and NTM conventions and checked against the live tmux server, so an agent restarted in the same pane finds its name again. `cleanup_pane_identities` removes files for panes that are gone.",
+    long: "`resolve_pane_identity` reads one canonical identity file per tmux pane, falling back to the Claude Code and NTM locations, and checks it against the live tmux server, so an agent restarted in the same pane finds its name again. `cleanup_pane_identities` removes files for panes that are gone.",
     chapter: "coordination",
   },
   {
     term: "Pre-commit guard",
     short: "A Git hook that enforces reservations",
-    long: "Installed with `am guard install`, it refuses a commit that touches files another agent holds exclusively; your own leases and `.beads/**` never block. `--prepush` adds a pre-push check, and `AGENT_MAIL_GUARD_MODE=warn` turns refusals into warnings.",
+    long: "Installed with `am guard install`, it refuses a commit that touches files another agent holds exclusively; your own leases and `.beads/**` never block. Pre-push and post-commit hooks come with it by default (`--no-prepush` leaves them out), and `AGENT_MAIL_GUARD_MODE=warn` turns refusals into warnings.",
     chapter: "leases",
   },
   {
     term: "Product bus",
     short: "One view across linked repositories",
-    long: "A product groups several projects, so agents can search messages, read inboxes and summarize threads across all of them (`ensure_product`, `products_link` and the `*_product` tools).",
+    long: "A product groups several projects, so agents can search messages, read inboxes and summarize threads across all of them (`ensure_product`, `products_link` and the `*_product` tools). It is switched on with `WORKTREES_ENABLED`.",
     chapter: "mail",
   },
   {
@@ -1587,19 +1587,19 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Project mailbox",
     short: "Tell the whole project once",
-    long: "Address `project:<slug>` to reach every registered agent of a project with one message. It is stored once, each agent keeps its own read and acknowledgement state, and agents who join later are not handed the backlog.",
+    long: "Address `project:<slug>` to reach every other active agent of a project with one message; agents whose policy is `block_all` are skipped. It is stored once, each agent keeps its own read and acknowledgement state, and agents who join later are not handed the backlog.",
     chapter: "mail",
   },
   {
     term: "Registration proof gate",
     short: "Only signed agents may register",
-    long: "An opt-in check, off by default, that admits a new registration only with a proof signed by a configured trust anchor: an Ed25519 signature over a single-use, time-limited nonce. It fails closed.",
+    long: "An opt-in check, off by default, that admits a new registration only with a proof signed by a configured trust anchor: an Ed25519 signature over the registration and a single-use, time-limited nonce. It fails closed.",
     chapter: "coordination",
   },
   {
     term: "Retired agent",
     short: "An agent taken out of service, history kept",
-    long: "`retire_agent` stops an agent receiving new mail while keeping its history; `unretire_agent` brings it back and `deregister_agent` removes it. `am agents reap` retires agents that have gone idle.",
+    long: "`retire_agent` stops an agent receiving new mail while keeping its history, and `unretire_agent` brings it back; `deregister_agent` takes it off the roster for good, still keeping its messages. `am agents reap` retires agents that have gone idle.",
     chapter: "coordination",
   },
   {
@@ -1629,7 +1629,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Share bundle",
     short: "A mailbox packaged for someone else",
-    long: "`am share export` snapshots a mailbox, scrubs it with a preset and bundles it, optionally signed with Ed25519 and encrypted with age; `am share verify` checks every file against the manifest. `am share deploy` can publish a static, searchable copy.",
+    long: "`am share export` snapshots a mailbox, scrubs it with a preset and bundles it, optionally signed with Ed25519 and encrypted with age; `am share verify` checks every file against the manifest. `am share wizard` publishes a static, searchable copy, and `am share deploy` validates it and writes the hosting configs.",
     chapter: "console",
   },
   {
@@ -1659,7 +1659,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "TOON",
     short: "Robot mode's token-saving output format",
-    long: "The compact format `am robot` prints by default at a terminal, built to cost an agent few tokens to read. Piped output switches to JSON, and threads and messages can also come as Markdown.",
+    long: "The compact format `am robot` prints by default at a terminal, built to cost an agent few tokens to read. Piped output switches to JSON, and `am robot thread` and `am robot message` default to Markdown.",
     chapter: "console",
   },
   {

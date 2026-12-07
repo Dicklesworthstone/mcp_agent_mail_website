@@ -10,7 +10,7 @@ export default function Leases() {
     {
       icon: Hammer,
       title: "Build slots",
-      body: "Named, time-limited leases that queue heavy builds on a shared checkout, so ten agents don't all run cargo test at once.",
+      body: "Named, time-limited leases that queue heavy builds on a shared checkout, so ten agents don't all run cargo test at once. Switch them on with WORKTREES_ENABLED.",
     },
     {
       icon: Gauge,
@@ -20,7 +20,7 @@ export default function Leases() {
     {
       icon: ShieldCheck,
       title: "Signed admission receipts",
-      body: "The pre-push hook records each commit it admitted, so a lease taken later never blocks publishing work that was already cleared.",
+      body: "A post-commit hook records a signed receipt for each commit the guard admitted, so a lease taken later never blocks pushing work that was already cleared.",
     },
   ];
   return (
@@ -42,7 +42,7 @@ export default function Leases() {
         facts={[
           { value: 5, label: "tools to reserve, check, renew, release and reclaim" },
           { value: "1 h", label: "a typical lease, renewed while the work goes on" },
-          { value: 2, label: "Git hooks: pre-commit and pre-push" },
+          { value: 3, label: "Git hooks by default: pre-commit, post-commit and pre-push" },
           { value: "100k", label: "reservations in one consistent snapshot" },
         ]}
       />
