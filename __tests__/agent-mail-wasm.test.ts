@@ -21,6 +21,24 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
+/**
+ * Compiler-embedded paths that would leak a developer's machine: a home or temp directory with a
+ * user or build component after it. The runner also contains validator literals such as `/home/`
+ * and `/tmp`; those are policy data, not paths.
+ *
+ * The Unix home segment excludes whitespace. Win: the runner's validator prose ("/home/absolute
+ * Unix home path…file://") no longer reads as a path. Lose: a Unix home segment containing
+ * whitespace (`/Users/Jane Doe/`) is no longer caught; macOS account names and Linux user names
+ * cannot contain whitespace, so a toolchain path never has one. Both real leaks this gate has
+ * caught (`/Users/jemanuel/`, `/home/ubuntu/`) still match, as the regression test below proves.
+ * The temp and Windows patterns are unchanged; Windows profile folders may contain spaces.
+ */
+const DEV_PATH_PATTERNS = [
+  /(?:\/Users|\/home)\/[^/\0\s]{1,64}\//,
+  /\/(?:private\/)?tmp\/[^/\0]{1,64}\//,
+  /[A-Za-z]:\\Users\\[^\\\0]{1,64}\\/i,
+];
+
 describe("Agent Mail browser dashboard artifacts", () => {
   it("accepts the checked-in manifest and public demo pack", () => {
     const manifest = validateDashboardManifest(readJson(manifestPath));
@@ -167,12 +185,28 @@ describe("Agent Mail browser dashboard artifacts", () => {
     ];
     for (const relativePath of wasmArtifacts) {
       const raw = readFileSync(join(projectRoot, relativePath)).toString("latin1");
-      // Require a user/build-directory component after the root. The runner
-      // intentionally contains validator literals such as `/home/` and `/tmp`;
-      // those are policy data, not embedded compiler filesystem paths.
-      expect(/(?:\/Users|\/home)\/[^/\0]{1,64}\//.test(raw), relativePath).toBe(false);
-      expect(/\/(?:private\/)?tmp\/[^/\0]{1,64}\//.test(raw), relativePath).toBe(false);
-      expect(/[A-Za-z]:\\Users\\[^\\\0]{1,64}\\/i.test(raw), relativePath).toBe(false);
+      for (const pattern of DEV_PATH_PATTERNS) {
+        expect(pattern.test(raw), `${relativePath} ${pattern}`).toBe(false);
+      }
+    }
+  });
+
+  it("dev-path gate still catches real leaked paths and ignores the runner's validator prose", () => {
+    const leaks = [
+      // The two leaks in the binaries this site shipped before the artifact refresh.
+      "\0/Users/jemanuel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/de/mod.rs\0",
+      "\0/home/ubuntu/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs\0",
+      "\0/private/tmp/mcp-agent-mail-integrate.MnkN8u/target/release/build.rs\0",
+      "\0C:\\Users\\Jane Doe\\.cargo\\registry\\src\\lib.rs\0",
+    ];
+    for (const leak of leaks) {
+      expect(DEV_PATH_PATTERNS.some((pattern) => pattern.test(leak)), leak).toBe(true);
+    }
+    // The refreshed runner's privacy validator carries these literals back to back in its data
+    // section. They are policy text, not a compiler path.
+    const validatorProse = "/home/absolute Unix home pathc:\\users\\absolute Windows home pathfile://";
+    for (const pattern of DEV_PATH_PATTERNS) {
+      expect(pattern.test(validatorProse), String(pattern)).toBe(false);
     }
   });
 });
@@ -343,10 +377,48 @@ describe("AgentMailTerminal lifecycle", () => {
     expect(dashboardRendererDpr(1_280, 640, 3)).toBe(2);
     expect(dashboardRendererDpr(1_280, 640, 0.75)).toBe(0.75);
     expect(dashboardRendererDpr(Number.NaN, Number.POSITIVE_INFINITY, Number.NaN)).toBe(1);
-    expect(dashboardEffectiveZoom(userZoom, 1_280, 640)).toBe(userZoom);
-    expect(dashboardEffectiveZoom(userZoom, 2_560, 1_440)).toBe(userZoom);
     expect(dashboardEffectiveZoom(Number.NaN, Number.POSITIVE_INFINITY, Number.NaN))
       .toBe(userZoom);
+  });
+
+  it("fits the dashboard's full KPI strip in its band, and keeps zoom monotonic", async () => {
+    const { dashboardEffectiveZoom } = await import("@/components/agent-mail-terminal");
+    // 8 px cells at zoom 1; the KPI strip shows values from 180 columns.
+    const columnsAt = (width: number, zoom: number) => width / (8 * zoom);
+
+    // Well under 180 native columns: native density and the dashboard's compact layout. (Where
+    // the fit band starts is a tuning knob, KPI_FIT_MIN_SCALE, and deliberately not pinned here.)
+    expect(dashboardEffectiveZoom(1, 390, 195)).toBe(1);
+    expect(dashboardEffectiveZoom(1, 900, 450)).toBe(1);
+
+    // 144 to 179 native columns: the cells shrink just enough for the full strip. The renderer
+    // rounds each cell to whole device pixels, so the fit may aim a few columns past 180.
+    for (const width of [1_152, 1_280, 1_439]) {
+      const zoom = dashboardEffectiveZoom(1, width, width / 2);
+      expect(zoom, `${width}px`).toBeLessThan(1);
+      expect(zoom, `${width}px`).toBeGreaterThanOrEqual(0.6);
+      expect(columnsAt(width, zoom), `${width}px`).toBeGreaterThanOrEqual(180);
+      expect(columnsAt(width, zoom), `${width}px`).toBeLessThanOrEqual(200);
+    }
+
+    // 180 columns and wider: unchanged, up to the large-viewport cap.
+    expect(dashboardEffectiveZoom(1, 1_440, 720)).toBe(1);
+    expect(dashboardEffectiveZoom(1, 2_560, 1_440)).toBe(1);
+
+    // The reader's zoom scales from the fitted density: outside the band it is exactly as chosen,
+    // and inside it zooming out always shows more columns and zooming in fewer (the hero's zoom
+    // controls rely on that), in the same proportion as the zoom itself.
+    expect(dashboardEffectiveZoom(1.1, 900, 450)).toBe(1.1);
+    expect(dashboardEffectiveZoom(0.9, 1_440, 720)).toBe(0.9);
+    for (const width of [1_152, 1_280, 1_439]) {
+      const base = dashboardEffectiveZoom(1, width, width / 2);
+      const out = dashboardEffectiveZoom(0.9, width, width / 2);
+      const inn = dashboardEffectiveZoom(1.1, width, width / 2);
+      expect(columnsAt(width, out), `${width}px at 90%`).toBeGreaterThan(columnsAt(width, base));
+      expect(columnsAt(width, inn), `${width}px at 110%`).toBeLessThan(columnsAt(width, base));
+      expect(out / base).toBeCloseTo(0.9, 10);
+      expect(inn / base).toBeCloseTo(1.1, 10);
+    }
   });
 
   it("keeps a newer in-flight artifact load when an older reset load rejects", async () => {
@@ -1822,6 +1894,18 @@ describe("HeroMedia dashboard controls", () => {
 
       await act(async () => {
         rejectArtifacts(new Error("verified artifact failed"));
+        await flushMicrotasks();
+      });
+      // HeroMedia holds the terminal back until its stage comes near the view: the early download
+      // failed, but the terminal has not started, so it has nothing to retry yet.
+      expect(screen.queryByRole("button", { name: "Retry interactive dashboard" })).toBeNull();
+      await act(async () => {
+        for (const observer of TestIntersectionObserver.instances) {
+          observer.callback(
+            [{ isIntersecting: true } as IntersectionObserverEntry],
+            observer as unknown as IntersectionObserver,
+          );
+        }
         await flushMicrotasks();
       });
       expect(screen.getByRole("button", { name: "Retry interactive dashboard" })).toBeVisible();
