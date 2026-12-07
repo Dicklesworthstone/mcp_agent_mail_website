@@ -4,253 +4,24 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSPro
 import { Figure } from "@/components/home/figure";
 import s from "./reservation-map.module.css";
 
+import { AGENTS, GLOBS, LEASES, ROWS, type AgentName, type Lease, type OverlapTable } from "./reservation-map-data";
+
 /*
- * Leases on the Agent Mail repository itself, and a claim the reader can try against them. The
- * answer comes from a line-for-line port of the server's overlap rule
- * (crates/mcp-agent-mail-core/src/pattern_overlap.rs, `CompiledPattern::overlaps`) and its grant
- * filter (crates/mcp-agent-mail-tools/src/reservations.rs:2645-2676): other agents' active leases
- * only; an exclusive claim meets every one of them, a shared claim only the exclusive ones.
+ * Leases on the Agent Mail repository itself, and a claim the reader can try against them. Which
+ * patterns overlap is the server's own rule (crates/mcp-agent-mail-core/src/pattern_overlap.rs),
+ * compiled to WebAssembly and asked while the page is prerendered (reservation-map-overlaps.ts);
+ * this file applies the tool's grant filter (crates/mcp-agent-mail-tools/src/reservations.rs:
+ * 2645-2676) to those answers: other agents' active leases only; an exclusive claim meets every
+ * one of them, a shared claim only the exclusive ones.
  */
 
-// <overlap> ---------------------------------------------------------------------------------------
-// Port of pattern_overlap.rs at mcp_agent_mail_rust e9041874. Linux case rules (case-sensitive).
-
-type Seg = { k: "lit"; v: string } | { k: "glob"; raw: string; re: RegExp } | { k: "rec" };
-
-interface Compiled {
-  norm: string;
-  re: RegExp | null;
-  isGlob: boolean;
-  first: string | null;
-  segs: Seg[];
-  complete: boolean;
-}
-
-/** pattern_overlap.rs:105 `normalize_pattern`: trim, split on / or \, drop "" and ".", resolve "..". */
-function normalizePattern(p: string): string {
-  const parts: string[] = [];
-  for (const c of p.trim().split(/[/\\]/)) {
-    if (c === "" || c === ".") continue;
-    if (c === "..") {
-      parts.pop();
-      continue;
-    }
-    parts.push(c);
-  }
-  return parts.join("/");
-}
-
-/** pattern_overlap.rs:320 `has_glob_meta`. */
-function hasGlobMeta(x: string): boolean {
-  return /[*?[{]/.test(x);
-}
-
-const SPECIAL = /[.+^$()|\\/]/;
-
-/** One path component of a glob, as globset reads it with `literal_separator(true)`. */
-function componentSource(c: string): string | null {
-  let out = "";
-  for (let i = 0; i < c.length; i++) {
-    const ch = c[i]!;
-    if (ch === "*") {
-      out += "[^/]*";
-    } else if (ch === "?") {
-      out += "[^/]";
-    } else if (ch === "[") {
-      const close = c.indexOf("]", i + 2);
-      if (close < 0) return null;
-      let body = c.slice(i + 1, close);
-      if (body.startsWith("!")) body = "^" + body.slice(1);
-      out += "[" + body.replace(/\\/g, "\\\\") + "]";
-      i = close;
-    } else if (ch === "{") {
-      const close = c.indexOf("}", i);
-      if (close < 0) return null;
-      const alts = c.slice(i + 1, close).split(",").map(componentSource);
-      if (alts.some((a) => a === null)) return null;
-      out += "(?:" + alts.join("|") + ")";
-      i = close;
-    } else if (ch === "]" || ch === "}") {
-      return null;
-    } else {
-      out += SPECIAL.test(ch) ? "\\" + ch : ch;
-    }
-  }
-  return out;
-}
-
-/** A whole glob as a matcher: `**` as a full component crosses directories, `*` and `?` never do. */
-function globMatcher(glob: string): RegExp | null {
-  const comps = glob.split("/");
-  const n = comps.length;
-  if (n === 1 && comps[0] === "**") return /^.*$/;
-  let src = "";
-  for (let i = 0; i < n; i++) {
-    const c = comps[i]!;
-    if (c === "**") {
-      if (i === 0) src += "(?:.*/)?";
-      else if (i === n - 1) src += "/.*";
-      else src += "/(?:.*/)?";
-      continue;
-    }
-    const piece = componentSource(c);
-    if (piece === null) return null;
-    const afterLeadingRecursive = i > 0 && comps[i - 1] === "**";
-    src += (i === 0 || afterLeadingRecursive ? "" : "/") + piece;
-  }
-  try {
-    return new RegExp("^" + src + "$");
-  } catch {
-    return null;
-  }
-}
-
-/** pattern_overlap.rs:404 `CompiledPattern::new`. */
-function compilePattern(raw: string): Compiled {
-  const norm = normalizePattern(raw);
-  const isGlob = hasGlobMeta(norm);
-  const firstSeg = norm.split("/")[0]!;
-  const first = firstSeg === "" || hasGlobMeta(firstSeg) ? null : firstSeg;
-  let complete = true;
-  const segs: Seg[] = norm.split("/").map((c): Seg => {
-    if (c === "**") return { k: "rec" };
-    if (hasGlobMeta(c)) {
-      const re = globMatcher(c);
-      if (re) return { k: "glob", raw: c, re };
-      complete = false;
-      return { k: "lit", v: c };
-    }
-    return { k: "lit", v: c };
-  });
-  return { norm, re: isGlob ? globMatcher(norm) : null, isGlob, first, segs, complete };
-}
-
-/** pattern_overlap.rs:334 `is_directory_prefix`. */
+/** pattern_overlap.rs:334 `is_directory_prefix`: used here only to shade folders in the tree. */
 function isDirectoryPrefix(prefix: string, full: string): boolean {
   if (prefix === "") return true;
   return full.startsWith(prefix) && full[prefix.length] === "/";
 }
 
-/** pattern_overlap.rs:232 `sequence_patterns_overlap`: one suffix row of the intersection DP. */
-function sequenceOverlap<T>(left: T[], right: T[], isRepeat: (t: T) => boolean, compatible: (a: T, b: T) => boolean): boolean {
-  let l0 = 0;
-  let r0 = 0;
-  let l1 = left.length;
-  let r1 = right.length;
-  while (l0 < l1 && r0 < r1) {
-    const a = left[l0]!;
-    const b = right[r0]!;
-    if (isRepeat(a) || isRepeat(b)) break;
-    if (!compatible(a, b)) return false;
-    l0++;
-    r0++;
-  }
-  while (l0 < l1 && r0 < r1) {
-    const a = left[l1 - 1]!;
-    const b = right[r1 - 1]!;
-    if (isRepeat(a) || isRepeat(b)) break;
-    if (!compatible(a, b)) return false;
-    l1--;
-    r1--;
-  }
-  const L = left.slice(l0, l1);
-  const R = right.slice(r0, r1);
-  if (L.length === 0) return R.every(isRepeat);
-  if (R.length === 0) return L.every(isRepeat);
-  if (L.every(isRepeat) || R.every(isRepeat)) return true;
-  const [rows, cols] = L.length >= R.length ? [L, R] : [R, L];
-  const end = cols.length;
-  const row: boolean[] = new Array<boolean>(end + 1).fill(false);
-  row[end] = true;
-  for (let j = end - 1; j >= 0; j--) row[j] = isRepeat(cols[j]!) && row[j + 1]!;
-  for (let i = rows.length - 1; i >= 0; i--) {
-    const a = rows[i]!;
-    const repeats = isRepeat(a);
-    let diagonal: boolean = row[end]!;
-    row[end] = repeats && diagonal;
-    for (let j = end - 1; j >= 0; j--) {
-      const b = cols[j]!;
-      const below = row[j]!;
-      row[j] = repeats || isRepeat(b) ? below || row[j + 1]! : diagonal && compatible(a, b);
-      diagonal = below;
-    }
-  }
-  return row[0]!;
-}
-
-type Tok = { k: "ch"; c: string } | { k: "any1" } | { k: "anyN" };
-
-/** pattern_overlap.rs:207 `parse_simple_glob_tokens`: classes and alternation are not "simple". */
-function simpleTokens(seg: string): Tok[] | null {
-  const out: Tok[] = [];
-  for (const ch of seg) {
-    if (ch === "*") {
-      if (out[out.length - 1]?.k !== "anyN") out.push({ k: "anyN" });
-    } else if (ch === "?") out.push({ k: "any1" });
-    else if (ch === "[" || ch === "]" || ch === "{" || ch === "}") return null;
-    else out.push({ k: "ch", c: ch });
-  }
-  return out;
-}
-
-/** pattern_overlap.rs:312: two one-segment globs share a name; anything not simple counts as overlap. */
-function simpleGlobsOverlap(a: string, b: string): boolean {
-  const ta = simpleTokens(a);
-  const tb = simpleTokens(b);
-  if (!ta || !tb) return true;
-  return sequenceOverlap(
-    ta,
-    tb,
-    (t) => t.k === "anyN",
-    (x, y) => (x.k === "ch" && y.k === "ch" ? x.c === y.c : true),
-  );
-}
-
-/** pattern_overlap.rs:166 `PatternSegment::overlaps`. */
-function segmentsOverlap(x: Seg, y: Seg): boolean {
-  if (x.k === "lit" && y.k === "lit") return x.v === y.v;
-  if (x.k === "glob" && y.k === "lit") return x.re.test(y.v);
-  if (x.k === "lit" && y.k === "glob") return y.re.test(x.v);
-  if (x.k === "glob" && y.k === "glob") return simpleGlobsOverlap(x.raw, y.raw);
-  return true;
-}
-
-/** pattern_overlap.rs:566 `CompiledPattern::overlaps` (conservative for undecomposable globs). */
-function patternsOverlap(a: Compiled, b: Compiled): boolean {
-  if (a.norm === b.norm) return true;
-  if (!a.isGlob && isDirectoryPrefix(a.norm, b.norm)) return true;
-  if (!b.isGlob && isDirectoryPrefix(b.norm, a.norm)) return true;
-  if (a.re && (!b.isGlob || b.re) && a.re.test(b.norm)) return true;
-  if (b.re && (!a.isGlob || a.re) && b.re.test(a.norm)) return true;
-  if ((a.isGlob && !a.re) || (b.isGlob && !b.re)) return false;
-  if (a.first !== null && b.first !== null && a.first !== b.first) return false;
-  if (!a.complete || !b.complete) return true;
-  return sequenceOverlap(a.segs, b.segs, (g) => g.k === "rec", segmentsOverlap);
-}
-// </overlap> --------------------------------------------------------------------------------------
-
-type AgentName = "PurpleBear" | "GreenCastle" | "BlueLake" | "RedStone" | "GoldFox";
-
-const AGENTS: { name: AgentName; colour: string; id: number }[] = [
-  { name: "PurpleBear", colour: "var(--a-purple)", id: 5 },
-  { name: "GreenCastle", colour: "var(--a-green)", id: 1 },
-  { name: "BlueLake", colour: "var(--a-blue)", id: 2 },
-  { name: "RedStone", colour: "var(--a-red)", id: 3 },
-  { name: "GoldFox", colour: "var(--a-gold)", id: 4 },
-];
 const agentOf = (n: AgentName) => AGENTS.find((a) => a.name === n)!;
-
-interface Lease {
-  id: number;
-  agent: AgentName;
-  pattern: string;
-  exclusive: boolean;
-  /** A Beads issue in mcp_agent_mail_rust/.beads/issues.jsonl, open or in progress on 2026-12-07. */
-  reason: string;
-  ttl: number;
-  /** Seconds left when the figure starts. */
-  left: number;
-}
 
 /** The clock the figure starts from; leases and grants are stamped against it. */
 const START = Date.UTC(2026, 11, 7, 14, 5, 0);
@@ -261,78 +32,20 @@ const RENEW_S = 1800;
 /** A holder renews once its lease has this many seconds left. */
 const RENEW_AT_S = 90;
 
-const LEASES: Lease[] = [
-  { id: 4102, agent: "GreenCastle", pattern: "crates/mcp-agent-mail-db/src/**", exclusive: true, reason: "br-mmnyj", ttl: 3600, left: 38 * 60 },
-  { id: 4107, agent: "BlueLake", pattern: "crates/mcp-agent-mail-tools/src/messaging.rs", exclusive: true, reason: "br-amhym", ttl: 1800, left: 9 * 60 },
-  { id: 4111, agent: "RedStone", pattern: "docs/**", exclusive: false, reason: "br-kp1in", ttl: 7200, left: 85 * 60 },
-  { id: 4115, agent: "GoldFox", pattern: "crates/mcp-agent-mail-storage/src/**", exclusive: true, reason: "br-8j6cb", ttl: 3600, left: 22 * 60 },
-];
-
-/** Paths from `git ls-tree -r --name-only HEAD` in mcp_agent_mail_rust, trimmed to the ones in play. */
-const ROWS: { path: string; label: string; depth: number; dir: boolean }[] = (
-  [
-    ["crates", "crates/", 0, true],
-    ["crates/mcp-agent-mail-core/src", "mcp-agent-mail-core/src/", 1, true],
-    ["crates/mcp-agent-mail-core/src/config.rs", "config.rs", 2],
-    ["crates/mcp-agent-mail-core/src/lib.rs", "lib.rs", 2],
-    ["crates/mcp-agent-mail-core/src/pattern_overlap.rs", "pattern_overlap.rs", 2],
-    ["crates/mcp-agent-mail-db/src", "mcp-agent-mail-db/src/", 1, true],
-    ["crates/mcp-agent-mail-db/src/coalesce.rs", "coalesce.rs", 2],
-    ["crates/mcp-agent-mail-db/src/lib.rs", "lib.rs", 2],
-    ["crates/mcp-agent-mail-db/src/queries.rs", "queries.rs", 2],
-    ["crates/mcp-agent-mail-db/src/schema.rs", "schema.rs", 2],
-    ["crates/mcp-agent-mail-guard/src", "mcp-agent-mail-guard/src/", 1, true],
-    ["crates/mcp-agent-mail-guard/src/lib.rs", "lib.rs", 2],
-    ["crates/mcp-agent-mail-storage/src", "mcp-agent-mail-storage/src/", 1, true],
-    ["crates/mcp-agent-mail-storage/src/lib.rs", "lib.rs", 2],
-    ["crates/mcp-agent-mail-storage/src/recovery.rs", "recovery.rs", 2],
-    ["crates/mcp-agent-mail-tools/src", "mcp-agent-mail-tools/src/", 1, true],
-    ["crates/mcp-agent-mail-tools/src/build_slots.rs", "build_slots.rs", 2],
-    ["crates/mcp-agent-mail-tools/src/lib.rs", "lib.rs", 2],
-    ["crates/mcp-agent-mail-tools/src/messaging.rs", "messaging.rs", 2],
-    ["crates/mcp-agent-mail-tools/src/reservations.rs", "reservations.rs", 2],
-    ["docs", "docs/", 0, true],
-    ["docs/DEVELOPER_GUIDE.md", "DEVELOPER_GUIDE.md", 1],
-    ["docs/OPERATOR_RUNBOOK.md", "OPERATOR_RUNBOOK.md", 1],
-    ["docs/RECOVERY_RUNBOOK.md", "RECOVERY_RUNBOOK.md", 1],
-    ["tests/e2e", "tests/e2e/", 0, true],
-    ["tests/e2e/test_crash_restart.sh", "test_crash_restart.sh", 1],
-    ["tests/e2e/test_guard.sh", "test_guard.sh", 1],
-    ["tests/e2e/test_tools_reservations.sh", "test_tools_reservations.sh", 1],
-    ["AGENTS.md", "AGENTS.md", 0],
-    ["Cargo.toml", "Cargo.toml", 0],
-    ["README.md", "README.md", 0],
-  ] as [string, string, number, boolean?][]
-).map(([path, label, depth, dir]) => ({ path, label, depth, dir: Boolean(dir) }));
-
-/** The claims on offer: each one shows a different side of the rule. */
-const GLOBS = [
-  "crates/mcp-agent-mail-db/src/queries.rs",
-  "crates/mcp-agent-mail-tools/src/**",
-  "docs/OPERATOR_RUNBOOK.md",
-  "crates/**/src/lib.rs",
-  "crates/mcp-agent-mail-core/src/lib.rs",
-  "tests/e2e/*.sh",
-];
 const CLAIM_TTL = 3600;
 const CLAIM_REASON = "br-gh368";
 
-const compiled = new Map<string, Compiled>();
-function cp(p: string): Compiled {
-  let c = compiled.get(p);
-  if (!c) {
-    c = compilePattern(p);
-    compiled.set(p, c);
-  }
-  return c;
+/** Whether two of the scene's patterns overlap, by the engine's answer (pattern_overlap.rs). */
+function meets(t: OverlapTable, pattern: string, other: string): boolean {
+  return t.meets[pattern]?.includes(other) ?? false;
 }
 
 /** Whether a tree row sits under a pattern: files by the overlap rule, folders when the pattern takes the whole folder. */
-function covers(pattern: string, row: { path: string; dir: boolean }): boolean {
-  if (!row.dir) return patternsOverlap(cp(pattern), cp(row.path));
-  const c = cp(pattern);
+function covers(t: OverlapTable, pattern: string, row: { path: string; dir: boolean }): boolean {
+  if (!row.dir) return meets(t, pattern, row.path);
+  const c = t.info[pattern]!;
   if (c.norm === "**" || c.norm === row.path || c.norm === row.path + "/**") return true;
-  if (!c.isGlob) return isDirectoryPrefix(c.norm, row.path);
+  if (!c.glob) return isDirectoryPrefix(c.norm, row.path);
   return c.norm.endsWith("/**") && isDirectoryPrefix(c.norm.slice(0, -3), row.path);
 }
 
@@ -405,27 +118,27 @@ interface Answer {
   sharedPassed: Lease[];
 }
 
-function witness(a: string, b: string): string | undefined {
-  return ROWS.find((r) => !r.dir && covers(a, r) && covers(b, r))?.path;
+function witness(t: OverlapTable, a: string, b: string): string | undefined {
+  return ROWS.find((r) => !r.dir && covers(t, a, r) && covers(t, b, r))?.path;
 }
 
 /** What the server answers for one claim: reservations.rs:2645-2722 over the standing leases. */
-function decide(agent: AgentName, path: string, exclusive: boolean, expires: number[], now: number): Answer {
-  const req = cp(path);
+function decide(t: OverlapTable, agent: AgentName, path: string, exclusive: boolean, expires: number[], now: number): Answer {
+  const reqGlob = t.info[path]!.glob;
   const holders: Holder[] = [];
   const own: Lease[] = [];
   const sharedPassed: Lease[] = [];
   LEASES.forEach((lease, index) => {
     if (expires[index]! <= now) return;
-    const held = cp(lease.pattern);
-    if (!patternsOverlap(held, req)) return;
+    if (!meets(t, lease.pattern, path)) return;
     if (lease.agent === agent) return void own.push(lease);
     if (!exclusive && !lease.exclusive) return void sharedPassed.push(lease);
+    const heldGlob = t.info[lease.pattern]!.glob;
     let why: string;
-    if (held.isGlob && !req.isGlob) why = `The path falls inside ${lease.agent}'s glob.`;
-    else if (!held.isGlob && req.isGlob) why = `Your glob covers ${lease.agent}'s file.`;
+    if (heldGlob && !reqGlob) why = `The path falls inside ${lease.agent}'s glob.`;
+    else if (!heldGlob && reqGlob) why = `Your glob covers ${lease.agent}'s file.`;
     else {
-      const w = witness(lease.pattern, path);
+      const w = witness(t, lease.pattern, path);
       why = w ? `Both patterns match ${w}.` : "The two patterns share paths.";
     }
     holders.push({ lease, index, why });
@@ -441,7 +154,8 @@ function Key({ k }: { k: string }) {
   return <span className="k">&quot;{k}&quot;</span>;
 }
 
-export default function ReservationMap() {
+/** `table` is the engine's overlap answers for this scene (reservationOverlaps, at build time). */
+export default function ReservationMap({ table }: { table: OverlapTable }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const running = useRunning(rootRef);
   const [clock, setClock] = useState<Clock>(initialClock);
@@ -468,14 +182,17 @@ export default function ReservationMap() {
     return () => window.clearInterval(t);
   }, [running]);
 
-  const answer = useMemo(() => decide(agent, glob, exclusive, clock.expires, clock.now), [agent, glob, exclusive, clock]);
+  const answer = useMemo(
+    () => decide(table, agent, glob, exclusive, clock.expires, clock.now),
+    [table, agent, glob, exclusive, clock],
+  );
   const granted = answer.holders.length === 0;
   const claimant = agentOf(agent);
   const conflictIdx = new Set(answer.holders.map((h) => h.index));
 
   const rows = ROWS.map((row) => {
-    const leaseIdx = LEASES.findIndex((l) => covers(l.pattern, row));
-    const claimed = covers(glob, row);
+    const leaseIdx = LEASES.findIndex((l) => covers(table, l.pattern, row));
+    const claimed = covers(table, glob, row);
     const clash = claimed && leaseIdx >= 0 && conflictIdx.has(leaseIdx);
     return { row, leaseIdx, claimed, clash };
   });
@@ -493,8 +210,8 @@ export default function ReservationMap() {
       live
       foot={
         <>
-          Paths from the mcp_agent_mail_rust tree at e9041874; each reason is a Beads issue open in that repository. The
-          answer is the server&apos;s overlap rule from pattern_overlap.rs, ported line for line.
+          Paths from the mcp_agent_mail_rust tree at e9041874; each reason is a Beads issue open in that repository.
+          Which patterns overlap is decided by the server&apos;s own pattern_overlap.rs, compiled to WebAssembly.
         </>
       }
     >

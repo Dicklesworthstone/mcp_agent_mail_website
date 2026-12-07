@@ -2,10 +2,12 @@ import { Gauge, Hammer, ShieldCheck } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
 import LeasesArt from "@/components/art/leases-art";
 import ReservationMap from "@/components/figures/reservation-map";
+import { reservationOverlaps } from "@/components/figures/reservation-map-overlaps";
 import GuardFigure from "@/components/figures/guard";
 import { facts } from "@/lib/facts";
 
-export default function Leases() {
+export default async function Leases() {
+  const overlaps = await reservationOverlaps();
   const c = facts.counts;
   const slots = [
     {
@@ -70,7 +72,7 @@ export default function Leases() {
           </>,
         ]}
       >
-        <ReservationMap />
+        <ReservationMap table={overlaps} />
       </Section>
       <Section
         split
