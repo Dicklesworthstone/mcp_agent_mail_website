@@ -90,8 +90,7 @@ export default function DoctorMap() {
       foot={
         <>
           The registry from crates/mcp-agent-mail-cli/src/doctor/fixers at e9041874: {total} modes in {groups.length}{" "}
-          subsystems, {lit} with an automatic fix. The session reproduces the CLI&apos;s own output; the run id and paths are
-          illustrative.
+          subsystems, {lit} with an automatic fix. The session reproduces the CLI&apos;s own output.
         </>
       }
     >

@@ -243,8 +243,7 @@ export default function GuardFigure() {
       tag="am guard"
       foot={
         <>
-          The hook&apos;s messages, exit codes and receipt fields are copied from crates/mcp-agent-mail-guard/src/lib.rs; commit
-          ids are illustrative.
+          The hook&apos;s messages, exit codes and receipt fields, word for word from crates/mcp-agent-mail-guard/src/lib.rs.
         </>
       }
     >

@@ -56,6 +56,9 @@ const dur = (us: number) => {
 /* ---------- The site's colours (app/globals.css) ---------- */
 
 const INK = "#05080d";
+/** The live lab's cards (components/home/lab.tsx), each running Agent Mail's Rust in the browser. */
+const LIVE_DEMOS = [...readFileSync(join(root, "components/home/lab.tsx"), "utf8").matchAll(/^ {10}<[A-Z]\w+ \/>$/gm)].length;
+if (LIVE_DEMOS < 1) throw Error("no cards found in components/home/lab.tsx; the home card counts them by their <Card /> lines");
 /** Agents keep one colour everywhere they appear (--a-*). */
 const AGENT: Record<string, string> = {
   GreenCastle: "#5fd38d",
@@ -827,14 +830,14 @@ function cards(): Card[] {
       sub: "Claude Code, Codex, Gemini and any MCP client share one codebase <b>without stepping on each other.</b>",
       pills: [
         [String(c.tools), "MCP tools"],
-        [String(c.tuiScreens), "TUI screens"],
         [String(c.clients), "coding agents"],
+        [String(LIVE_DEMOS), "live demos of its Rust"],
       ],
       colour: "#3ccbe6",
       art: artSwarm(),
       gradient: true,
       width: 560,
-      alt: `MCP Agent Mail: “Mail for your coding agents.” Six coding agents in their own colours sit around one Agent Mail server, each holding a lease on one crate of the Rust repository, with mail in flight between them. ${c.tools} MCP tools, ${c.tuiScreens} TUI screens, ${c.clients} coding agents.`,
+      alt: `MCP Agent Mail: “Mail for your coding agents.” Six coding agents in their own colours sit around one Agent Mail server, each holding a lease on one crate of the Rust repository, with mail in flight between them. ${c.tools} MCP tools, ${c.clients} coding agents, and ${LIVE_DEMOS} live demos running Agent Mail's own Rust in the browser.`,
     },
     ch(
       "coordination",

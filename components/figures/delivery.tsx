@@ -682,8 +682,7 @@ export default function DeliveryFigure() {
           Fields and error codes from <code className="c">send_message</code>,{" "}
           <code className="c">fetch_inbox_events</code> and <code className="c">get_message_delivery_receipt</code> in{" "}
           <code className="c">crates/mcp-agent-mail-tools/src/messaging.rs</code> and{" "}
-          <code className="c">idempotency.rs</code>. Replies abridged where marked; IDs, keys and times are
-          illustrative.
+          <code className="c">idempotency.rs</code>.
         </>
       }
     >

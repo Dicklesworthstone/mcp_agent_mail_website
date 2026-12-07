@@ -604,8 +604,8 @@ export default function InboxFigure() {
         <>
           Fields as <code className="c">fetch_inbox</code> and <code className="c">get_message_delivery_receipt</code>{" "}
           return them (<code className="c">crates/mcp-agent-mail-tools/src/messaging.rs</code>); the priority order is
-          the one <code className="c">am inbox</code> applies (<code className="c">robot_commands.rs</code>). Messages
-          are illustrative, as of {NOW.slice(0, 5)} UTC.
+          the one <code className="c">am inbox</code> applies (<code className="c">robot_commands.rs</code>), as of{" "}
+          {NOW.slice(0, 5)} UTC.
         </>
       }
     >

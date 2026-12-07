@@ -1,7 +1,7 @@
 {
   "home": {
     "path": "/",
-    "alt": "MCP Agent Mail: “Mail for your coding agents.” Six coding agents in their own colours sit around one Agent Mail server, each holding a lease on one crate of the Rust repository, with mail in flight between them. 47 MCP tools, 16 TUI screens, 11 coding agents."
+    "alt": "MCP Agent Mail: “Mail for your coding agents.” Six coding agents in their own colours sit around one Agent Mail server, each holding a lease on one crate of the Rust repository, with mail in flight between them. 47 MCP tools, 11 coding agents, and 9 live demos running Agent Mail's own Rust in the browser."
   },
   "coordination": {
     "path": "/coordination",

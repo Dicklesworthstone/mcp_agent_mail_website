@@ -1,0 +1,227 @@
+.wrap {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dots {
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.orbit {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-dasharray: 2 6;
+}
+.spoke {
+  stroke: color-mix(in srgb, var(--c) 35%, transparent);
+  stroke-width: 1;
+}
+
+.mail {
+  offset-path: var(--route);
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  opacity: 0;
+}
+.mail rect {
+  fill: color-mix(in srgb, var(--c) 28%, #05080d);
+  stroke: var(--c);
+  stroke-width: 1.2;
+}
+.mail path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mail {
+    animation: fly var(--dur) var(--delay) cubic-bezier(0.45, 0, 0.3, 1) infinite;
+  }
+  .ringPulse {
+    animation: pulse 3.2s ease-out infinite;
+  }
+  .claim {
+    animation: claim 7s 1s ease-in-out infinite;
+  }
+  .refused {
+    animation: refused 7s 1s ease-in-out infinite;
+  }
+  .halo {
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* A still frame: two letters mid-flight. */
+  .mail:nth-child(odd) {
+    opacity: 1;
+    offset-distance: 30%;
+  }
+  .mail:nth-child(even) {
+    opacity: 1;
+    offset-distance: 72%;
+  }
+}
+@keyframes fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  46%,
+  54% {
+    offset-distance: 50%;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes claim {
+  0%,
+  30% {
+    stroke-dashoffset: 220;
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  50%,
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  88%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes refused {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  54%,
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.core {
+  transform-box: fill-box;
+}
+.ring {
+  fill: none;
+  stroke: rgb(255 161 74 / 0.45);
+}
+.ringPulse {
+  fill: none;
+  stroke: rgb(255 161 74 / 0.5);
+  transform-origin: 280px 228px;
+}
+.server {
+  fill: #0b111b;
+  stroke: rgb(255 161 74 / 0.65);
+  stroke-width: 1.2;
+}
+.glyph {
+  fill: none;
+  stroke: #ffc58e;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.serverLabel {
+  font: 500 10px var(--mono);
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.agent text {
+  text-anchor: middle;
+}
+.dot {
+  fill: var(--c);
+  stroke: #05080d;
+  stroke-width: 2;
+}
+.halo {
+  fill: none;
+  stroke: var(--c);
+  stroke-opacity: 0.5;
+}
+.name {
+  font: 650 12.5px var(--sans);
+  letter-spacing: -0.01em;
+  fill: #fff;
+}
+.program {
+  font: 500 9.5px var(--mono);
+  fill: var(--faint);
+}
+.lease {
+  fill: color-mix(in srgb, var(--c) 12%, #05080d);
+  stroke: color-mix(in srgb, var(--c) 50%, transparent);
+}
+.leaseText {
+  font: 500 10px var(--mono);
+  fill: color-mix(in srgb, var(--c) 70%, #fff);
+}
+
+.claim {
+  fill: none;
+  stroke: var(--refuse);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+  opacity: 0;
+}
+.refused {
+  opacity: 0;
+}
+.refused rect {
+  fill: rgb(40 10 18 / 0.92);
+  stroke: rgb(255 107 129 / 0.6);
+}
+.refused text {
+  font: 500 9.5px var(--mono);
+  fill: #ffb3bf;
+}
+.refused .refusedHolder {
+  fill: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .claim,
+  .refused {
+    opacity: 1;
+  }
+}

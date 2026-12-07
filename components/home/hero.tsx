@@ -1,12 +1,13 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import HeroMedia from "@/components/hero-media";
 import CopyButton from "@/components/home/copy-button";
+import HeroSwarm from "@/components/home/hero-swarm";
 import { siteConfig } from "@/lib/content";
 import { compact, facts, fmt } from "@/lib/facts";
 
 /**
- * The top of the home page: what Agent Mail is in one sentence, how to install it, six numbers
- * from the repository, and the real TUI running in the page.
+ * The top of the home page: what Agent Mail is in one sentence and how to install it beside a
+ * picture of a swarm at work, six numbers from the repository, and the real TUI running in the page.
  */
 export default function Hero() {
   const c = facts.counts;
@@ -56,15 +57,16 @@ export default function Hero() {
               <CopyButton text={siteConfig.install.unix} />
             </div>
           </div>
-          <ul className="hero-stats" aria-label="Agent Mail in numbers">
-            {stats.map((s) => (
-              <li key={s.label}>
-                <b>{s.value}</b>
-                <span>{s.label}</span>
-              </li>
-            ))}
-          </ul>
+          <HeroSwarm />
         </div>
+        <ul className="hero-stats" aria-label="Agent Mail in numbers">
+          {stats.map((s) => (
+            <li key={s.label}>
+              <b>{s.value}</b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
         <div className="stage">
           <div className="stage-frame">
             <div className="stage-head">

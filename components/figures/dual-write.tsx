@@ -663,7 +663,7 @@ export default function DualWrite() {
       foot={
         <>
           Stages, flush rule (32 writes or 1,000 ms) and file names from crates/mcp-agent-mail-storage/src/lib.rs and
-          crates/mcp-agent-mail-tools/src/messaging.rs at e9041874. Timing is slowed down to be watched.
+          crates/mcp-agent-mail-tools/src/messaging.rs at e9041874, played at a pace you can follow.
         </>
       }
     >

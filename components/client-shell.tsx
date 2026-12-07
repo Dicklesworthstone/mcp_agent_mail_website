@@ -10,6 +10,7 @@ import ErrorBoundary from "@/components/error-boundary";
  *   arms them is set by an inline script in the layout, before the first paint);
  * - the header's ground fades in once the page has scrolled;
  * - the header marks the chapter in view;
+ * - looping pictures pause while they are off screen;
  * - the phone menu closes when one of its links is followed;
  * - `#main-content` takes focus when the skip link is followed.
  */
@@ -92,6 +93,20 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         clear.observe(hero);
         cleanups.push(() => clear.disconnect());
       }
+    }
+
+    // Looping pictures (the hero's swarm, the openers' art, the lab's cards) hold still while they are
+    // off screen: `data-offscreen` pauses every CSS animation inside them (globals.css).
+    const moving = [...document.querySelectorAll<HTMLElement>(".hero-grid > figure, .opener, #live article")];
+    if (moving.length) {
+      const still = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) e.target.toggleAttribute("data-offscreen", !e.isIntersecting);
+        },
+        { rootMargin: "100px 0px" },
+      );
+      moving.forEach((m) => still.observe(m));
+      cleanups.push(() => still.disconnect());
     }
 
     // The phone menu closes once a link inside it is followed.

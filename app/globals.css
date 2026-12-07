@@ -708,7 +708,15 @@ body::after {
   }
   @media (min-width: 1080px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);
+      grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr);
+      align-items: center;
+    }
+  }
+  @media (max-width: 1079px) {
+    .hero-grid > figure {
+      max-width: 34rem;
+      margin-inline: auto;
+      width: 100%;
     }
   }
   .hero .lede {
@@ -775,23 +783,30 @@ body::after {
   .install .btn {
     flex: none;
   }
+  /* Six numbers in a strip under the hero; the 1px gaps over a line-coloured ground draw the rules. */
   .hero-stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
     border: 1px solid var(--line-2);
     border-radius: 1.2rem;
-    background: rgb(0 0 0 / 0.25);
+    background: var(--line);
     overflow: hidden;
+  }
+  @media (max-width: 1080px) {
+    .hero-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .hero-stats li {
     padding: 1.05rem 1.2rem 1.15rem;
-    border-top: 1px solid var(--line);
-  }
-  .hero-stats li:nth-child(-n + 2) {
-    border-top: 0;
-  }
-  .hero-stats li:nth-child(even) {
-    border-left: 1px solid var(--line);
+    background: rgb(6 10 17);
   }
   .hero-stats b {
     display: block;
@@ -1139,6 +1154,13 @@ body::after {
   .card .glyph svg {
     width: 1.15rem;
     height: 1.15rem;
+  }
+
+  /* A looping picture off screen holds still (the client shell sets data-offscreen). */
+  [data-offscreen] *,
+  [data-offscreen] *::before,
+  [data-offscreen] *::after {
+    animation-play-state: paused !important;
   }
 
   /* ---------- Figures ---------- */

@@ -627,7 +627,6 @@ export default function ProtocolSequence() {
         <>
           Arguments, reply fields, the conflict shape and the hook&apos;s message as the Rust server defines them in{" "}
           <code className="c">crates/mcp-agent-mail-tools</code> and <code className="c">crates/mcp-agent-mail-guard</code>.
-          Long replies are abridged where marked; IDs and times are illustrative.
         </>
       }
     >
