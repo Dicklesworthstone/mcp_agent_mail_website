@@ -83,6 +83,10 @@
   padding-left: 2.4ch;
   text-indent: -2.4ch;
 }
+/* A continuation line starts two columns in, where its stripped indent would have put it. */
+.cont {
+  text-indent: -0.4ch;
+}
 .prompt {
   user-select: none;
 }

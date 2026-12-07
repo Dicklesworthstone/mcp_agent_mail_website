@@ -241,6 +241,8 @@
 .arow code {
   min-width: 0;
   font-size: 1em;
+  /* JetBrains Mono would join "-<" and ">-" in id-<id>-g into arrows. */
+  font-variant-ligatures: none;
   color: var(--soft);
   overflow-wrap: anywhere;
 }

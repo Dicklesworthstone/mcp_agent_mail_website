@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Figure } from "@/components/home/parts";
 import { doctor } from "@/lib/facts";
+import RovingFocus from "./roving-focus";
 import s from "./doctor-map.module.css";
 
 /*
@@ -122,6 +123,7 @@ export default function DoctorMap() {
                     <li
                       key={m.id}
                       tabIndex={0}
+                      data-roving
                       className={`${s.tile} ${m.autoFixable ? s.on : ""} ${m.id === FEATURED ? s.featured : ""}`}
                       aria-label={`${m.title}. ${m.id}. Severity ${m.severity}. ${m.autoFixable ? `Repaired automatically: ${opWords(m.op)}.` : "Detected and explained."}`}
                     >
@@ -144,8 +146,9 @@ export default function DoctorMap() {
               </li>
             ))}
           </ul>
+          <RovingFocus />
           <p className={s.idle} aria-hidden="true">
-            <span className={s.rid}>Point at a tile, or tab to one, for its id and what the fix does.</span>
+            <span className={s.rid}>Point at a tile, or tab in and use the arrow keys, for its id and what the fix does.</span>
             <span className={s.legend}>
               <i className={s.kOn} /> repairs itself · <i className={s.kOff} /> detect only · <i className={s.kFeat} /> the
               run below

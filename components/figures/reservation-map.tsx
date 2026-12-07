@@ -619,7 +619,13 @@ export default function ReservationMap() {
               </div>
             </div>
 
-            <div className={`${s.verdict} ${granted ? s.ok : s.bad}`} aria-live="polite">
+            {/* The verdict's clock and times change every few seconds; only the answer is announced. */}
+            <p className="sr" aria-live="polite">
+              {granted
+                ? `Granted: ${agent} holds ${glob} ${exclusive ? "exclusively" : "shared"}.`
+                : `Conflict: ${answer.holders.map((h) => `${h.lease.agent} holds ${h.lease.pattern}`).join("; ")}.`}
+            </p>
+            <div className={`${s.verdict} ${granted ? s.ok : s.bad}`}>
               <p className={s.vhead}>
                 <span className={`chip ${granted ? "ok" : "bad"}`}>{granted ? "granted" : "conflict"}</span>
                 <span className={s.clock}>

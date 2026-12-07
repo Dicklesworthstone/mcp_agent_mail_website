@@ -690,11 +690,21 @@ export default function InboxFigure() {
             const on = m.id === sel;
             return (
               <Fragment key={m.id}>
-                <div className={s.panel} data-on={(on && !raw) || undefined} aria-hidden={!(on && !raw)}>
+                <div
+                  className={s.panel}
+                  data-on={(on && !raw) || undefined}
+                  aria-hidden={!(on && !raw)}
+                  inert={!(on && !raw)}
+                >
                   <Reader m={m} />
                 </div>
                 {rawShown.has(m.id) && (
-                  <div className={s.panel} data-on={(on && raw) || undefined} aria-hidden={!(on && raw)}>
+                  <div
+                    className={s.panel}
+                    data-on={(on && raw) || undefined}
+                    aria-hidden={!(on && raw)}
+                    inert={!(on && raw)}
+                  >
                     <Raw m={m} rank={newestRank(m.id)} />
                   </div>
                 )}

@@ -124,7 +124,7 @@ function Timeline({ wide }: { wide: boolean }) {
       <circle cx={E[0]} cy={E[1]} r={11} className={s.endHalo} />
       <circle cx={E[0]} cy={E[1]} r={6} className={s.endDot} />
       <text x={E[0] - 16} y={E[1] - 10} textAnchor="end" className={s.endNote} style={{ fontSize: label }}>
-        recount · 0 lost
+        recount · {head.lostAfterRestart} lost
       </text>
     </svg>
     </div>
@@ -154,7 +154,7 @@ export default function CrashTest() {
               <b className="num">{fmt(head.ackedSends)}</b>
               <span>acknowledged sends</span>
               <span className={s.zero}>
-                <b className="num">0</b> lost
+                <b className="num">{head.lostAfterRestart}</b> lost
               </span>
             </p>
           </div>

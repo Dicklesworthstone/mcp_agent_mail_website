@@ -776,6 +776,7 @@ export default function DeliveryFigure() {
                           data-on={i + 1 === n || undefined}
                           data-late={i > 0 || undefined}
                           aria-hidden={i + 1 !== n}
+                          inert={i + 1 !== n}
                         >
                           <Well st={st} />
                         </div>

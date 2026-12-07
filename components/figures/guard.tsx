@@ -41,8 +41,8 @@ const STEPS: Step[] = [
     label: "Install",
     caption: (
       <>
-        One command per repository. Hooks already there keep running in the chain, and <code>--prepush</code> adds the
-        push check and the commit receipts.
+        One command per repository. Hooks already there keep running in the chain, and <code>--prepush</code>, the
+        default, adds the push check and the commit receipts.
       </>
     ),
     body: (

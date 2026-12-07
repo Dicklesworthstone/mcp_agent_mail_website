@@ -561,8 +561,9 @@
   .panels {
     grid-template-columns: 1fr;
   }
+  /* Three entries need 251 px on a 360-390 px phone (the entry heads wrap there). */
   .ledger {
-    height: 15.4rem;
+    height: 16rem;
   }
   .entry pre {
     white-space: pre;

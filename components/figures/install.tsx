@@ -110,7 +110,7 @@ const platforms: Platform[] = [
     targets: "linux/amd64 and linux/arm64",
     command: DOCKER,
     steps: [
-      { title: "Pulls the image", body: <>Each release is published to GHCR as {c("vX.Y.Z")}, {c("0.3")} and {c("latest")}.</> },
+      { title: "Pulls the image", body: <>Each release is published to GHCR as {c("vX.Y.Z")}, {c("X.Y.Z")}, {c("0.3")} and {c("latest")}.</> },
       { title: "Serves MCP on 8765", body: <>{c("mcp-agent-mail serve")} runs as a non-root user, at {c("/mcp/")}.</> },
       { title: "Keeps mail in a volume", body: <>The Git archive and SQLite live in {c("agent-mail-data")}, so mail outlives the container.</> },
       { title: "Asks for the token", body: <>Clients send {c("Authorization: Bearer <token>")} with every request.</> },
@@ -138,11 +138,14 @@ const platforms: Platform[] = [
 function shellLine(line: string, prompt: string): ReactNode {
   const out: ReactNode[] = [];
   const continued = /^\s/.test(line);
+  // A continuation line's indent comes from CSS (.cont): kept as text, its spaces would be a break
+  // opportunity, and a long word after them (the image name) would leave an empty line on a phone.
+  const text = continued ? line.trimStart() : line;
   let command = !continued;
   const re = /("[^"]*")|(\s#.*$)|((?<=^|\s)-{1,2}[A-Za-z][\w-]*)|(\s\|\s)|(\s\\$)|(\s+)|([^\s"]+)/g;
   let m: RegExpExecArray | null;
   let k = 0;
-  while ((m = re.exec(line))) {
+  while ((m = re.exec(text))) {
     const [t, str, comment, flag, pipe, cont, space] = m;
     if (str) out.push(<span key={k++} className="s">{t}</span>);
     else if (comment) out.push(<span key={k++} className="m">{t}</span>);
@@ -158,7 +161,7 @@ function shellLine(line: string, prompt: string): ReactNode {
     } else out.push(t);
   }
   return (
-    <span className={s.line}>
+    <span className={continued ? `${s.line} ${s.cont}` : s.line}>
       {!continued && (
         <span className={`p ${s.prompt}`} aria-hidden="true">
           {prompt}{" "}

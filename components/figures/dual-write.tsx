@@ -344,11 +344,14 @@ function Arrow({ from, to }: { from: Pt; to: Pt }) {
   const ang = Math.atan2(y2 - y1, x2 - x1);
   const ax = x2 - Math.cos(ang) * 1;
   const ay = y2 - Math.sin(ang) * 1;
-  const p = (da: number) => `${ax - Math.cos(ang + da) * 7},${ay - Math.sin(ang + da) * 7}`;
+  // sin and cos may differ in the last bit between the server's engine and the browser's; rounded
+  // coordinates keep the hydrated attributes identical to the server's.
+  const r = (v: number) => v.toFixed(2);
+  const p = (da: number) => `${r(ax - Math.cos(ang + da) * 7)},${r(ay - Math.sin(ang + da) * 7)}`;
   return (
     <g className={s.arrow}>
-      <line x1={x1} y1={y1} x2={ax - Math.cos(ang) * 4} y2={ay - Math.sin(ang) * 4} />
-      <polygon points={`${ax},${ay} ${p(0.45)} ${p(-0.45)}`} />
+      <line x1={x1} y1={y1} x2={r(ax - Math.cos(ang) * 4)} y2={r(ay - Math.sin(ang) * 4)} />
+      <polygon points={`${r(ax)},${r(ay)} ${p(0.45)} ${p(-0.45)}`} />
     </g>
   );
 }

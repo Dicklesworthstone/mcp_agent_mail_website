@@ -631,7 +631,16 @@ export default function ProtocolSequence() {
         </>
       }
     >
-      <div className={s.root} ref={root} style={{ "--step": step } as CSSProperties}>
+      <div
+        className={s.root}
+        ref={root}
+        style={{ "--step": step } as CSSProperties}
+        // A keyboard reader inside the figure keeps the step they are reading: autoplay stops when
+        // focus moves into it, except onto the play button itself.
+        onFocus={(e) => {
+          if (playing && !(e.target as HTMLElement).closest(`.${s.play}`)) setPlaying(false);
+        }}
+      >
         <div className={s.bar}>
           <div className={s.controls}>
             <button type="button" className={s.btn} onClick={() => go(step - 1)} disabled={step === 1} aria-label="Previous step">
@@ -827,6 +836,7 @@ export default function ProtocolSequence() {
                   data-on={on || undefined}
                   data-late={i > 0 || undefined}
                   aria-hidden={!on}
+                  inert={!on}
                 >
                   <div className="well-head">
                     <span>
