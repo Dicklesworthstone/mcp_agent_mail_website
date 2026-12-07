@@ -68,18 +68,9 @@
   --inset: clamp(1.1rem, 2.6vw, 2.1rem);
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
 
-  /* Names the Tailwind-written pages still use. */
+  /* Tailwind's font-sans and font-mono utilities (the hero terminal, the error pages) read these. */
   --font-sans: var(--sans);
   --font-mono: var(--mono);
-  --color-bg: var(--ink);
-  --color-surface: var(--panel);
-  --color-border: var(--line);
-  --color-blue-prime: #3b82f6;
-  --color-blue-glow: #60a5fa;
-  --color-orange-prime: #f97316;
-  --ease-stripe: var(--ease);
-  --duration-normal: 400ms;
-  --shadow-sync: 0 0 40px -10px rgb(110 168 254 / 0.22);
 }
 
 @layer base {
@@ -1473,66 +1464,5 @@ body::after {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-/* ==========================================================================
-   Kept for the pages still written in Tailwind utilities, until each is restyled.
-   ========================================================================== */
-@layer components {
-  .skip-link {
-    position: absolute;
-    top: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--accent);
-    color: #1d0f02;
-    padding: 0.8rem 1.6rem;
-    z-index: 9999;
-    font-weight: 800;
-    border-radius: 0 0 1rem 1rem;
-    transition: top 0.3s var(--ease);
-  }
-  .skip-link:focus {
-    top: 0;
-  }
-  .glass-modern {
-    background: rgb(10 16 28 / 0.8);
-    backdrop-filter: blur(12px) saturate(120%);
-    -webkit-backdrop-filter: blur(12px) saturate(120%);
-    border: 1px solid var(--line-2);
-    box-shadow: 0 4px 24px -1px rgb(0 0 0 / 0.4);
-  }
-  .kinetic-card {
-    transition:
-      transform var(--duration-normal) var(--ease),
-      border-color var(--duration-normal) var(--ease);
-  }
-  .kinetic-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--line-3);
-  }
-  .text-animate-blue,
-  .text-gradient-sync {
-    background: linear-gradient(96deg, #6ea8fe 0%, #3ccbe6 40%, #f8c24a 80%, #ffa14a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-  .glow-blue {
-    box-shadow: 0 0 40px rgb(110 168 254 / 0.15);
-  }
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgb(110 168 254 / 0.25);
-    border-radius: 10px;
-  }
-  .animate-float,
-  .animate-border-beam,
-  .animate-spin-slow {
-    animation: none;
   }
 }
