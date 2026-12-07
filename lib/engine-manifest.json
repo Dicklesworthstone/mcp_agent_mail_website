@@ -1,9 +1,9 @@
 {
   "file": "/engine/am-engine.wasm",
-  "version": "b3a9f04a528ba267",
-  "bytes": 1265808,
-  "gzipBytes": 464420,
-  "rustCommit": "bc4e8f91038e",
+  "version": "2edd85b9027f9f35",
+  "bytes": 1261815,
+  "gzipBytes": 463111,
+  "rustCommit": "f214eaf6f4d4",
   "rustCommitDate": "2026-12-07",
   "rustDirty": false,
   "toolchain": "nightly-2026-08-31",
