@@ -113,6 +113,24 @@ describe("am-engine.wasm", () => {
     expect(chain.cycles).toEqual([]);
   });
 
+  it("names a cycle in waits-for order, as the advisory's arrows read", async () => {
+    // GreenCastle waits for BlueLake's db, BlueLake for RedStone's docs, RedStone for GreenCastle's auth.
+    const held = [
+      { agent: "GreenCastle", pattern: "src/auth/**" },
+      { agent: "BlueLake", pattern: "src/db/*.rs" },
+      { agent: "RedStone", pattern: "docs/**" },
+    ];
+    const wants = [
+      { agent: "GreenCastle", pattern: "src/db/schema.rs" },
+      { agent: "BlueLake", pattern: "docs/api.md" },
+      { agent: "RedStone", pattern: "src/auth/session.rs" },
+    ];
+    for (let run = 0; run < 3; run++) {
+      const r = await ask("atc.deadlock", { held, wants });
+      expect(r.cycles).toEqual([["BlueLake", "RedStone", "GreenCastle"]]);
+    }
+  });
+
   it("suspects a quiet agent before it releases its leases", async () => {
     const activity = Array.from({ length: 20 }, (_, i) => i * 55);
     const reviews = Array.from({ length: 80 }, (_, i) => i * 30);
