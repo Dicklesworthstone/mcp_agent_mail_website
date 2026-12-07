@@ -41,6 +41,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The page asks for the engine with ?v=<content hash> (lib/engine-manifest.json), so a
+        // cached copy is never stale.
+        source: "/engine/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+        ],
+      },
+      {
         source: "/agent-mail-dashboard/manifest.v1.json",
         headers: [
           { key: "Cache-Control", value: "public, max-age=0, s-maxage=0, must-revalidate" },

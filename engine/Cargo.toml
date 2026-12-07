@@ -1,0 +1,38 @@
+[package]
+name = "am-engine"
+version = "0.0.1"
+edition = "2024"
+publish = false
+description = "The website's in-browser engine: Agent Mail's own Rust source, compiled to a WASI command that reads one JSON request on stdin and writes one JSON reply on stdout. It exists to run the real code in a page; it is not part of the product."
+build = "build.rs"
+
+# A workspace of its own: the engine is not a member of the product's workspace, its gates, its CI
+# or its release. It is built only for wasm32-wasip1, and natively to check replies from a shell.
+[workspace]
+
+[[bin]]
+name = "am-engine"
+path = "src/main.rs"
+
+# The product's modules come in by path from mcp_agent_mail_rust (build.rs), so their dependencies
+# are declared here at the versions the product's Cargo.lock pins; Cargo.lock started as a copy of
+# the product's.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+globset = "0.4"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
+getrandom = "0.4.2"
+hex = "0.4"
+toon = { version = "0.2.4", package = "tru" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,11 @@
+{
+  "file": "/engine/am-engine.wasm",
+  "version": "b3a9f04a528ba267",
+  "bytes": 1265808,
+  "gzipBytes": 464420,
+  "rustCommit": "bc4e8f91038e",
+  "rustCommitDate": "2026-12-07",
+  "rustDirty": false,
+  "toolchain": "nightly-2026-08-31",
+  "target": "wasm32-wasip1"
+}

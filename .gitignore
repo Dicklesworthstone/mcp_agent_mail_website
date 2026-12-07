@@ -94,3 +94,6 @@ a.out
 ubs-*.json
 ubs-*.jsonl
 ubs-*.txt
+
+# the engine's cargo build (engine/build.sh); the built module is public/engine/am-engine.wasm
+engine/target/
