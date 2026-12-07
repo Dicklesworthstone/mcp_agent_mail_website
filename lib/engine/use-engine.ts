@@ -33,7 +33,7 @@ export function useEngine<T = Record<string, unknown>>(
     if (key === null) {
       last.current = undefined;
       queueMicrotask(() => {
-        if (mine === seq.current) setState({ status: "idle" });
+        if (mine === seq.current) setState((s) => (s.status === "idle" ? s : { status: "idle" }));
       });
       return;
     }

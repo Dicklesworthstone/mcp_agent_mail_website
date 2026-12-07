@@ -195,9 +195,14 @@ fn deadlock(request: &Value) -> Result<Value, String> {
             });
         }
     }
+    // Tarjan pops a simple cycle in waits-for order, which the advisory joins with arrows; the
+    // starting member depends on hash order, so each cycle is turned to start at its first name,
+    // keeping that order, and the cycles are listed in that order too.
     let mut cycles = find_deadlock_cycles(&graph);
     for c in &mut cycles {
-        c.sort();
+        if let Some(first) = (0..c.len()).min_by(|&a, &b| c[a].cmp(&c[b])) {
+            c.rotate_left(first);
+        }
     }
     cycles.sort();
     Ok(json!({ "edges": edges, "cycles": cycles }))

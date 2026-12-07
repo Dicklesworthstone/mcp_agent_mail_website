@@ -28,8 +28,8 @@ test.describe("Live lab", () => {
     for (let i = 0; i < 9; i++) {
       const card = cards.nth(i);
       await card.scrollIntoViewIfNeeded();
-      // The badge adds the engine's time once a reply is on screen.
-      await expect(card.getByText(/Agent Mail's Rust\s*·?\s*\d/)).toBeVisible({ timeout: 30_000 });
+      // The badge adds the engine's time once a reply is on screen ("3.6 ms", "400 µs" or "<0.1 ms").
+      await expect(card.getByText(/Agent Mail's Rust\s*·?\s*<?\d/)).toBeVisible({ timeout: 30_000 });
       await expect(card.getByText(/could not be downloaded|engine stopped|exited with code/)).toHaveCount(0);
     }
     await expect(lab.locator("aside").getByText(/^\d[\d,]*$/).first()).toBeVisible();
