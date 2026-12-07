@@ -50,7 +50,7 @@ export default function Speed() {
             Faster with <em className="g">every release.</em>
           </>
         }
-        kicker="The release smoke test runs the same swarm against two builds, back to back on one machine. v0.3.38 cut inbox p99 under sustained load ninefold against v0.3.37, and v0.3.39 granted leases three times faster than v0.3.38 in a 60-agent storm."
+        kicker="The release smoke test runs the same swarm against two builds, back to back on one machine. v0.3.38 cut inbox p99 under sustained load ninefold against v0.3.37, and v0.3.39 granted leases three times faster than v0.3.38 in a 60-agent swarm."
       >
         <ReleaseTrend />
       </Section>
@@ -69,7 +69,7 @@ export default function Speed() {
         eyebrow="Built in the open"
         title={
           <>
-            {compact(c.rustCode)} lines of Rust, <em className="g">{fmt(c.tests)} tests.</em>
+            {compact(c.rustLines)} lines of Rust, <em className="g">{fmt(c.tests)} tests.</em>
           </>
         }
         kicker={`Ten months from the first commit to v${facts.version}: ${fmt(c.commits)} commits, ${c.releases2026} tagged versions and ${fmt(

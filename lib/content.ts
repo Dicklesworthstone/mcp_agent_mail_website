@@ -1425,7 +1425,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Commit coalescer",
     short: "Folds bursts of archive writes into few commits",
-    long: "The last stage of the write-behind queue: it batches archive writes into a few Git commits instead of one each, so a busy swarm never becomes a commit storm. In the recorded stress run, 100 concurrent writes became 11 commits.",
+    long: "The last stage of the write-behind queue: it batches archive writes into a few Git commits instead of one each, so a busy swarm never becomes a commit storm.",
     chapter: "durability",
   },
   {
@@ -1641,7 +1641,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Stress gauntlet",
     short: "The rewrite's original ten-test stress campaign",
-    long: "Thirty agents sending at once, ten projects in parallel, pool exhaustion, a thundering herd and more. Its results (about 49 requests a second sustained, 100 writes in 11 commits) are retained from that campaign, not a verdict on each release; the heavy tests run on request.",
+    long: "Thirty agents sending at once, ten projects in parallel, pool exhaustion, a thundering herd and more, aimed at the ways the Python version failed. The README keeps its results as history, not as a verdict on each release, and the heavy tests run only on request.",
     chapter: "speed",
   },
   {
@@ -1671,7 +1671,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "TTL",
     short: "How long a lease lasts",
-    long: "Time to live. File reservations default to an hour (at least 60 seconds) and can be renewed; expiry is what keeps a crashed agent from stranding files. Build slots expire the same way.",
+    long: "Time to live: file reservations default to an hour (at least 60 seconds) and can be renewed, and build slots expire the same way. Expiry is what keeps a crashed agent from stranding files.",
     chapter: "leases",
   },
   {
@@ -1701,7 +1701,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: "Write-behind queue",
     short: "Lets a write return before Git catches up",
-    long: "The database commits and answers first; the archive files follow through this queue and the commit coalescer, in batches. In the stress run, 2,000 rapid enqueues from 20 threads were all accepted with no fallbacks.",
+    long: "The database commits and answers first; the archive files follow through this queue and the commit coalescer, in batches. A slow Git write never holds up the agent that sent the message.",
     chapter: "durability",
   },
 ];
@@ -2362,7 +2362,7 @@ export const faq: FaqItem[] = [
   },
   {
     question: "How does the pre-commit guard work?",
-    answer: "The mcp-agent-mail-guard binary installs as a Git pre-commit hook. When you commit, it checks whether any committed files overlap with another agent's active reservations. If they do, the commit is blocked with a clear conflict message. You can bypass it with AGENT_MAIL_BYPASS=1 or set AGENT_MAIL_GUARD_MODE=warn for warning-only mode.",
+    answer: "'am guard install' adds a Git pre-commit hook (and, with --prepush, a pre-push check). When you commit, it checks whether any committed files overlap with another agent's exclusive reservations; if they do, the commit is blocked with a clear conflict message. You can bypass it with AGENT_MAIL_BYPASS=1 or set AGENT_MAIL_GUARD_MODE=warn for warning-only mode.",
   },
   {
     question: "How does Agent Mail prevent message history from filling up context windows?",
@@ -2378,15 +2378,11 @@ export const faq: FaqItem[] = [
   },
   {
     question: "How is Agent Mail different from the Python version?",
-    answer: "The Rust rewrite is a ground-up reimplementation that eliminates the Python version's scalability bottlenecks: Git lock contention, SQLite pool exhaustion, and GIL limitations. The Rust version adds hybrid search (V3), a 16-screen TUI, robot mode CLI, build slot management, and passes a 10-scenario stress gauntlet including 30-agent pipelines and sustained 49 RPS workloads.",
+    answer: `The Rust rewrite keeps the same model and attacks the Python version's failures under load (Git lock contention, SQLite pool exhaustion and cascading failures) with batching, bounded pools and backpressure. It adds a ${facts.counts.tuiScreens}-screen console, robot mode, Search V3, build slots, the product bus and ATC.`,
   },
   {
     question: "How do I monitor what my agents are doing?",
     answer: "Three ways: (1) The 16-screen TUI provides real-time dashboards, message browsing, thread exploration, and system health monitoring. (2) The web UI at localhost:8765/mail gives browser-based oversight with inbox, search, and the Human Overseer compose form. (3) Robot mode (am robot status) provides machine-readable output for automation.",
-  },
-  {
-    question: "What is the stress gauntlet?",
-    answer: "A 10-scenario test suite that validates production readiness: 30-agent message pipelines, 10-project concurrent operations, commit coalescer efficiency, stale Git lock recovery, mixed reservation + messaging loads, connection pool exhaustion recovery, sustained 30-second throughput, thundering herd handling, and inbox reads during message storms. All scenarios pass with zero errors.",
   },
 ];
 

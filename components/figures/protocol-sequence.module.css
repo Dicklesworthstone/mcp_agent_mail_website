@@ -51,7 +51,7 @@
 .play {
   min-width: 6.4rem;
 }
-.play[aria-pressed="true"] {
+.play[data-on] {
   color: #fff;
   border-color: color-mix(in srgb, var(--chapter) 50%, transparent);
   background: color-mix(in srgb, var(--chapter) 14%, transparent);
@@ -68,6 +68,29 @@
 .clock {
   font-size: 0.78rem;
   color: var(--muted);
+}
+/* While playing, a hairline fills until the next step. */
+.timer {
+  flex: 1 0 100%;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.timer i {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--chapter) 75%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: tick 3.6s linear forwards paused;
+}
+.timer i[data-run] {
+  animation-play-state: running;
+}
+@keyframes tick {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .captions {
@@ -106,8 +129,73 @@
   .stage {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 1.8rem;
-    align-items: start;
   }
+}
+.diagram {
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin: 1.1rem 0 0 2.4rem;
+  font-size: 0.76rem;
+  color: var(--faint);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legend i {
+  position: relative;
+  flex: none;
+  display: block;
+}
+.kCall,
+.kReply {
+  width: 1.5rem;
+  height: 1.5px;
+}
+.kCall {
+  background: var(--soft);
+}
+.kCall::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  border-block: 3.5px solid transparent;
+  border-left: 6px solid var(--soft);
+  transform: translateY(-50%);
+}
+.kReply {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--ok) 0 4px, transparent 4px 7px);
+}
+.kReply::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  border-block: 3.5px solid transparent;
+  border-right: 6px solid var(--ok);
+  transform: translateY(-50%);
+}
+.kLease,
+.kHit {
+  width: 0.55rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--a-green) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-green) 62%, transparent);
+}
+.kHit {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--a-green) 62%, transparent),
+    0 0 0 1.5px var(--refuse),
+    0 0 10px color-mix(in srgb, var(--refuse) 60%, transparent);
 }
 
 .lanes {
@@ -531,12 +619,23 @@
 }
 
 /* ---------- Request and reply ---------- */
+/* The lanes set the height; each step's request and reply scroll inside it if they must. */
 .wells {
-  display: grid;
+  position: relative;
   min-width: 0;
+  height: 34rem;
+}
+@container seq (min-width: 62rem) {
+  .wells {
+    height: auto;
+  }
 }
 .well {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -547,9 +646,23 @@
   opacity: 1;
   visibility: visible;
 }
+/* A later step's well is built the first time the step is shown (the first is in the page from the
+   start); it fades in from nothing like the others. */
+@starting-style {
+  .well[data-on][data-late] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 .well pre {
-  font-size: 0.76rem;
-  line-height: 1.62;
+  overflow: visible;
+  font-size: 0.75rem;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.well pre :global(.nw) {
+  white-space: nowrap;
 }
 .mid {
   border-top: 1px solid var(--line);
@@ -617,7 +730,8 @@
   .call[data-when="now"] .replyLabel {
     animation: none;
   }
-  .track {
+  .track,
+  .timer i {
     display: none;
   }
 }

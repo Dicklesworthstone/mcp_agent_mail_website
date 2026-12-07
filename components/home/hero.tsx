@@ -15,7 +15,7 @@ export default function Hero() {
     { value: c.tuiScreens, label: "screens in the operator TUI" },
     { value: c.clients, label: "coding agents set up by am setup" },
     { value: fmt(c.tests), label: "tests across the Rust crates" },
-    { value: compact(c.rustCode), label: "lines of Rust, with unsafe code forbidden in every crate" },
+    { value: compact(c.rustCode), label: "lines of Rust code, with unsafe forbidden in every crate" },
     { value: c.releases2026, label: `tagged versions this year, latest v${facts.version}` },
   ];
   return (

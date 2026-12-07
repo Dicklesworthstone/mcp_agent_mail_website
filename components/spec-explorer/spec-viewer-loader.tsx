@@ -32,24 +32,25 @@ export default function SpecViewerLoader() {
 /** Holds the reader's place while its code loads, at its size, so nothing shifts. */
 function SpecViewerSkeleton() {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-label="Loading the document reader"
-      className="min-h-[640px] rounded-[1.4rem] border border-[var(--line-2)] bg-[rgb(7_11_20/0.86)] p-6"
-    >
-      <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="space-y-3">
-          <div className="h-10 rounded-xl bg-white/[0.04]" />
-          <div className="h-14 rounded-xl bg-white/[0.03]" />
-          <div className="h-14 rounded-xl bg-white/[0.03]" />
-          <div className="h-14 rounded-xl bg-white/[0.03]" />
+    <div role="status" aria-live="polite" aria-label="Loading the document reader" className="fig">
+      <div className="space-y-2 border-b border-[var(--line)] px-[var(--inset)] py-[1.05rem]">
+        <p className="micro">Reader</p>
+        <div className="h-4 w-80 max-w-full rounded-full bg-white/[0.04]" />
+      </div>
+      <div className="grid min-h-[560px] lg:h-[78vh] lg:min-h-[640px] lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[21rem_minmax(0,1fr)]">
+        <div className="space-y-3 p-4 lg:border-r lg:border-[var(--line)] lg:bg-black/[0.16] lg:p-[1.1rem]">
+          <div className="h-10 rounded-[0.8rem] bg-white/[0.04]" />
+          <div className="h-[4.5rem] rounded-[0.85rem] bg-white/[0.025]" />
+          <div className="h-14 rounded-[0.7rem] bg-white/[0.03]" />
+          <div className="h-14 rounded-[0.7rem] bg-white/[0.03]" />
+          <div className="h-14 rounded-[0.7rem] bg-white/[0.03]" />
         </div>
-        <div className="space-y-4">
+        <div className="hidden space-y-4 p-8 lg:block">
+          <div className="h-3 w-40 rounded-full bg-white/[0.04]" />
           <div className="h-9 w-2/3 rounded-xl bg-white/[0.04]" />
           <div className="h-4 w-full rounded-full bg-white/[0.03]" />
           <div className="h-4 w-11/12 rounded-full bg-white/[0.03]" />
-          <div className="h-4 w-5/6 rounded-full bg-white/[0.03]" />
+          <div className="h-16 w-full rounded-[0.95rem] bg-white/[0.025]" />
         </div>
       </div>
     </div>

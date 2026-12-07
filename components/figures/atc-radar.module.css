@@ -38,9 +38,13 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--soft);
+  white-space: nowrap;
   transition:
     color 0.2s,
     border-color 0.2s;
+}
+.btn:disabled {
+  opacity: 0.45;
 }
 .btn:hover {
   color: #fff;
@@ -63,7 +67,7 @@
   font-weight: 500;
 }
 .modeNote {
-  min-height: 2.6em;
+  min-height: 3em;
   margin-top: 0.7rem;
   font-size: 0.86rem;
   line-height: 1.5;
@@ -85,6 +89,7 @@
   margin-top: 0.9rem;
 }
 .who {
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -116,6 +121,7 @@
   white-space: nowrap;
 }
 .stat {
+  grid-column: 3;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -129,7 +135,7 @@
   font-size: 0.68rem;
   color: var(--faint);
 }
-.stat.over > span {
+.stat.alarm > span {
   color: var(--rose);
 }
 .stat.dead > span {
@@ -366,7 +372,7 @@
   text-transform: uppercase;
   color: var(--faint);
 }
-.sub span:last-child {
+.sub > span:last-child {
   letter-spacing: 0.04em;
   text-transform: none;
 }
@@ -473,20 +479,24 @@
   color: color-mix(in srgb, var(--chapter) 70%, #fff);
 }
 .note {
+  min-height: 2.9em;
   margin-top: 0.75rem;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--soft);
 }
 
+/* Fixed height: three entries, the newest expanded, so new decisions never move the page. */
 .ledger {
   display: grid;
   gap: 0.5rem;
-  min-height: 19.5rem;
+  height: 17.2rem;
   margin-top: 0.75rem;
   align-content: start;
+  overflow: hidden;
 }
 .entry {
+  min-width: 0;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 0.65rem;
@@ -547,22 +557,33 @@
   color: var(--faint);
 }
 
-@container (max-width: 760px) {
+@container (max-width: 700px) {
   .panels {
     grid-template-columns: 1fr;
   }
   .ledger {
-    min-height: 0;
+    height: 15.4rem;
+  }
+  .entry pre {
+    white-space: pre;
+    overflow-x: auto;
   }
 }
 @container (max-width: 520px) {
-  .root {
-    --who: 5.6rem;
-    --stat: 3.4rem;
-    --row: 2.6rem;
-  }
   .lanes {
+    --who: 5.9rem;
+    --stat: 3.1rem;
+    --row: 2.6rem;
     column-gap: 0.55rem;
+  }
+  .axis span.edge {
+    display: none;
+  }
+  .modeNote {
+    min-height: 4.5em;
+  }
+  .sub .wide {
+    display: none;
   }
   .who span,
   .stat small {

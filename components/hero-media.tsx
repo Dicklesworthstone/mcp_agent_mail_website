@@ -32,21 +32,35 @@ function clampDashboardZoom(zoom: number): number {
  * Starts the verified artifact download the first time a terminal renders in the browser, ahead of
  * the terminal's own mount effect. It used to start when this module was evaluated, which also
  * happened on pages that only prefetched the home page, so every page paid for the WebAssembly.
- * The loader memoizes, so later renders reuse the same download.
+ * The loader memoizes, so later renders reuse the same download. It is requested once: after a
+ * failure the loader drops its cache, and the terminal's own start or its Retry fetches again.
  */
 let artifactsRequested = false;
 function requestArtifactsEarly() {
   if (artifactsRequested || typeof window === "undefined") return;
   artifactsRequested = true;
   void loadDashboardArtifacts().catch(() => {
-    // AgentMailTerminal owns the visible fallback and retry path.
-    artifactsRequested = false;
+    // AgentMailTerminal owns the visible fallback and retry path. Clearing the flag here would
+    // start a second, unseen download on the very next render, which the failure itself causes.
   });
 }
+
+/**
+ * How far below the view the terminal may sit and still start at once: a quarter of the window's
+ * height. On a desktop the console is in view, or a few pixels under the fold (39 px at 1280x720), so
+ * it starts with the page as before; on a phone it sits a third of a screen below (371 px at
+ * 390x844) and starts once the reader scrolls toward it, which keeps the WebAssembly start out of
+ * the phone's first seconds. The verified download above still begins with the page.
+ */
+const TERMINAL_START_MARGIN = "0px 0px 25% 0px";
 
 export default function HeroMedia() {
   requestArtifactsEarly();
   const hostRef = useRef<HTMLDivElement>(null);
+  // Browsers without IntersectionObserver start the terminal at once.
+  const [near, setNear] = useState(
+    () => typeof window !== "undefined" && typeof IntersectionObserver === "undefined",
+  );
   const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
   const wasDashboardFullscreenRef = useRef(false);
   const terminalRef = useRef<AgentMailTerminalHandle>(null);
@@ -71,6 +85,21 @@ export default function HeroMedia() {
       : effectivePaused
         ? "Play replay"
         : "Pause replay";
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        setNear(true);
+      },
+      { rootMargin: TERMINAL_START_MARGIN },
+    );
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -132,6 +161,7 @@ export default function HeroMedia() {
       >
         <AgentMailTerminal
           ref={terminalRef}
+          start={near}
           paused={effectivePaused}
           reducedMotion={prefersReducedMotion}
           fullscreen={isFullscreen}

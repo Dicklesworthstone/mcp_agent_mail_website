@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { chapters } from "@/lib/content";
 
@@ -27,10 +28,10 @@ export default function NotFound() {
             chapter.
           </p>
           <div className="cta">
-            <a className="btn go" href="/">
+            <Link className="btn go" href="/" prefetch={false}>
               Back to the home page
               <ArrowRight aria-hidden="true" />
-            </a>
+            </Link>
           </div>
           <ul className="cards" style={{ marginTop: "2.4rem" }}>
             {chapters.map((c) => (

@@ -1,302 +1,142 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
+import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/json-ld";
+import { chapters, glossaryTerms, siteConfig, type GlossaryTerm } from "@/lib/content";
+import { facts } from "@/lib/facts";
+import GlossaryFilter from "./glossary-filter";
+import s from "./glossary.module.css";
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { useForm, useStore } from "@tanstack/react-form";
-import { useVirtualizer } from "@tanstack/react-virtual";
-import { Search, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import GlitchText from "@/components/glitch-text";
-import { SyncContainer } from "@/components/sync-elements";
-import { glossaryTerms, generalFaq, glossaryCrossLinks } from "@/lib/content";
-import { isInternalHref, toSafeHref } from "@/lib/utils";
+const title = "Glossary";
+const description = `What ATC, file leases, the pre-commit guard, inbox event cursors, TOON, FrankenSQLite and ${glossaryTerms.length - 6} more MCP Agent Mail terms mean, each in a sentence or two, with the chapter that shows it at work.`;
 
-type GlossaryRow =
-  | { id: string; type: "heading"; letter: string }
-  | { id: string; type: "term"; letter: string; term: (typeof glossaryTerms)[number] };
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/glossary" },
+  openGraph: { title: `${title} · ${siteConfig.name}`, description, url: "/glossary" },
+  // A page's twitter object replaces the layout's, so it names the large card itself.
+  twitter: { card: "summary_large_image", title: `${title} · ${siteConfig.name}`, description },
+};
 
-function FaqAccordion({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={() => setOpen(!open)}
-      aria-expanded={open}
-      className="w-full text-left rounded-xl border border-white/5 bg-white/[0.02] p-6 hover:border-blue-500/20 hover:bg-white/[0.04] transition-all"
-    >
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-white pr-4">{question}</h3>
-        <span aria-hidden="true" className="text-[10px] font-bold text-slate-600 uppercase tracking-widest shrink-0">
-          {open ? "\u25BC" : "\u25B6"}
-        </span>
-      </div>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden"
-          >
-            <p className="text-sm text-slate-300 mt-4 pt-4 border-t border-white/5 leading-relaxed">
-              {answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </button>
+/** The anchor a term is reachable at: /glossary#atc-air-traffic-control. */
+function termId(term: string): string {
+  return term
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** A definition, with its `backtick` spans set as code. */
+function prose(text: string): ReactNode[] {
+  return text.split(/(`[^`]+`)/).map((part, i) =>
+    part.startsWith("`") && part.endsWith("`") ? (
+      <code key={i} className="c">
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    ),
   );
 }
 
+const sorted = [...glossaryTerms].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
+
+function byLetter(terms: GlossaryTerm[]): Array<[string, GlossaryTerm[]]> {
+  const groups = new Map<string, GlossaryTerm[]>();
+  for (const t of terms) {
+    const letter = t.term[0]!.toUpperCase();
+    groups.set(letter, [...(groups.get(letter) ?? []), t]);
+  }
+  return [...groups];
+}
+
+function definedTermSetJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    name: `${siteConfig.name} glossary`,
+    url: `${siteConfig.url}/glossary`,
+    hasDefinedTerm: sorted.map((t) => ({
+      "@type": "DefinedTerm",
+      name: t.term,
+      description: t.long.replace(/`/g, ""),
+      url: `${siteConfig.url}/glossary#${termId(t.term)}`,
+    })),
+  };
+}
+
+/** Every term the site and the product use, defined in a sentence or two and tied to its chapter. */
 export default function GlossaryPage() {
-  const searchForm = useForm({
-    defaultValues: {
-      query: "",
-    },
-    onSubmit: async () => {},
-  });
-  const search = useStore(searchForm.store, (state) => state.values.query);
-  const deferredSearch = useDeferredValue(search);
-  const [selected, setSelected] = useState<string | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  const indexedTerms = useMemo(
-    () =>
-      glossaryTerms.map((term) => ({
-        term,
-        letter: term.term[0].toUpperCase(),
-        searchBlob: `${term.term}\n${term.short}\n${term.long}`.toLowerCase(),
-      })),
-    []
-  );
-
-  const normalizedQuery = deferredSearch.trim().toLowerCase();
-
-  const filtered = useMemo(() => {
-    if (!normalizedQuery) return glossaryTerms;
-    return indexedTerms
-      .filter(({ searchBlob }) => searchBlob.includes(normalizedQuery))
-      .map(({ term }) => term);
-  }, [indexedTerms, normalizedQuery]);
-
-  const grouped = useMemo(() => {
-    const groups: Record<string, (typeof glossaryTerms)[number][]> = {};
-    for (const entry of indexedTerms) {
-      if (normalizedQuery && !entry.searchBlob.includes(normalizedQuery)) continue;
-      const { term, letter } = entry;
-      if (!groups[letter]) groups[letter] = [];
-      groups[letter].push(term);
-    }
-    return Object.entries(groups).sort(([a], [b]) => a.localeCompare(b));
-  }, [indexedTerms, normalizedQuery]);
-
-  const crossLinksByTerm = useMemo(
-    () => new Map(glossaryCrossLinks.map((entry) => [entry.term, entry.links] as const)),
-    []
-  );
-
-  const virtualRows = useMemo<GlossaryRow[]>(() => {
-    const rows: GlossaryRow[] = [];
-    for (const [letter, terms] of grouped) {
-      rows.push({ id: `heading-${letter}`, type: "heading", letter });
-      for (const term of terms) {
-        rows.push({ id: term.term, type: "term", letter, term });
-      }
-    }
-    return rows;
-  }, [grouped]);
-
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const rowVirtualizer = useVirtualizer({
-    count: virtualRows.length,
-    getScrollElement: () => listRef.current,
-    estimateSize: (index) => {
-      const row = virtualRows[index];
-      if (!row) return 96;
-      if (row.type === "heading") return 44;
-      return selected === row.term.term ? 180 : 104;
-    },
-    overscan: 10,
-  });
-
-  useEffect(() => {
-    rowVirtualizer.measure();
-  }, [rowVirtualizer, selected, virtualRows.length]);
-
+  const chapterOf = new Map(chapters.map((c) => [c.id, c]));
   return (
-    <main id="main-content" tabIndex={-1}>
-      <section
-        id="glossary-hero"
-        data-scaffold-slot="hero"
-        className="relative pt-32 pb-20 overflow-hidden"
-      >
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px]" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          <GlitchText trigger="hover" intensity="medium">
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-6">
-              Glossary
-            </h1>
-          </GlitchText>
-          <p className="text-xl text-slate-400 font-medium max-w-2xl mx-auto">
-            Key terms and concepts in MCP Agent Mail.
+    <main id="main-content" tabIndex={-1} style={{ "--chapter": "var(--k-teal)" } as CSSProperties}>
+      <JsonLd data={definedTermSetJsonLd()} />
+      <header className="page-head" id="glossary-hero">
+        <div className="wrap">
+          <p className="kick">
+            <span className="num">{sorted.length}</span>
+            <i aria-hidden="true" />
+            Glossary
+          </p>
+          <h1 className="d2">
+            Every term, <em className="g">in a sentence or two.</em>
+          </h1>
+          <p className="lede">
+            The words Agent Mail and its coordinating agents use, from <b>acknowledgement</b> to{" "}
+            <b>write-behind queue</b>, checked against the v{facts.version} source. Each one links to the chapter that
+            shows it at work.
           </p>
         </div>
-      </section>
+      </header>
 
-      <div className="mx-auto max-w-4xl px-6 pb-32">
-        <section id="glossary-search" data-scaffold-slot="search-controls">
-          <div className="sticky top-24 z-30 mb-12">
-            <SyncContainer withNodes={false} withLines={false} className="glass-modern p-2">
-              <div className="flex items-center gap-3 px-4">
-                <Search className="h-5 w-5 text-slate-500 shrink-0" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => searchForm.setFieldValue("query", e.target.value)}
-                  placeholder="Search terms..."
-                  aria-label="Search glossary terms"
-                  className="flex-1 bg-transparent text-white placeholder:text-slate-600 text-sm font-medium py-3 outline-none"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => searchForm.setFieldValue("query", "")}
-                    aria-label="Clear search"
-                    className="text-slate-500 hover:text-white transition-colors"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            </SyncContainer>
-          </div>
-        </section>
+      <div className={`wrap ${s.body}`}>
+        <GlossaryFilter total={sorted.length} chapters={chapters.map((c) => ({ id: c.id, label: c.label, colour: c.colour }))} />
 
-        <section id="glossary-index" data-scaffold-slot="term-index" className="space-y-12">
-          {virtualRows.length > 0 && (
-            <div ref={listRef} className="max-h-[72vh] overflow-y-auto pr-2 custom-scrollbar">
-              <div
-                className="relative w-full"
-                style={{ height: `${rowVirtualizer.getTotalSize()}px` }}
-              >
-                {rowVirtualizer.getVirtualItems().map((virtualItem) => {
-                  const row = virtualRows[virtualItem.index];
-                  if (!row) return null;
-
+        <div id="glossary-terms" className={s.index}>
+          {byLetter(sorted).map(([letter, terms]) => (
+            <section key={letter} className={s.letter} data-glossary-letter={letter} aria-label={`Terms starting with ${letter}`}>
+              <h2 className={s.mark} aria-hidden="true">
+                {letter}
+              </h2>
+              <dl className={s.terms}>
+                {terms.map((t) => {
+                  const c = chapterOf.get(t.chapter)!;
                   return (
                     <div
-                      key={row.id}
-                      ref={rowVirtualizer.measureElement}
-                      data-index={virtualItem.index}
-                      className="absolute left-0 top-0 w-full"
-                      style={{ transform: `translateY(${virtualItem.start}px)` }}
+                      key={t.term}
+                      id={termId(t.term)}
+                      className={s.entry}
+                      data-glossary-entry=""
+                      data-chapter={t.chapter}
+                      data-search={`${t.term}\n${t.short}\n${t.long}\n${c.label}`.toLowerCase()}
+                      style={{ "--chapter": c.colour } as CSSProperties}
                     >
-                      {row.type === "heading" ? (
-                        <h2 className="text-sm font-black text-blue-500/60 uppercase tracking-[0.4em] pb-3 pt-5">
-                          {row.letter}
-                        </h2>
-                      ) : (
-                        <motion.button
-                          type="button"
-                          onClick={() => setSelected(selected === row.term.term ? null : row.term.term)}
-                          whileHover={{ x: 4 }}
-                          aria-expanded={selected === row.term.term}
-                          className="w-full text-left rounded-xl border border-white/5 bg-white/[0.02] p-6 hover:border-blue-500/20 hover:bg-white/[0.04] transition-all mb-3"
-                        >
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-lg font-black text-white">{row.term.term}</h3>
-                            <span aria-hidden="true" className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
-                              {selected === row.term.term ? "▼" : "▶"}
-                            </span>
-                          </div>
-                          <p className="text-sm text-slate-400 mt-1">{row.term.short}</p>
-
-                          <AnimatePresence>
-                            {selected === row.term.term && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                className="overflow-hidden"
-                              >
-                                <p className="text-sm text-slate-300 mt-4 pt-4 border-t border-white/5 leading-relaxed">
-                                  {row.term.long}
-                                </p>
-                                {(() => {
-                                  const crossLinks = crossLinksByTerm.get(row.term.term);
-                                  if (!crossLinks) return null;
-                                  return (
-                                    <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/5">
-                                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">See also:</span>
-                                      {crossLinks.map((link) => {
-                                        const safeHref = toSafeHref(link.href);
-                                        if (!safeHref) return null;
-                                        const internal = isInternalHref(safeHref);
-                                        if (internal) {
-                                          return (
-                                            <Link
-                                              key={safeHref}
-                                              href={safeHref}
-                                              className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-                                            >
-                                              {link.label}
-                                            </Link>
-                                          );
-                                        }
-                                        return (
-                                          <a
-                                            key={safeHref}
-                                            href={safeHref}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-                                          >
-                                            {link.label}
-                                          </a>
-                                        );
-                                      })}
-                                    </div>
-                                  );
-                                })()}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </motion.button>
-                      )}
+                      <dt>
+                        <a href={`#${termId(t.term)}`} className={s.term}>
+                          {t.term}
+                        </a>
+                        <span className={s.short}>{t.short}</span>
+                      </dt>
+                      <dd>
+                        <p>{prose(t.long)}</p>
+                        <a href={`/${t.chapter}`} className={s.chapter}>
+                          <span className="joint" aria-hidden="true" />
+                          {c.label}
+                          <ArrowRight aria-hidden="true" />
+                        </a>
+                      </dd>
                     </div>
                   );
                 })}
-              </div>
-            </div>
-          )}
-        </section>
+              </dl>
+            </section>
+          ))}
+        </div>
 
-        <section
-          id="glossary-empty-state"
-          data-scaffold-slot="empty-state"
-          aria-live="polite"
-          className={filtered.length === 0 ? "text-center py-20" : "hidden"}
-        >
-          <p className="text-slate-500 text-lg">No terms match &ldquo;{search}&rdquo;</p>
-        </section>
-
-        <section
-          id="glossary-faq"
-          data-scaffold-slot="faq-module"
-          className="mt-16"
-        >
-          <h2 className="text-3xl font-black tracking-tight text-white mb-8">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {generalFaq.map((item, i) => (
-              <FaqAccordion key={i} question={item.question} answer={item.answer} />
-            ))}
-          </div>
-        </section>
+        <p id="glossary-empty" className={s.empty} hidden>
+          No term matches that. Try a shorter word, or clear the filter.
+        </p>
       </div>
     </main>
   );

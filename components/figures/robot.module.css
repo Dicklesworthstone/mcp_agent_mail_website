@@ -1,0 +1,278 @@
+/* am robot status in TOON and in JSON, its alerts and next actions picked out, and the command strip. */
+
+.root {
+  container-type: inline-size;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+/* The format switch: two radios styled like the design system's .seg buttons, read by CSS. */
+.seg {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.28);
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.seg label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 1rem;
+  border-radius: 0.78rem;
+  font: 600 0.84rem/1 var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.seg label:hover {
+  color: #fff;
+}
+.seg input:checked + label {
+  background: color-mix(in srgb, var(--chapter) 17%, transparent);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 42%, transparent);
+}
+.seg input:focus-visible + label {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 2px;
+}
+.tokens {
+  font: 400 0.78rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.tokens b {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+
+/* ---- The reply ---- */
+.views {
+  margin-top: 0.9rem;
+}
+.view[data-f="json"] {
+  display: none;
+}
+.root:has(input[value="json"]:checked) .view[data-f="json"] {
+  display: block;
+}
+.root:has(input[value="json"]:checked) .view[data-f="toon"] {
+  display: none;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+}
+.head code {
+  color: var(--soft);
+  letter-spacing: 0;
+}
+.head code::before {
+  content: "$ ";
+  color: var(--faint);
+}
+.scroll {
+  position: relative;
+  height: 27rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.2rem), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 2.2rem), transparent);
+}
+.code {
+  margin: 0;
+  padding: 0.85rem 0 2.4rem;
+  font: 400 0.76rem/1.62 var(--mono);
+  color: #d5deea;
+  tab-size: 2;
+}
+.line {
+  display: block;
+  padding: 0 1rem 0 calc(1rem + 2ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.line.alert {
+  background: rgb(246 196 83 / 0.075);
+  box-shadow: inset 2px 0 0 var(--warn);
+}
+.line.action {
+  background: color-mix(in srgb, var(--chapter) 9%, transparent);
+  box-shadow: inset 2px 0 0 var(--chapter);
+}
+.k {
+  color: var(--k-cyan);
+}
+.h {
+  color: var(--faint);
+}
+.str {
+  color: #a6ecc2;
+}
+.n {
+  color: var(--k-amber);
+}
+.p {
+  color: var(--faint);
+}
+.word {
+  white-space: nowrap;
+}
+.cmd {
+  color: color-mix(in srgb, var(--chapter) 55%, #fff);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--chapter) 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.trim {
+  padding: 0.6rem 1rem 0.7rem;
+  border-top: 1px solid var(--line);
+  font: 400 0.72rem/1.5 var(--mono);
+  color: var(--faint);
+}
+
+/* ---- What the agent does with it ---- */
+.calls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.call h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: #fff;
+}
+.call h4 code {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+.call h4 i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  background: var(--sw);
+}
+.call ul {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+.alertItem {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(246 196 83 / 0.25);
+  border-radius: 0.7rem;
+  background: rgb(246 196 83 / 0.05);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.alertItem code,
+.actionItem code {
+  font: 500 0.74rem/1.5 var(--mono);
+  color: color-mix(in srgb, var(--chapter) 55%, #fff);
+}
+.alertItem code::before {
+  content: "→ ";
+  color: var(--faint);
+}
+.actionItem {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 25%, transparent);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--chapter) 5%, transparent);
+}
+.actionItem code::before {
+  content: "$ ";
+  color: var(--faint);
+}
+
+/* ---- The command strip ---- */
+.strip {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.stripHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.stripHead b {
+  color: #fff;
+  font-weight: 650;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.chips li {
+  font: 500 0.74rem/1.35 var(--mono);
+}
+.chips .on {
+  border-color: color-mix(in srgb, var(--chapter) 50%, transparent);
+  background: color-mix(in srgb, var(--chapter) 12%, transparent);
+  color: #fff;
+}
+.defs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  font-size: 0.84rem;
+}
+.defs dt {
+  font: 500 0.78rem/1.5 var(--mono);
+  color: color-mix(in srgb, var(--chapter) 55%, #fff);
+}
+.defs dd {
+  color: var(--muted);
+}
+
+@container (max-width: 640px) {
+  .calls {
+    grid-template-columns: 1fr;
+  }
+  .head span {
+    display: none;
+  }
+  .scroll {
+    height: 24rem;
+  }
+  .defs {
+    grid-template-columns: 1fr;
+    gap: 0 0;
+  }
+  .defs dd {
+    margin-bottom: 0.5rem;
+  }
+}

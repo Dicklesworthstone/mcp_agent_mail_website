@@ -12,7 +12,7 @@ import s from "./release-trend.module.css";
 /**
  * Which tagged release each measured main-branch build went out in.
  * `git merge-base --is-ancestor 35bd0a17 v0.3.38` and `git merge-base --is-ancestor 62740a64 v0.3.40`
- * both succeed in mcp_agent_mail_rust (and neither commit is in the release before).
+ * both succeed in mcp_agent_mail_rust, and the same check fails against v0.3.37 and v0.3.39.
  */
 const SHIPPED_IN: Record<string, string> = {
   "main@35bd0a17": "v0.3.38",
@@ -119,14 +119,17 @@ function times(r: number): string {
   return r >= 10 ? `${Math.round(r)}` : r.toFixed(1);
 }
 
-/** A zero-based scale: the smallest round maximum with three or four intervals. */
+/**
+ * A zero-based scale: the smallest round maximum with two to four intervals, and the fewest
+ * intervals for that maximum, so the tick labels fit a phone-width panel.
+ */
 function scale(max: number): { top: number; n: number } {
   let best = { top: Infinity, n: 0 };
   for (let k = -3; k <= 2; k++) {
     for (const m of [1, 2, 2.5, 5]) {
       const step = m * 10 ** k;
       const n = Math.ceil(max / step - 1e-9);
-      if (n < 3 || n > 4) continue;
+      if (n < 2 || n > 4) continue;
       const top = n * step;
       if (top < best.top - 1e-9 || (Math.abs(top - best.top) < 1e-9 && n < best.n)) best = { top, n };
     }

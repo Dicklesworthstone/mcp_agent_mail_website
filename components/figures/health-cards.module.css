@@ -1,0 +1,348 @@
+/* Agent health report cards: a band ladder, then one card per agent with its five weighted signals. */
+
+.root {
+  container-type: inline-size;
+  --gA: var(--ok);
+  --gB: var(--k-teal);
+  --gC: var(--k-orange);
+  --gD: var(--k-coral);
+  --gF: var(--refuse);
+}
+
+/* ---- The band ladder ---- */
+.ladder {
+  position: relative;
+  padding: 3.3rem 0 0.6rem;
+}
+.bands {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  height: 0.9rem;
+}
+.bands span {
+  position: relative;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--g) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g) 40%, transparent);
+}
+.bands b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 0.66rem/1 var(--mono);
+  color: color-mix(in srgb, var(--g) 80%, #fff);
+}
+.ticks {
+  position: relative;
+  height: 1rem;
+  margin-top: 0.3rem;
+  font: 400 0.66rem/1 var(--mono);
+  color: var(--faint);
+}
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.ticks span:first-child {
+  transform: none;
+}
+.ticks span:last-child {
+  transform: translateX(-100%);
+}
+.pin {
+  position: absolute;
+  top: 3.3rem;
+  width: 0;
+  height: 0.9rem;
+}
+/* A leader from the label down to the dot. */
+.pin::after {
+  content: "";
+  position: absolute;
+  left: -0.5px;
+  bottom: 100%;
+  width: 1px;
+  height: 0.55rem;
+  background: color-mix(in srgb, var(--a) 60%, transparent);
+}
+.pin.down::after {
+  height: 1.8rem;
+}
+.pin::before {
+  content: "";
+  position: absolute;
+  left: -0.36rem;
+  top: 0.09rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow:
+    0 0 0 2px #070b14,
+    0 0 10px var(--a);
+}
+.pin span {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  font: 500 0.72rem/1 var(--mono);
+  color: var(--soft);
+  white-space: nowrap;
+}
+.pin span b {
+  font-weight: 600;
+  color: #fff;
+}
+.pin span i {
+  font-style: normal;
+}
+.pin.up span {
+  bottom: 1.55rem;
+}
+.pin.down span {
+  bottom: 2.8rem;
+}
+.legend {
+  max-width: 62rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.legend b {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* ---- Cards ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.95rem 0.95rem 0.85rem;
+  border: 1px solid var(--line-2);
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--a) 7%, transparent), transparent 7rem),
+    rgb(0 0 0 / 0.3);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 2px;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--a);
+  opacity: 0.8;
+}
+.card.flag {
+  border-color: color-mix(in srgb, var(--gC) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gC) 18%, transparent), 0 18px 40px -26px var(--gC);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.who {
+  min-width: 0;
+}
+.who b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.who span {
+  display: block;
+  margin-top: 0.15rem;
+  font: 400 0.7rem/1.3 var(--mono);
+  color: var(--faint);
+}
+.grade {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  flex: none;
+}
+.letter {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--g);
+}
+.score {
+  font: 600 0.95rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.stack {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 0.6rem;
+  margin-top: 0.85rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.05);
+  overflow: hidden;
+}
+.stack i {
+  height: 100%;
+  background: var(--chapter);
+}
+.stack i:nth-child(2) {
+  opacity: 0.8;
+}
+.stack i:nth-child(3) {
+  opacity: 0.64;
+}
+.stack i:nth-child(4) {
+  opacity: 0.5;
+}
+.stack i:nth-child(5) {
+  opacity: 0.38;
+}
+.stackNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font: 400 0.66rem/1.3 var(--mono);
+  color: var(--faint);
+}
+.metrics {
+  display: grid;
+  gap: 0.62rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.mHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--soft);
+}
+.mHead em {
+  font: 500 0.7rem/1.25 var(--mono);
+  font-style: normal;
+  color: var(--faint);
+}
+.mBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.1rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.28rem;
+}
+.track {
+  height: 0.38rem;
+  border-radius: 0.2rem;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 0.2rem;
+  background: var(--chapter);
+  transform-origin: left;
+}
+.weak .track i {
+  background: var(--refuse);
+}
+.na .track {
+  background: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.08) 0 2px, transparent 2px 5px);
+}
+.val {
+  font: 600 0.76rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--soft);
+}
+.weak .val {
+  color: #ffb3bf;
+}
+.na .val {
+  color: var(--faint);
+}
+.ev {
+  margin-top: 0.22rem;
+  font: 400 0.69rem/1.35 var(--mono);
+  color: var(--muted);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font: 400 0.68rem/1.3 var(--mono);
+  color: var(--faint);
+}
+.flagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--gC) 45%, transparent);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--gC) 10%, transparent);
+  color: color-mix(in srgb, var(--gC) 70%, #fff);
+  font: 600 0.68rem/1.2 var(--sans);
+}
+.flagChip::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--gC);
+}
+
+@container (max-width: 1120px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* An odd card out (the weakest, as the cards run best first) spans the row, its signals in three columns. */
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .card:last-child:nth-child(odd) .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.2rem;
+  }
+}
+@container (max-width: 520px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card:last-child:nth-child(odd) .metrics {
+    grid-template-columns: 1fr;
+  }
+  .pin span {
+    font-size: 0.66rem;
+  }
+  .pin span i {
+    display: none;
+  }
+}

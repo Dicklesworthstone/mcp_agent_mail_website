@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/getting-started" },
   openGraph: { title: `${title} · MCP Agent Mail`, description, url: "/getting-started" },
-  twitter: { title: `${title} · MCP Agent Mail`, description },
+  twitter: { card: "summary_large_image", title: `${title} · MCP Agent Mail`, description },
 };
 
 const codexConfig = `[mcp_servers.mcp_agent_mail]

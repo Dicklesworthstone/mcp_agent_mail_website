@@ -19,17 +19,21 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   useEffect(() => {
     const root = document.documentElement;
     const cleanups: Array<() => void> = [];
+    // Tells the layout's inline script the shell is running, so it leaves the motion armed.
+    (window as Window & { __amShell?: boolean }).__amShell = true;
 
     // A chapter's own page (/mail, /atc, …) opens at that chapter, unless the address names a place.
     const start = document.querySelector<HTMLElement>("main[data-start]")?.dataset.start;
     if (start && !window.location.hash) {
       document.getElementById(start)?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-    // On a page that holds the tour, chapter links ("/#mail") stay in the page instead of loading the home page.
-    if (document.querySelector("section.chapter")) {
-      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="/#"]')) {
-        a.setAttribute("href", a.getAttribute("href")!.slice(1));
-      }
+    // Chapter links (`data-chapter-link`) stay in the page on a page that holds the tour, and point
+    // at the home page anywhere else. Both directions are set on every navigation: the header and
+    // footer belong to the layout and outlive client-side page changes.
+    const onTour = Boolean(document.querySelector("section.chapter"));
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-chapter-link]")) {
+      const id = a.dataset.chapterLink!;
+      a.setAttribute("href", onTour ? `#${id}` : `/#${id}`);
     }
 
     // Scrolled: a sentinel at the top of the page leaves the view once the page has moved.

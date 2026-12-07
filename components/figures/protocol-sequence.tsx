@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { Figure } from "@/components/home/parts";
+import { Figure } from "@/components/home/figure";
 import s from "./protocol-sequence.module.css";
 
 /* ------------------------------------------------------------------------------------------------
@@ -46,8 +46,10 @@ export function JsonText({ text }: { text: string }) {
     const at = m.index ?? 0;
     if (at > last) out.push(<span className="p" key={i++}>{text.slice(last, at)}</span>);
     if (m[1]) {
+      // A value without spaces (a timestamp, a path) wraps as a whole, never mid-token.
+      const cls = m[2] ? "k" : /\s/.test(m[1]) ? "s" : "s nw";
       out.push(
-        <span className={m[2] ? "k" : "s"} key={i++}>
+        <span className={cls} key={i++}>
           {m[1]}
         </span>,
       );
@@ -63,6 +65,19 @@ export function JsonText({ text }: { text: string }) {
   }
   if (last < text.length) out.push(<span className="p" key={i++}>{text.slice(last)}</span>);
   return <>{out}</>;
+}
+
+/**
+ * The states a figure has shown so far, the current one included (`null` is no state), plus any it
+ * names as present from the start. Figures that stack one panel per state, cross-fading between
+ * them, build only these panels: the page starts with the panels on screen, and each panel stays
+ * once shown so its fade back still plays. State is adjusted during render, as React documents for
+ * state that follows a changing value.
+ */
+export function useShown<K>(current: K | null, initial: readonly K[] = []): ReadonlySet<K> {
+  const [shown, setShown] = useState<ReadonlySet<K>>(() => new Set(current === null ? initial : [...initial, current]));
+  if (current !== null && !shown.has(current)) setShown(new Set(shown).add(current));
+  return shown;
 }
 
 /** Shell text: the prompt line in cyan, `ERROR:` lines in red, the rest as printed. */
@@ -115,6 +130,8 @@ const LEASES = [
 ];
 const BODY =
   "`Session::refresh` now returns `Result<Session, AuthError>`. Please update the tests in `tests/api/` before 15:00.";
+/** RedStone's commit; the hook reads the committer's name from AGENT_NAME (guard/src/lib.rs:2188). */
+const COMMIT = '$ git status --short\nM  src/auth/token.rs\n$ AGENT_NAME=RedStone git commit -m "Shorten token TTL"';
 
 type Io = { kind: "json"; value: unknown; abridged?: boolean } | { kind: "shell"; text: string };
 
@@ -169,8 +186,8 @@ const STEPS: Step[] = [
       kind: "json",
       abridged: true,
       value: {
-        project: { id: 3, slug: "data-projects-acme-api", human_key: PROJECT },
-        agent: { id: 17, name: "GreenCastle", program: "claude-code", model: "opus-4.6" },
+        project: { id: 3, slug: "data-projects-acme-api" },
+        agent: { id: 17, name: "GreenCastle" },
         file_reservations: {
           granted: [
             {
@@ -356,10 +373,8 @@ const STEPS: Step[] = [
               id: 1482,
               thread_id: "br-412",
               subject: "[br-412] Session API changes",
-              importance: "normal",
               ack_required: true,
               created_ts: `${DAY}14:09:30.640115Z`,
-              from: "GreenCastle",
               to: ["BlueLake"],
             },
           },
@@ -450,7 +465,7 @@ const STEPS: Step[] = [
     call: "git commit",
     callHint: "src/auth/token.rs",
     reply: "refused",
-    replyHint: " · GreenCastle holds src/auth/**",
+    replyHint: " · GreenCastle's lease",
     ok: false,
     chip: "exit 1",
     title: "The guard stops a collision.",
@@ -460,7 +475,7 @@ const STEPS: Step[] = [
         pre-commit hook finds GreenCastle&apos;s lease and refuses the commit.
       </>
     ),
-    request: { kind: "shell", text: '$ AGENT_NAME=RedStone git commit -m "Shorten token TTL"' },
+    request: { kind: "shell", text: COMMIT },
     response: {
       kind: "shell",
       text: [
@@ -513,7 +528,7 @@ const STEPS: Step[] = [
         The same command, and no lease stands in the way: the hook exits quietly and Git records the commit.
       </>
     ),
-    request: { kind: "shell", text: '$ AGENT_NAME=RedStone git commit -m "Shorten token TTL"' },
+    request: { kind: "shell", text: COMMIT },
     response: {
       kind: "shell",
       text: "[main 7c41e09] Shorten token TTL\n 1 file changed, 3 insertions(+), 3 deletions(-)",
@@ -568,7 +583,7 @@ export default function ProtocolSequence() {
           if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.25 },
     );
     io.observe(el);
     const vis = () => setHidden(document.hidden);
@@ -598,6 +613,9 @@ export default function ProtocolSequence() {
     setPlaying(true);
   };
 
+  // A step's request and reply are built the first time the step is shown. The wells sit absolutely
+  // in their box, so the figure's size never depends on which of them exist.
+  const shown = useShown(step);
   const cur = STEPS[step - 1]!;
   const leases = LEASES.filter((l) => step >= l.from && step < l.to + (l.to === N ? 1 : 0)).length;
 
@@ -619,7 +637,7 @@ export default function ProtocolSequence() {
             <button type="button" className={s.btn} onClick={() => go(step - 1)} disabled={step === 1} aria-label="Previous step">
               <ChevronLeft aria-hidden="true" />
             </button>
-            <button type="button" className={`${s.btn} ${s.play}`} onClick={toggle} aria-pressed={playing}>
+            <button type="button" className={`${s.btn} ${s.play}`} onClick={toggle} data-on={playing || undefined}>
               {playing ? <Pause aria-hidden="true" /> : step >= N ? <RotateCcw aria-hidden="true" /> : <Play aria-hidden="true" />}
               <span>{playing ? "Pause" : step >= N ? "Replay" : "Play"}</span>
             </button>
@@ -631,9 +649,13 @@ export default function ProtocolSequence() {
             </span>
           </div>
           <span className={`${s.clock} num`}>{cur.at} UTC</span>
+          <span className={s.timer} aria-hidden="true">
+            {playing && step < N && <i key={`${step}-${inView && !hidden}`} data-run={(inView && !hidden) || undefined} />}
+          </span>
         </div>
 
-        <div className={s.captions} aria-live="polite">
+        {/* Announced when the reader steps; silent while autoplay advances on its own. */}
+        <div className={s.captions} aria-live={playing ? "off" : "polite"}>
           {STEPS.map((st, i) => (
             <p key={i} className={s.caption} data-on={i + 1 === step || undefined} aria-hidden={i + 1 !== step}>
               <b>{st.title}</b> {st.text}
@@ -642,6 +664,7 @@ export default function ProtocolSequence() {
         </div>
 
         <div className={s.stage}>
+          <div className={s.diagram}>
           <div className={s.lanes} role="group" aria-label="Sequence of tool calls, one row per step">
             <span className={s.band} aria-hidden="true" />
             {LANES.map((l, i) => (
@@ -772,13 +795,39 @@ export default function ProtocolSequence() {
               );
             })}
           </div>
+          <ul className={s.legend} aria-label="Key">
+            <li>
+              <i className={s.kCall} aria-hidden="true" />
+              tool call
+            </li>
+            <li>
+              <i className={s.kReply} aria-hidden="true" />
+              reply
+            </li>
+            <li>
+              <i className={s.kLease} aria-hidden="true" />
+              file lease, from grant to release
+            </li>
+            <li>
+              <i className={s.kHit} aria-hidden="true" />
+              the lease a call ran into
+            </li>
+          </ul>
+          </div>
 
           <div className={s.wells}>
             {STEPS.map((st, i) => {
+              if (!shown.has(i + 1)) return null;
               const on = i + 1 === step;
               const shell = st.request.kind === "shell";
               return (
-                <div key={i} className={`well ${s.well}`} data-on={on || undefined} aria-hidden={!on}>
+                <div
+                  key={i}
+                  className={`well ${s.well}`}
+                  data-on={on || undefined}
+                  data-late={i > 0 || undefined}
+                  aria-hidden={!on}
+                >
                   <div className="well-head">
                     <span>
                       {shell ? "SHELL" : "REQUEST"} ·{" "}

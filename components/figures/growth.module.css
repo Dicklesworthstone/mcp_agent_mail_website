@@ -244,7 +244,11 @@
   bottom: calc(100% - 0.45rem);
   width: 1px;
   height: var(--guide);
-  background: linear-gradient(to top, color-mix(in srgb, var(--chapter) 75%, transparent), transparent);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--chapter) 80%, transparent),
+    color-mix(in srgb, var(--chapter) 30%, transparent)
+  );
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s;

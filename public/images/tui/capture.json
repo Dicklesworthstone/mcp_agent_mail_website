@@ -1,6 +1,6 @@
 {
   "by": "scripts/capture-tui.ts",
-  "captured_at": "2026-12-07T05:09:17Z",
+  "captured_at": "2026-12-07T06:12:52Z",
   "from": "http://127.0.0.1:8783/",
   "runner_built_at": "2026-12-07T04:38:11Z",
   "runner_source_revision": "e6db86448f0a559e18df8dc35e3ef18eb4b6dee3",
@@ -17,8 +17,8 @@
       "name": "Dashboard",
       "file": "dashboard.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 59602,
+      "height": 480,
+      "bytes": 59732,
       "quality": 0.5
     },
     {
@@ -27,9 +27,9 @@
       "name": "Messages",
       "file": "messages.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 67996,
-      "quality": 0.5
+      "height": 480,
+      "bytes": 63290,
+      "quality": 0.4
     },
     {
       "id": "threads",
@@ -37,8 +37,8 @@
       "name": "Threads",
       "file": "threads.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 57748,
+      "height": 480,
+      "bytes": 57526,
       "quality": 0.78
     },
     {
@@ -47,8 +47,8 @@
       "name": "Agents",
       "file": "agents.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 58110,
+      "height": 480,
+      "bytes": 58114,
       "quality": 0.82
     },
     {
@@ -57,8 +57,8 @@
       "name": "Search",
       "file": "search.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 59730,
+      "height": 480,
+      "bytes": 59804,
       "quality": 0.6
     },
     {
@@ -67,8 +67,8 @@
       "name": "Reservations",
       "file": "reservations.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 49800,
+      "height": 480,
+      "bytes": 49522,
       "quality": 0.9
     },
     {
@@ -77,8 +77,8 @@
       "name": "Tool Metrics",
       "file": "tool-metrics.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 57204,
+      "height": 480,
+      "bytes": 57198,
       "quality": 0.74
     },
     {
@@ -87,8 +87,8 @@
       "name": "System Health",
       "file": "system-health.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 35224,
+      "height": 480,
+      "bytes": 35064,
       "quality": 0.9
     },
     {
@@ -97,8 +97,8 @@
       "name": "Timeline",
       "file": "timeline.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 61120,
+      "height": 480,
+      "bytes": 61318,
       "quality": 0.6
     },
     {
@@ -107,8 +107,8 @@
       "name": "Projects",
       "file": "projects.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 58700,
+      "height": 480,
+      "bytes": 58272,
       "quality": 0.78
     },
     {
@@ -117,8 +117,8 @@
       "name": "Contacts",
       "file": "contacts.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 59142,
+      "height": 480,
+      "bytes": 59024,
       "quality": 0.6
     },
     {
@@ -127,8 +127,8 @@
       "name": "Explorer",
       "file": "explorer.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 60586,
+      "height": 480,
+      "bytes": 60598,
       "quality": 0.6
     },
     {
@@ -137,8 +137,8 @@
       "name": "Analytics",
       "file": "analytics.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 34044,
+      "height": 480,
+      "bytes": 34038,
       "quality": 0.9
     },
     {
@@ -147,8 +147,8 @@
       "name": "Attachments",
       "file": "attachments.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 28530,
+      "height": 480,
+      "bytes": 28402,
       "quality": 0.9
     },
     {
@@ -157,8 +157,8 @@
       "name": "Archive Browser",
       "file": "archive-browser.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 28646,
+      "height": 480,
+      "bytes": 28602,
       "quality": 0.9
     },
     {
@@ -167,8 +167,8 @@
       "name": "ATC",
       "file": "atc.webp",
       "width": 960,
-      "height": 481,
-      "bytes": 59800,
+      "height": 480,
+      "bytes": 59604,
       "quality": 0.82
     }
   ]

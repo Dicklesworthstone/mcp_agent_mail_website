@@ -1,0 +1,295 @@
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+}
+.lede {
+  flex: 1 1 18rem;
+  min-height: 2.9em;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ---------- The pipeline: one wide drawing, one tall one for phones ---------- */
+.stageWrap {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(40rem 16rem at 20% 0%, color-mix(in srgb, var(--chapter) 6%, transparent), transparent 70%),
+    rgb(0 0 0 / 0.26);
+  padding: 0.4rem;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tall {
+  display: none;
+}
+@container (max-width: 599px) {
+  .wide {
+    display: none;
+  }
+  .tall {
+    display: block;
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+}
+
+.box {
+  fill: #0a111b;
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.async .box {
+  fill: #08100f;
+  stroke-dasharray: 4 3;
+}
+.glow {
+  fill: color-mix(in srgb, var(--chapter) 10%, transparent);
+  stroke: var(--chapter);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.title {
+  font: 650 13px var(--sans);
+  letter-spacing: -0.01em;
+  fill: #fff;
+}
+.mono {
+  font: 500 11px var(--mono);
+  fill: color-mix(in srgb, var(--chapter) 55%, #fff);
+}
+.note {
+  font: 400 11px var(--sans);
+  fill: var(--muted);
+}
+.tall .mono {
+  font-size: 10.5px;
+}
+.slots circle {
+  fill: var(--line-2);
+}
+
+.arrow line {
+  stroke: var(--line-3);
+  stroke-width: 1.3;
+}
+.arrow polygon {
+  fill: var(--line-3);
+}
+.replyPath {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ok) 45%, transparent);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 4;
+  stroke-linejoin: round;
+}
+.pathLabel {
+  font: 500 11px var(--mono);
+  fill: color-mix(in srgb, var(--ok) 75%, #fff);
+}
+.tall .pathLabel {
+  font-size: 10.5px;
+}
+
+.clockFace {
+  fill: #050a10;
+  stroke: var(--line-3);
+}
+.clockHand {
+  stroke: var(--chapter);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.logLabel {
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--faint);
+}
+.commitRing {
+  fill: #06110a;
+  stroke: var(--chapter);
+  stroke-width: 2;
+}
+.commitText {
+  font: 500 11.5px var(--mono);
+  font-variant-ligatures: none;
+  fill: var(--soft);
+}
+.tall .commitText {
+  font-size: 10.5px;
+}
+.hash {
+  font: 500 11px var(--mono);
+  fill: var(--chapter);
+}
+.pill {
+  fill: color-mix(in srgb, var(--chapter) 9%, #050a10);
+  stroke: color-mix(in srgb, var(--chapter) 55%, transparent);
+}
+.commit {
+  transition: opacity 0.3s;
+}
+.waiting {
+  font: 400 11px var(--mono);
+  fill: var(--faint);
+  transition: opacity 0.3s;
+}
+
+.readLabel {
+  font: 500 11px var(--mono);
+  fill: var(--a-blue);
+}
+.aside {
+  font: 400 11.5px var(--sans);
+  fill: var(--muted);
+}
+/* The wide drawing scales down on laptop screens; its small text starts a size up. */
+.wide .mono,
+.wide .note,
+.wide .pathLabel,
+.wide .commitText,
+.wide .hash,
+.wide .waiting,
+.wide .readLabel {
+  font-size: 12px;
+}
+.wide .aside {
+  font-size: 12.5px;
+}
+.wide .logLabel {
+  font-size: 11px;
+}
+
+.dot {
+  stroke: #04070b;
+  stroke-width: 1.2;
+}
+.ack {
+  fill: var(--ok);
+}
+.read {
+  fill: var(--a-blue);
+}
+
+/* ---------- The archive on disk ---------- */
+.archive {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.26);
+  overflow: hidden;
+}
+.archHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font: 500 0.68rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.legend i {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+}
+.kWritten {
+  background: var(--warn);
+}
+.kCommitted {
+  background: var(--chapter);
+}
+.archive ul {
+  margin: 0;
+  padding: 0.45rem 0;
+  list-style: none;
+}
+.arow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.18rem 0.9rem 0.18rem calc(0.9rem + var(--depth) * 1rem);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+.arow code {
+  min-width: 0;
+  font-size: 1em;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.ph {
+  color: var(--faint);
+}
+.anote {
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.state {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--line-2);
+  transform: translateY(-0.05rem);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.arow[data-row="root"] .state,
+.arow[data-row="other"] .state {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.arow[data-state="written"] .state {
+  background: var(--warn);
+  box-shadow: 0 0 8px rgb(246 196 83 / 0.6);
+}
+.arow[data-state="committed"] .state {
+  background: var(--chapter);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--chapter) 60%, transparent);
+}
+.arow[data-state="committed"] code,
+.arow[data-state="written"] code {
+  color: #fff;
+}
+@container (max-width: 559px) {
+  .anote {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .commit,
+  .state {
+    transition: none;
+  }
+}

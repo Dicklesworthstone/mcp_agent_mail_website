@@ -37,7 +37,7 @@ export default function Durability() {
             Fast reads from SQLite. <em className="g">The truth in Git.</em>
           </>
         }
-        kicker="A send writes the database first, then queues Markdown copies for the archive; a commit coalescer folds bursts of writes into a few commits. Reads never wait for Git, and Git never loses what the database confirmed."
+        kicker="A send writes the database first, then queues Markdown copies for the archive; a commit coalescer folds bursts of writes into a few commits. Reads never wait for Git, and the archive catches up from the database in the background."
         points={[
           <>
             <b>FrankenSQLite underneath.</b> A pure-Rust SQLite engine with concurrent writers, in WAL mode with

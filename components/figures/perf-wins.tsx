@@ -195,12 +195,12 @@ export default function PerfWins() {
         </div>
         <ol className={s.groups}>
           {groups.map((g, i) => (
-            <li key={i} className={s.group}>
+            <li key={i}>
               <div className={s.head}>
                 <p className={s.title}>{g.title}</p>
                 <p className={s.context}>{g.context}</p>
               </div>
-              <ul className={s.rows}>
+              <ul>
                 {g.rows.map((r) => (
                   <PairRow key={r.label} row={r} />
                 ))}

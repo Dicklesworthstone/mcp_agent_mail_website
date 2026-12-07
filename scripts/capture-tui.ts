@@ -18,7 +18,7 @@
  * (960 x 480 CSS px), rendered at 2x and scaled to 960 px wide.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { chromium, type Page } from "playwright-core";
 
 interface Screen {
@@ -39,7 +39,8 @@ const WIDTH = Number(arg("width", "960"));
 const MAX_BYTES = Number(arg("max-bytes", String(60 * 1024)));
 const VIEWPORT = Number(arg("viewport", "1032"));
 const DPR = Number(arg("dpr", "2"));
-const OUT = join(ROOT, arg("out", "public/images/tui"));
+// resolve, not join: an absolute --out is used as given rather than nested under the repo.
+const OUT = resolve(ROOT, arg("out", "public/images/tui"));
 
 const TERMINAL = '[data-testid="hero-agent-mail-terminal"]';
 const CANVAS = '[data-testid="hero-agent-mail-canvas"]';
@@ -57,23 +58,28 @@ function keyFor(key: string): string {
   return shifted[key] ?? key;
 }
 
-/** Scale a PNG to `width` and encode it as WebP under `maxBytes`, in the page's own canvas. */
-async function toWebp(page: Page, png: Buffer, width: number, maxBytes: number) {
+/**
+ * Scale a PNG to `width` and encode it as WebP under `maxBytes`, in the page's own canvas. The
+ * source is cropped to the terminal's exact cell grid (`aspect` = rows*16 / cols*8), so a
+ * fractional element box never adds a stray pixel row.
+ */
+async function toWebp(page: Page, png: Buffer, width: number, aspect: number, maxBytes: number) {
   return page.evaluate(
-    async ({ b64, width, maxBytes }) => {
+    async ({ b64, width, aspect, maxBytes }) => {
       const img = new Image();
       img.src = `data:image/png;base64,${b64}`;
       await img.decode();
-      const height = Math.round((img.naturalHeight * width) / img.naturalWidth);
+      const height = Math.round(width * aspect);
+      const srcH = Math.min(img.naturalHeight, Math.round(img.naturalWidth * aspect));
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d")!;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, 0, 0, width, height);
+      ctx.drawImage(img, 0, 0, img.naturalWidth, srcH, 0, 0, width, height);
       let out = { b64: "", bytes: 0, quality: 0 };
-      for (const quality of [0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.65, 0.6, 0.55, 0.5]) {
+      for (const quality of [0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4]) {
         const blob = await new Promise<Blob>((resolve, reject) =>
           canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/webp", quality),
         );
@@ -85,7 +91,7 @@ async function toWebp(page: Page, png: Buffer, width: number, maxBytes: number) 
       }
       return { ...out, width, height };
     },
-    { b64: png.toString("base64"), width, maxBytes },
+    { b64: png.toString("base64"), width, aspect, maxBytes },
   );
 }
 
@@ -100,11 +106,12 @@ try {
     reducedMotion: "no-preference",
   });
   const page = await context.newPage();
-  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  // A dev server may compile the page on first request; give it time.
+  await page.goto(BASE, { waitUntil: "domcontentloaded", timeout: 180_000 });
   await page.waitForFunction(
     (sel) => document.querySelector(sel)?.getAttribute("data-active-screen") === "dashboard",
     TERMINAL,
-    { timeout: 60_000 },
+    { timeout: 120_000 },
   );
   const manifest = (await page.evaluate(async () => {
     const r = await fetch("/agent-mail-dashboard/manifest.v1.json", { cache: "no-store" });
@@ -140,7 +147,7 @@ try {
     await page.waitForTimeout(900);
     await page.mouse.move(0, 0);
     const png = await canvas.screenshot({ type: "png" });
-    const webp = await toWebp(page, png, WIDTH, MAX_BYTES);
+    const webp = await toWebp(page, png, WIDTH, (geometry.rows * 16) / (geometry.cols * 8), MAX_BYTES);
     const slug = screen.id.replace(/_/g, "-");
     const file = `${slug}.webp`;
     writeFileSync(join(OUT, file), Buffer.from(webp.b64, "base64"));

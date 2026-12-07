@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
-import { Figure } from "@/components/home/parts";
+import { Figure } from "@/components/home/figure";
 import s from "./guard.module.css";
 
 /*
@@ -130,13 +130,16 @@ const STEPS: Step[] = [
     label: "Receipt",
     caption: (
       <>
-        Each clean commit leaves a signed admission receipt in <code>.git</code>. Pre-push skips commits that carry one and
-        checks the rest, so a lease taken later never blocks publishing work that was already cleared.
+        Each clean commit leaves an HMAC-signed receipt in <code>.git</code>, bound to this repository. Pre-push skips
+        receipted commits and checks the rest, so a later lease never blocks work already cleared.
       </>
     ),
     body: (
       <>
-        <Cmd>jq . .git/agent-mail-guard-admissions-v1/*-{DB_COMMIT.slice(0, 8)}*.json</Cmd>
+        <Cmd>
+          jq &apos;{"{"}mac, payload: (.payload | del(.binding)){"}"}&apos; .git/agent-mail-guard-admissions-v1/*-
+          {DB_COMMIT.slice(0, 8)}*.json
+        </Cmd>
         {"{\n  "}
         <span className="k">&quot;mac&quot;</span>: <span className="s">&quot;{MAC}&quot;</span>
         {",\n  "}
@@ -146,14 +149,6 @@ const STEPS: Step[] = [
         {",\n    "}
         <span className="k">&quot;archive_observation&quot;</span>: <span className="s">&quot;present&quot;</span>
         {",\n    "}
-        <span className="k">&quot;binding&quot;</span>
-        {": {\n      "}
-        <span className="k">&quot;project&quot;</span>: <span className="s">&quot;{REPO}&quot;</span>
-        {",\n      "}
-        <span className="k">&quot;repository&quot;</span>: <span className="s">&quot;{REPO}&quot;</span>
-        {",\n      "}
-        <span className={s.elide}>… 11 more: archive, policy digest, file identities</span>
-        {"\n    },\n    "}
         <span className="k">&quot;commit&quot;</span>: <span className="s">&quot;{DB_COMMIT}&quot;</span>
         {",\n    "}
         <span className="k">&quot;complete&quot;</span>: <span className="n">true</span>

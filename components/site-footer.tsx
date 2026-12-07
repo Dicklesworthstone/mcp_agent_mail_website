@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { chapters, navItems, siteConfig } from "@/lib/content";
 import { facts, fmt } from "@/lib/facts";
 import { Mark } from "@/components/site-header";
@@ -13,11 +14,11 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="end-grid">
           <div className="end-brand">
-            <a href="/" className="brand" aria-label={`${siteConfig.name}, home`}>
+            <Link href="/" prefetch={false} className="brand" aria-label={`${siteConfig.name}, home`}>
               <Mark id="mark-end" />
               <span>Agent Mail</span>
               <small>MCP</small>
-            </a>
+            </Link>
             <p>
               Mail, file leases and air traffic control for coding agents. One Rust binary,{" "}
               {facts.counts.tools} MCP tools, and a Git ledger of every message.
@@ -28,7 +29,7 @@ export default function SiteFooter() {
             <ul>
               {chapters.map((c) => (
                 <li key={c.id}>
-                  <a href={`/#${c.id}`} style={{ "--chapter": c.colour } as CSSProperties}>
+                  <a href={`/#${c.id}`} data-chapter-link={c.id} style={{ "--chapter": c.colour } as CSSProperties}>
                     <span className="joint" aria-hidden="true" />
                     {c.label}
                   </a>
@@ -61,10 +62,14 @@ export default function SiteFooter() {
             </p>
             <ul>
               <li>
-                <a href="/support">App Support</a>
+                <Link href="/support" prefetch={false}>
+                  App Support
+                </Link>
               </li>
               <li>
-                <a href="/privacy">App Privacy</a>
+                <Link href="/privacy" prefetch={false}>
+                  App Privacy
+                </Link>
               </li>
             </ul>
           </div>

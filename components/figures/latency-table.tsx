@@ -155,7 +155,7 @@ export default function LatencyTable() {
   return (
     <Figure
       title="Hot paths, measured"
-      tag="Criterion · am bench"
+      tag="Criterion · CI baselines"
       foot={
         <>
           Tool medians from Criterion in <code className={s.path}>{tm.source}</code>; search and console frames from{" "}

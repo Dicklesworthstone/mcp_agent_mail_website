@@ -61,7 +61,7 @@ export default function Console() {
             Every screen, <em className="g">one key away.</em>
           </>
         }
-        kicker="Messages, threads, agents, search, leases, metrics, health, a timeline, contacts as a heatmap, the Git archive itself, and ATC's control surface. The terminal at the top of this page is the same code."
+        kicker="Messages, threads, agents, search, leases, metrics, health, a timeline, contacts as a heatmap, the Git archive itself, and ATC's control surface. The terminal at the top of this page is the same console, compiled to WebAssembly and replaying sanitized data; the frames below come from it."
       >
         <TuiAtlas />
       </Section>

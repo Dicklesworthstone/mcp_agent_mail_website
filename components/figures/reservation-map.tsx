@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
-import { Figure } from "@/components/home/parts";
+import { Figure } from "@/components/home/figure";
 import s from "./reservation-map.module.css";
 
 /*
@@ -641,19 +641,23 @@ export default function ReservationMap() {
                   {answer.own.length === 0 && answer.sharedPassed.length === 0 && <> Nobody else holds any of it.</>}
                 </p>
               ) : (
-                <ul className={s.holders}>
-                  {answer.holders.map((h) => {
-                    const left = (clock.expires[h.index]! - clock.now) / 1000;
-                    return (
-                      <li key={h.lease.id}>
-                        <b style={{ color: agentOf(h.lease.agent).colour }}>{h.lease.agent}</b> holds{" "}
-                        <code>{h.lease.pattern}</code> {h.lease.exclusive ? "exclusively" : "shared"} until{" "}
-                        <span className="num">{hhmm(clock.expires[h.index]!)}</span> UTC, {mins(left)} from now.{" "}
-                        <span className={s.why}>{h.why}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <>
+                  <ul className={s.holders}>
+                    {answer.holders.map((h) => {
+                      const left = (clock.expires[h.index]! - clock.now) / 1000;
+                      return (
+                        <li key={h.lease.id}>
+                          <b style={{ color: agentOf(h.lease.agent).colour }}>{h.lease.agent}</b> holds{" "}
+                          <code>{h.lease.pattern}</code> {h.lease.exclusive ? "exclusively" : "shared"} until{" "}
+                          <span className="num">{hhmm(clock.expires[h.index]!)}</span> UTC, {mins(left)} from now.
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className={s.why}>
+                    {answer.holders.length > 1 ? "Your glob reaches into each of these leases." : answer.holders[0]!.why}
+                  </p>
+                </>
               )}
             </div>
           </div>

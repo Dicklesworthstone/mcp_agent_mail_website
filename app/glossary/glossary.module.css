@@ -1,0 +1,284 @@
+/* The glossary: a filter bar, then the terms by letter, two columns wide on a desktop. */
+
+.body {
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+
+/* ---------- Filter ---------- */
+
+.filter {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 0;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .filter {
+    position: sticky;
+    z-index: 20;
+    top: calc(4.25rem + env(safe-area-inset-top));
+  }
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0 0.6rem 0 0.85rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.9rem;
+  background: rgb(0 0 0 / 0.35);
+  transition: border-color 0.2s;
+}
+
+.search:focus-within {
+  border-color: color-mix(in srgb, var(--chapter) 55%, transparent);
+}
+
+.search > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--faint);
+}
+
+.search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  font: 500 0.92rem/1.3 var(--sans);
+  color: var(--text);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--faint);
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--soft);
+}
+
+.clear:hover {
+  color: #fff;
+}
+
+.clear svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.chapters {
+  justify-self: start;
+}
+
+.chapters button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.count {
+  font-size: 0.84rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.count b {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 1279px) {
+  .filter {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* On a phone the chapter buttons stay on one line and scroll sideways. */
+@media (max-width: 640px) {
+  .chapters.chapters {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chapters.chapters button {
+    flex: none;
+    min-height: 2.5rem;
+  }
+}
+
+/* ---------- Terms ---------- */
+
+.index {
+  display: grid;
+}
+
+.letter {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 1.6rem 0 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.letter:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 900px) {
+  .letter {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+}
+
+.mark {
+  font: 600 clamp(1.6rem, 2.4vw, 2.2rem) / 1 var(--mono);
+  letter-spacing: -0.04em;
+  color: var(--chapter);
+}
+
+@media (min-width: 900px) {
+  .mark {
+    position: sticky;
+    top: calc(4.25rem + 5rem + env(safe-area-inset-top));
+    align-self: start;
+    padding-top: 1.05rem;
+  }
+}
+
+.terms {
+  display: grid;
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 1080px) {
+  .terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.entry {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(4.25rem + 6rem);
+}
+
+.entry[hidden],
+.letter[hidden] {
+  display: none;
+}
+
+.entry:target {
+  margin-inline: -0.9rem;
+  padding-inline: 0.9rem;
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--chapter) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 35%, transparent);
+}
+
+.entry dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+
+.term {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.term:hover {
+  color: color-mix(in srgb, var(--chapter) 55%, #fff);
+}
+
+.short {
+  font: 500 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+
+.entry dd {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.entry dd p {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.entry dd p code {
+  overflow-wrap: anywhere;
+}
+
+.chapter {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 1.75rem;
+  font: 500 0.72rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 70%, var(--muted));
+  transition: color 0.2s;
+}
+
+.chapter :global(.joint) {
+  width: 0.55rem;
+  height: 0.55rem;
+}
+
+.chapter svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  transition: transform 0.35s var(--ease);
+}
+
+.chapter:hover {
+  color: #fff;
+}
+
+.chapter:hover svg {
+  transform: translateX(0.2rem);
+}
+
+.empty {
+  padding: 3rem 0;
+  font-size: 1rem;
+  color: var(--muted);
+}

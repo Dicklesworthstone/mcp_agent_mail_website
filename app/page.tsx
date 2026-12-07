@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   alternates: { canonical: "/" },
   openGraph: { title: siteConfig.title, description: siteConfig.description, url: "/" },
-  twitter: { title: siteConfig.title, description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description },
 };
 
 /** The home page: the whole tour, from the top. Every number comes from lib/facts.ts. */

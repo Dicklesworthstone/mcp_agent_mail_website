@@ -1,0 +1,182 @@
+/* Install: a platform switch, the command in a well, what the installer does, and a tip. */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* ---- The platform switch: radios dressed as the site's segmented control ---- */
+.seg {
+  position: relative;
+  justify-self: start;
+}
+.opt {
+  display: contents;
+}
+.opt label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 0.78rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.opt label:hover {
+  color: #fff;
+}
+.opt input:checked + label {
+  background: color-mix(in srgb, var(--chapter) 17%, transparent);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 42%, transparent);
+}
+.opt input:focus-visible + label {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 2px;
+}
+
+/* ---- Panels share one cell: the figure keeps the tallest panel's height ---- */
+.panels {
+  display: grid;
+}
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.root:has(input[value="unix"]:checked) .panel[data-id="unix"],
+.root:has(input[value="windows"]:checked) .panel[data-id="windows"],
+.root:has(input[value="docker"]:checked) .panel[data-id="docker"],
+.root:has(input[value="source"]:checked) .panel[data-id="source"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.targets {
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+/* Long commands wrap inside the well, with a hanging indent so each command still reads as one. */
+.pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pre code {
+  display: block;
+}
+.line {
+  display: block;
+  padding-left: 2.4ch;
+  text-indent: -2.4ch;
+}
+.prompt {
+  user-select: none;
+}
+
+/* ---- What it does ---- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+}
+@container (max-width: 30rem) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+}
+.n {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--chapter) 10%, transparent);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--chapter) 65%, #fff);
+}
+.steps b {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.steps p {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.steps :global(code.c) {
+  overflow-wrap: anywhere;
+}
+
+/* ---- The tip ---- */
+.tip {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 22%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--chapter) 6%, transparent);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.tip b {
+  flex: none;
+  font: 600 0.66rem/1.6 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.tip :global(code.c) {
+  white-space: nowrap;
+}
+
+.key {
+  font-size: 0.92em;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-self: stretch;
+  }
+  .opt label {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+  }
+}

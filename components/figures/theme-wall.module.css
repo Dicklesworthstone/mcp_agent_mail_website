@@ -1,0 +1,243 @@
+/* Every built-in theme as a miniature console screen in its own palette. */
+
+.root {
+  container-type: inline-size;
+}
+.group + .group {
+  margin-top: 1.6rem;
+}
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+.groupHead b {
+  font: 500 0.6875rem/1.4 var(--mono);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.groupHead span {
+  font: 500 0.72rem/1.4 var(--mono);
+  color: var(--faint);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.4rem), 1fr));
+  gap: 1rem 0.8rem;
+}
+.tile {
+  min-width: 0;
+}
+.screen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 0.66rem/1.5 var(--mono);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 10px 24px -14px rgb(0 0 0 / 0.9);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s;
+}
+.tile.light .screen {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.2),
+    0 10px 24px -14px rgb(0 0 0 / 0.9);
+}
+.tile:hover .screen {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ac) 70%, transparent),
+    0 14px 30px -14px color-mix(in srgb, var(--ac) 45%, #000);
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px 4px 0;
+  background: var(--sf);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tabs span {
+  padding: 1px 5px 2px;
+  border-radius: 3px 3px 0 0;
+  color: var(--mu);
+}
+.tabs span.on {
+  background: var(--ac);
+  color: var(--bg);
+  font-weight: 700;
+}
+.body {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 6px 7px 7px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* The coloured words of the four lines, the same in every tile, so drawn here rather than repeated
+   in the markup of 42 tiles. */
+.body span:nth-child(1)::before {
+  content: "BlueLake";
+  font-weight: 700;
+  color: var(--ac2, var(--ac));
+}
+.body span:nth-child(2)::before {
+  content: "br-123";
+  color: var(--mu);
+}
+.body span:nth-child(3)::before {
+  content: "✓ acked";
+  color: var(--ok);
+}
+.body span:nth-child(3)::after {
+  content: "⚠ 2 late";
+  color: var(--wa);
+}
+.body span:nth-child(4)::before {
+  content: "✕ 1 conflict";
+  color: var(--er);
+}
+.body span:nth-child(4)::after {
+  /* The two stars are escaped (\2a): a slash followed by a star, even inside a string, sends the
+     build's CSS pipeline looking for the end of a comment until it runs out of memory. */
+  content: "src/\2a\2a";
+  color: var(--in);
+}
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 7px 3px;
+  border-top: 1px solid color-mix(in srgb, var(--mu) 35%, transparent);
+  color: var(--mu);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.spark {
+  flex: none;
+  width: 31px;
+  height: 0.62rem;
+  fill: var(--in);
+  /* Whole device pixels, as the boxes it replaces were drawn. */
+  shape-rendering: crispEdges;
+}
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  margin-top: 0.5rem;
+  font: 500 0.76rem/1.3 var(--mono);
+  color: var(--soft);
+}
+.badge {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 40%, transparent);
+  border-radius: 0.35rem;
+  font-size: 0.64rem;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+
+.mini {
+  display: none;
+}
+
+@container (max-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem 0.55rem;
+  }
+  .tabs {
+    gap: 3px;
+    padding: 5px 5px 0;
+  }
+  .tabs span {
+    width: 1.1rem;
+    height: 0.4rem;
+    padding: 0;
+    font-size: 0;
+    background: color-mix(in srgb, var(--mu) 40%, transparent);
+  }
+  .tabs span.on {
+    background: var(--ac);
+  }
+  .body,
+  .status > span:first-child {
+    display: none;
+  }
+  .mini {
+    display: grid;
+    gap: 5px;
+    padding: 8px 7px 9px;
+  }
+  .mini span {
+    display: flex;
+    gap: 4px;
+  }
+  /* Each line's two words as bars: colour and share of the line's width. */
+  .mini span::before,
+  .mini span::after {
+    content: "";
+    height: 4px;
+    border-radius: 2px;
+  }
+  .mini span:nth-child(1)::before {
+    width: 34%;
+    background: var(--ac2);
+  }
+  .mini span:nth-child(1)::after {
+    width: 48%;
+    background: var(--fg);
+  }
+  .mini span:nth-child(2)::before {
+    width: 24%;
+    background: var(--mu);
+  }
+  .mini span:nth-child(2)::after {
+    width: 52%;
+    background: var(--fg);
+  }
+  .mini span:nth-child(3)::before {
+    width: 30%;
+    background: var(--ok);
+  }
+  .mini span:nth-child(3)::after {
+    width: 30%;
+    background: var(--wa);
+  }
+  .mini span:nth-child(4)::before {
+    width: 40%;
+    background: var(--er);
+  }
+  .mini span:nth-child(4)::after {
+    width: 22%;
+    background: var(--in);
+  }
+  .status {
+    justify-content: flex-end;
+    padding: 3px 6px;
+  }
+  .name {
+    margin-top: 0.4rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    transition: none;
+  }
+  .tile:hover .screen {
+    transform: none;
+  }
+}

@@ -702,6 +702,10 @@ body::after {
     gap: 2.2rem clamp(2rem, 5vw, 4.5rem);
     align-items: end;
   }
+  /* The install line never wraps; without this its length would set the column's width on a phone. */
+  .hero-grid > * {
+    min-width: 0;
+  }
   @media (min-width: 1080px) {
     .hero-grid {
       grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);

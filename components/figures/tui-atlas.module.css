@@ -1,0 +1,199 @@
+/* The console's sixteen screens: a key strip like the TUI's own tab bar, and one large view. */
+
+.root {
+  container-type: inline-size;
+}
+.atlas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.atlas > input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.key {
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.45rem 0.2rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: rgb(255 255 255 / 0.02);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.key kbd {
+  min-width: 1.6rem;
+  padding: 0.25rem 0.35rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+.key span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 0.7rem/1.2 var(--mono);
+  color: var(--faint);
+}
+.key:hover {
+  border-color: var(--line-3);
+}
+.key:hover span {
+  color: var(--soft);
+}
+.atlas > input:checked + .key {
+  border-color: color-mix(in srgb, var(--chapter) 50%, transparent);
+  background: color-mix(in srgb, var(--chapter) 12%, transparent);
+}
+.atlas > input:checked + .key kbd {
+  border-color: color-mix(in srgb, var(--chapter) 60%, transparent);
+  background: var(--chapter);
+  color: #1d0f02;
+}
+.atlas > input:checked + .key span {
+  color: #fff;
+}
+.atlas > input:focus-visible + .key {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 2px;
+}
+
+.panel {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: none;
+  grid-template-columns: minmax(0, 60rem) minmax(13rem, 1fr);
+  gap: 1.2rem 1.5rem;
+  margin-top: 0.9rem;
+  align-items: start;
+}
+.atlas > input:checked + .key + .panel {
+  display: grid;
+}
+.frame {
+  margin: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 0.9rem;
+  background: #1a1f29;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -40px rgb(110 168 254 / 0.25);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cap {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 0.2rem;
+}
+.capKey {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.capKey kbd {
+  min-width: 2.2rem;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d0f02;
+  background: var(--chapter);
+  border-color: transparent;
+}
+.capKey b {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.cap p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.cap .also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.also > span {
+  width: 100%;
+  font: 500 0.66rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.also label {
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.also label:hover {
+  border-color: var(--line-3);
+  color: #fff;
+}
+.cap .hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.cap .hint kbd {
+  padding: 0.15rem 0.35rem;
+}
+
+@container (max-width: 1100px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width: 720px) {
+  .atlas {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .key:nth-of-type(n + 9) {
+    grid-row: 2;
+  }
+  .panel {
+    grid-row: 3;
+  }
+}
+@container (max-width: 520px) {
+  /* Room for the longest caption, so switching screens never moves the page. */
+  .cap {
+    min-height: 15.5rem;
+    align-content: start;
+  }
+}
+@container (max-width: 420px) {
+  .key {
+    padding: 0.35rem 0.1rem;
+  }
+  .key span {
+    display: none;
+  }
+  .key kbd {
+    min-width: 0;
+    padding: 0.3rem 0.4rem;
+  }
+}

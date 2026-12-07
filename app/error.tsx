@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 
 /** Shown when a page throws: one sentence and a retry, in the site's own frame. */
@@ -28,9 +29,9 @@ export default function Error({
               <RotateCcw aria-hidden="true" />
               Try again
             </button>
-            <a className="btn" href="/">
+            <Link className="btn" href="/" prefetch={false}>
               Home page
-            </a>
+            </Link>
           </div>
         </div>
       </header>

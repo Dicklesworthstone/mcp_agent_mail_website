@@ -52,7 +52,9 @@ export const viewport: Viewport = {
 };
 
 /** Set before the first paint, so the blocks that rise into view start where they rise from. */
-const armMotion = `document.documentElement.classList.add("js")`;
+// If the client shell never starts (a script blocked or failing to load), the blocks would stay
+// hidden; after four seconds without it, the motion is disarmed and everything simply shows.
+const armMotion = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__amShell)document.documentElement.classList.remove("js")},4000)`;
 
 export default function RootLayout({
   children,

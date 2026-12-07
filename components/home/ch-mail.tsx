@@ -46,7 +46,7 @@ export default function Mail() {
         facts={[
           { value: 9, label: "messaging tools: send, reply, fetch, ack, receipts and more" },
           { value: 4, label: "importance levels, from low to urgent" },
-          { value: 3, label: "delivery facts per recipient: stored, signalled, acknowledged" },
+          { value: 3, label: "delivery facts per recipient: persisted, signaled, acknowledged" },
           { value: "24 h", label: "idempotency window, so a retried send lands once" },
         ]}
       />
@@ -58,7 +58,7 @@ export default function Mail() {
             What an agent <em className="g">sees when it checks mail.</em>
           </>
         }
-        kicker="Pick a message. Urgent mail and anything waiting on an acknowledgement rise to the top; every message belongs to a thread, and its receipt shows exactly how far it got."
+        kicker="Pick a message. am inbox ranks urgent mail and acknowledgements still due first, fetch_inbox pages newest first, and every receipt shows exactly how far a message got."
         points={[
           <>
             <b>Threads tie work together.</b> Reuse a task ID as the thread ID and a whole feature reads as one

@@ -127,7 +127,7 @@ function Series({
             <line key={t} x1={0} x2={1000} y1={100 - (t / max) * 100} y2={100 - (t / max) * 100} className={s.hgrid} />
           ))}
           <MonthGrid />
-          <path d={area} fill={`url(#growth-fill-${id})`} className={s.area} />
+          <path d={area} fill={`url(#growth-fill-${id})`} />
           <path d={line} className={s.line} />
         </svg>
         {xy.map(([x, y], i) => (

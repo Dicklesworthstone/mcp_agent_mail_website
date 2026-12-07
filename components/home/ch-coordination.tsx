@@ -58,7 +58,7 @@ export default function Coordination() {
             Three agents, one repository, <em className="g">every call real.</em>
           </>
         }
-        kicker="Step through a short session: agents register, claim files, bounce off a conflict, hand work over by mail and commit. Each step is an MCP tool call as an agent makes it, with the reply it gets back."
+        kicker="Step through a short session: agents register, claim files, bounce off a conflict, hand work over by mail and commit. Each step is an MCP tool call as an agent makes it, or a commit the pre-commit guard checks, with the reply that comes back."
       >
         <ProtocolSequence />
       </Section>

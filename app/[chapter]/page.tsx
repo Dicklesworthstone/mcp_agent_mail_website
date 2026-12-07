@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: c.blurb,
     alternates: { canonical: `/${c.id}` },
     openGraph: { title, description: c.blurb, url: `/${c.id}` },
-    twitter: { title, description: c.blurb },
+    twitter: { card: "summary_large_image", title, description: c.blurb },
   };
 }
 

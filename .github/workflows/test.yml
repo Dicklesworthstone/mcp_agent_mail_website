@@ -1,10 +1,17 @@
 name: Test Suite
 
+# Work and Vercel deploys happen on main.
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch or PR supersedes a run still in progress.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   CI: true

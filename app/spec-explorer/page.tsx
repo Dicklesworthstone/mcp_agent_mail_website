@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/home/parts";
 import SpecViewerLoader from "@/components/spec-explorer/spec-viewer-loader";
 import SurfaceMap from "@/components/spec-explorer/surface-map";
@@ -17,7 +16,8 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/spec-explorer" },
   openGraph: { title: `${title} · ${siteConfig.name}`, description, url: "/spec-explorer" },
-  twitter: { title: `${title} · ${siteConfig.name}`, description },
+  // A page's twitter object replaces the layout's, so it names the large card itself.
+  twitter: { card: "summary_large_image", title: `${title} · ${siteConfig.name}`, description },
 };
 
 const day = (iso: string) =>
@@ -86,8 +86,7 @@ export default function SpecExplorerPage() {
         more={{ href: `${siteConfig.github}#the-${c.tools}-mcp-tools`, label: "The tool table in the README" }}
       >
         <SurfaceMap />
-        <p className="micro" style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-          <ArrowUpRight aria-hidden="true" style={{ width: "0.9rem", height: "0.9rem" }} />
+        <p className="micro">
           Recorded from{" "}
           <a className="txt" href={`${siteConfig.github}/commit/${facts.rustHead.sha}`}>
             {facts.rustHead.sha.slice(0, 8)}

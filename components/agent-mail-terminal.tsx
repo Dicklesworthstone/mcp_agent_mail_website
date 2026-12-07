@@ -26,6 +26,11 @@ export interface AgentMailTerminalHandle {
 }
 
 interface AgentMailTerminalProps {
+  /**
+   * Whether to start the dashboard (default true). Until it does, the terminal keeps its poster and
+   * loading state; the host holds it back while the terminal is far below the view.
+   */
+  start?: boolean;
   paused: boolean;
   reducedMotion: boolean;
   fullscreen?: boolean;
@@ -53,8 +58,8 @@ const KPI_FULL_COLUMNS = 180;
  * whole device pixels, which can give back a few columns (a 7.5 px cell drawn at 8 px).
  */
 const KPI_TARGET_COLUMNS = 190;
-/** The fit's bounds: never smaller than 0.75 of native (boxes from 1,140 px), never above 0.93. */
-const KPI_FIT_MIN_SCALE = 0.75;
+/** The fit's bounds: never smaller than 0.7 of native (boxes from 1,064 px), never above 0.93. */
+const KPI_FIT_MIN_SCALE = 0.7;
 const KPI_FIT_MAX_SCALE = 0.93;
 const REPLAY_HOST_CADENCE_MS = 100;
 const RAF_WAKE_AHEAD_MS = 16;
@@ -163,14 +168,14 @@ export function dashboardEffectiveZoom(
     width / MAX_LOGICAL_VIEWPORT_WIDTH,
     height / MAX_LOGICAL_VIEWPORT_HEIGHT,
   );
-  // At the default zoom, a box a little narrower than the dashboard's full KPI strip (180 columns)
-  // draws the strip with labels but no values. Shrink the cells just enough to clear it, when that
-  // costs no more than KPI_FIT_MIN_SCALE; narrower boxes keep native density and the dashboard's
-  // compact layout. A zoom the reader chose is left exactly as chosen.
+  // A box a little narrower than the dashboard's full KPI strip (180 columns) draws the strip with
+  // labels but no values. In that band "100%" means the density that just clears the strip: the
+  // cells shrink by at most KPI_FIT_MIN_SCALE, and the reader's zoom scales from there, so zooming
+  // out always shows more columns and zooming in fewer. Narrower boxes keep native density and the
+  // dashboard's compact layout.
   const nativeColumns = width / (TERMINAL_CELL_WIDTH_PX * largeViewportScale);
   const kpiFitScale =
-    normalizedZoom === DEFAULT_TERMINAL_ZOOM && nativeColumns < KPI_FULL_COLUMNS
-      && nativeColumns >= KPI_TARGET_COLUMNS * KPI_FIT_MIN_SCALE
+    nativeColumns < KPI_FULL_COLUMNS && nativeColumns >= KPI_TARGET_COLUMNS * KPI_FIT_MIN_SCALE
       ? Math.min(nativeColumns / KPI_TARGET_COLUMNS, KPI_FIT_MAX_SCALE)
       : 1;
   return normalizedZoom * largeViewportScale * kpiFitScale;
@@ -266,6 +271,7 @@ function stoppedRunnerError(runner: DashboardRunnerInstance, context: string): E
 
 const AgentMailTerminal = forwardRef<AgentMailTerminalHandle, AgentMailTerminalProps>(
   function AgentMailTerminal({
+    start = true,
     paused,
     reducedMotion,
     fullscreen = false,
@@ -441,7 +447,7 @@ const AgentMailTerminal = forwardRef<AgentMailTerminalHandle, AgentMailTerminalP
     }, []);
 
     useEffect(() => {
-      if (initializedRef.current) return;
+      if (!start || initializedRef.current) return;
       initializedRef.current = true;
       let cancelled = false;
       let resizeObserver: ResizeObserver | null = null;
@@ -1177,7 +1183,7 @@ const AgentMailTerminal = forwardRef<AgentMailTerminalHandle, AgentMailTerminalP
         if (focusScrollFrame) cancelAnimationFrame(focusScrollFrame);
         cleanup();
       };
-    }, [cleanup, loadAttempt]);
+    }, [cleanup, loadAttempt, start]);
 
     const showCanvas = loadState === "running";
 

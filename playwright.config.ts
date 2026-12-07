@@ -5,6 +5,9 @@ const PLAYWRIGHT_PORT = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
 // a preview deployment); Playwright then starts nothing itself.
 const EXTERNAL_BASE_URL = process.env.PLAYWRIGHT_BASE_URL?.replace(/\/$/, "");
 const PLAYWRIGHT_BASE_URL = EXTERNAL_BASE_URL ?? `http://localhost:${PLAYWRIGHT_PORT}`;
+// PLAYWRIGHT_CHANNEL picks the browser build: "chromium" runs the full Chromium in new-headless
+// mode (no separate headless shell needed), "chrome" the installed Google Chrome.
+const CHANNEL = process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {};
 
 export default defineConfig({
   testDir: "./e2e",
@@ -33,11 +36,11 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], ...CHANNEL },
     },
     {
       name: "mobile-chrome",
-      use: { ...devices["Pixel 5"] },
+      use: { ...devices["Pixel 5"], ...CHANNEL },
     },
   ],
   webServer: EXTERNAL_BASE_URL

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "AgentMail Companion Support",
@@ -47,9 +48,9 @@ export default function SupportPage() {
           <h2 className="mb-3 text-2xl font-bold text-white">Privacy</h2>
           <p>
             Read the{" "}
-            <a className="text-blue-400 underline underline-offset-4 hover:text-blue-300" href="/privacy">
+            <Link className="text-blue-400 underline underline-offset-4 hover:text-blue-300" href="/privacy">
               AgentMail Companion Privacy Policy
-            </a>.
+            </Link>.
           </p>
         </section>
       </div>

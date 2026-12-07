@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { Figure } from "@/components/home/parts";
-import { JsonText, pretty } from "@/components/figures/protocol-sequence";
+import { Figure } from "@/components/home/figure";
+import { JsonText, pretty, useShown } from "@/components/figures/protocol-sequence";
 import s from "./inbox.module.css";
 
 /*
@@ -113,7 +113,7 @@ const MESSAGES: Msg[] = [
     body: "The `release/0.4` branch is cut at **16:00 UTC**.\n\n- land or park open work before then\n- anything later goes to 0.5\n\nReply on this thread if you need an exception.",
     threadLines: [
       { id: 1501, from: "PurpleBear", to: "project", subject: "[br-400] Freeze main at 16:00 UTC for v0.4", at: "14:44:51" },
-      { id: 1502, from: "GreenCastle", to: "PurpleBear", subject: "Re: [br-400] Freeze main at 16:00 UTC…", at: "14:46:20" },
+      { id: 1502, from: "GreenCastle", to: "PurpleBear", subject: "Re: [br-400] Freeze main at 16:00 UTC for v0.4", at: "14:46:20" },
     ],
     receipt: [],
     mailbox: [
@@ -539,7 +539,7 @@ function Raw({ m, rank }: { m: Msg; rank: number }) {
       <div className="well">
         <div className="well-head">
           <span>get_message_delivery_receipt</span>
-          <span className={s.wellArgs}>message_id: {m.id}</span>
+          <span className={s.wellArgs}>{m.id}</span>
         </div>
         <pre>
           <JsonText text={pretty(receiptReply(m), 44)} />
@@ -554,6 +554,9 @@ export default function InboxFigure() {
   const [order, setOrder] = useState<Order>("priority");
   const [sel, setSel] = useState(1503);
   const [raw, setRaw] = useState(false);
+  // The raw replies are built for a message only once its raw view is opened. They sit over the
+  // reader (absolutely placed), so the figure's height comes from the readers alone.
+  const rawShown = useShown(raw ? sel : null);
   const list = useRef<HTMLUListElement>(null);
   const tops = useRef(new Map<string, number>());
 
@@ -640,7 +643,6 @@ export default function InboxFigure() {
           ref={list}
           role="listbox"
           aria-label="Messages"
-          aria-activedescendant={`inbox-msg-${sel}`}
           onKeyDown={onKey}
         >
           {rows.map((m) => {
@@ -691,9 +693,11 @@ export default function InboxFigure() {
                 <div className={s.panel} data-on={(on && !raw) || undefined} aria-hidden={!(on && !raw)}>
                   <Reader m={m} />
                 </div>
-                <div className={s.panel} data-on={(on && raw) || undefined} aria-hidden={!(on && raw)}>
-                  <Raw m={m} rank={newestRank(m.id)} />
-                </div>
+                {rawShown.has(m.id) && (
+                  <div className={s.panel} data-on={(on && raw) || undefined} aria-hidden={!(on && raw)}>
+                    <Raw m={m} rank={newestRank(m.id)} />
+                  </div>
+                )}
               </Fragment>
             );
           })}

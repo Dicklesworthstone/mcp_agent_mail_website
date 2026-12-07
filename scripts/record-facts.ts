@@ -494,7 +494,7 @@ const MEMBERS = fileLines(CARGO)
   .map((l) => (l.match(/"([^"]+)"/) ?? [])[1])
   .filter((x): x is string => !!x);
 
-// Tags
+// Tags reachable from HEAD only, so a release tagged after HEAD cannot change this HEAD's output.
 interface Tag {
   name: string;
   date: string;
@@ -505,6 +505,7 @@ interface Tag {
 }
 const TAGS: Tag[] = git([
   "for-each-ref",
+  `--merged=${HEAD}`,
   "--sort=creatordate",
   "--format=%(refname:short)|%(creatordate:iso-strict)|%(objecttype)|%(*objectname)%(objectname)|%(contents:subject)",
   "refs/tags",

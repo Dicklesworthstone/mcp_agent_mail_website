@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { ArrowUpRight, BookOpen, Menu } from "lucide-react";
 import { chapters, navItems, siteConfig } from "@/lib/content";
 
@@ -33,25 +34,27 @@ export function Mark({ id = "mark" }: { id?: string }) {
 }
 
 /**
- * Fixed across the top of every page. The chapter links point into the home page from anywhere;
- * plain anchors, so that no page prefetches the home page and its terminal. site-motion.tsx marks
- * the chapter in view and fades the header's ground in once the page scrolls.
+ * Fixed across the top of every page. The chapter links point into the home page from anywhere, as
+ * plain anchors (client-shell.tsx turns them into in-page links on a page that holds the tour, marks
+ * the chapter in view and fades the header's ground in once the page scrolls). Page links don't
+ * prefetch, so a page never fetches the home page's code before the reader asks for it.
  */
 export default function SiteHeader() {
   return (
     <header className="top">
       <div className="bar">
-        <a href="/" className="brand" aria-label={`${siteConfig.name}, home`}>
+        <Link href="/" prefetch={false} className="brand" aria-label={`${siteConfig.name}, home`}>
           <Mark />
           <span>Agent Mail</span>
           <small>MCP</small>
-        </a>
+        </Link>
         <nav className="chapters" aria-label="Chapters">
           {chapters.map((c) => (
             <a
               key={c.id}
               href={`/#${c.id}`}
               data-chapter={c.id}
+              data-chapter-link={c.id}
               style={{ "--chapter": c.colour } as CSSProperties}
             >
               <span className="joint" aria-hidden="true" />
@@ -60,10 +63,10 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="tools">
-          <a className="btn sm ghost docs" href="/spec-explorer">
+          <Link className="btn sm ghost docs" href="/spec-explorer" prefetch={false}>
             <BookOpen aria-hidden="true" />
             Docs
-          </a>
+          </Link>
           <a className="btn sm go" href={siteConfig.github}>
             GitHub
             <ArrowUpRight aria-hidden="true" />
@@ -74,7 +77,12 @@ export default function SiteHeader() {
             </summary>
             <nav aria-label="Menu">
               {chapters.map((c) => (
-                <a key={c.id} href={`/#${c.id}`} style={{ "--chapter": c.colour } as CSSProperties}>
+                <a
+                  key={c.id}
+                  href={`/#${c.id}`}
+                  data-chapter-link={c.id}
+                  style={{ "--chapter": c.colour } as CSSProperties}
+                >
                   <span className="joint" aria-hidden="true" />
                   {c.label}
                 </a>

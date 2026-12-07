@@ -8,7 +8,7 @@ import {
   useMemo,
   useRef,
   useCallback,
-  type ComponentType,
+  type CSSProperties,
   type MouseEvent,
   type ReactNode,
 } from "react";
@@ -21,27 +21,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import {
-  FileText,
-  ChevronRight,
-  ArrowLeft,
-  Loader2,
-  AlertCircle,
-  BookOpen,
-  Shield,
-  Search,
-  Network,
-  RefreshCw,
-  AlertTriangle,
-  Copy,
-  Check,
-  ArrowUpRight,
-  Hash,
-  Quote,
-  Code2,
-  TableProperties,
-  Workflow,
-} from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowUpRight, Check, Copy, Loader2 } from "lucide-react";
 import { marked } from "marked";
 import { cn, isInternalHref, isTextInputLike, toSafeHref } from "@/lib/utils";
 import {
@@ -53,18 +33,9 @@ import {
   resolveSpecDocFromHref,
   toSpecExplorerHref,
 } from "@/lib/spec-docs";
-import { SyncContainer } from "@/components/sync-elements";
-import GlitchText from "@/components/glitch-text";
-import { Magnetic } from "@/components/motion-wrapper";
+import synced from "@/public/spec-docs/current/sync.json";
 import SpecSearch from "./spec-search";
-
-const categoryIcons: Record<SpecCategory, ComponentType<{ className?: string }>> = {
-  README: BookOpen,
-  Operations: RefreshCw,
-  "ATC & Health": AlertTriangle,
-  Architecture: Network,
-  Development: Shield,
-};
+import s from "./spec-viewer.module.css";
 
 // The copies are the Rust repo's own Markdown, hard-wrapped at about 80 columns: a single
 // newline is a space, as on GitHub.
@@ -77,7 +48,7 @@ const CATEGORY_COUNTS: Record<SpecCategory, number> = Object.fromEntries(
   specCategories.map((cat) => [cat, specDocs.filter((doc) => doc.category === cat).length]),
 ) as Record<SpecCategory, number>;
 
-const PANEL_TRANSITION = { duration: 0.24, ease: "easeOut" } as const;
+const PANEL_TRANSITION = { duration: 0.2, ease: "easeOut" } as const;
 /** A registered file under public/spec-docs/, optionally in one sub-folder ("current/X.md"). */
 const SPEC_DOC_FILENAME_PATTERN = /^(?:[a-z0-9-]+\/)?[A-Za-z0-9._-]+\.md$/;
 const DOC_QUERY_PARAM = "doc";
@@ -116,6 +87,10 @@ type MarkdownTableCell = {
 type ParsedDocSection = {
   id: string;
   title: string;
+  /** The heading's inline Markdown, so a `code` span in it renders as code. */
+  titleTokens: MarkdownInlineToken[];
+  /** The heading as plain text, for the jump links and the rail. */
+  label: string;
   blocks: MarkdownToken[];
 };
 
@@ -133,16 +108,6 @@ type ParsedSpecDoc = {
   };
 };
 
-type SectionTone = {
-  accentColor: string;
-  borderClass: string;
-  chipClass: string;
-  iconClass: string;
-  navClass: string;
-  haloClass: string;
-  textClass: string;
-};
-
 type ViewerUrlState = {
   category: SpecCategory | "All";
   docSlug: string | null;
@@ -150,48 +115,8 @@ type ViewerUrlState = {
   query: string;
 };
 
-const SECTION_TONES: SectionTone[] = [
-  {
-    accentColor: "#60A5FA",
-    borderClass: "border-blue-500/20",
-    chipClass: "border-blue-400/30 bg-blue-500/10 text-blue-200",
-    iconClass: "border-blue-400/20 bg-blue-500/10 text-blue-200",
-    navClass: "border-blue-400/25 bg-blue-500/10 text-blue-100",
-    haloClass:
-      "bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.16),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(56,189,248,0.1),transparent_42%)]",
-    textClass: "text-blue-200",
-  },
-  {
-    accentColor: "#22D3EE",
-    borderClass: "border-cyan-500/20",
-    chipClass: "border-cyan-400/30 bg-cyan-500/10 text-cyan-200",
-    iconClass: "border-cyan-400/20 bg-cyan-500/10 text-cyan-200",
-    navClass: "border-cyan-400/25 bg-cyan-500/10 text-cyan-100",
-    haloClass:
-      "bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.16),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.08),transparent_40%)]",
-    textClass: "text-cyan-200",
-  },
-  {
-    accentColor: "#F59E0B",
-    borderClass: "border-amber-500/20",
-    chipClass: "border-amber-400/30 bg-amber-500/10 text-amber-200",
-    iconClass: "border-amber-400/20 bg-amber-500/10 text-amber-200",
-    navClass: "border-amber-400/25 bg-amber-500/10 text-amber-100",
-    haloClass:
-      "bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.14),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(249,115,22,0.08),transparent_40%)]",
-    textClass: "text-amber-200",
-  },
-  {
-    accentColor: "#34D399",
-    borderClass: "border-emerald-500/20",
-    chipClass: "border-emerald-400/30 bg-emerald-500/10 text-emerald-200",
-    iconClass: "border-emerald-400/20 bg-emerald-500/10 text-emerald-200",
-    navClass: "border-emerald-400/25 bg-emerald-500/10 text-emerald-100",
-    haloClass:
-      "bg-[radial-gradient(circle_at_top_left,rgba(52,211,153,0.14),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(34,197,94,0.08),transparent_40%)]",
-    textClass: "text-emerald-200",
-  },
-];
+/** Sections take turns through four colours of the chapters' spectrum, set as --tone. */
+const SECTION_TONES = ["var(--k-blue)", "var(--k-cyan)", "var(--k-teal)", "var(--k-amber)"] as const;
 
 const DOC_INDEX_BY_FILENAME = new Map(specDocs.map((doc) => [doc.filename.toLowerCase(), doc]));
 const DOC_INDEX_BY_SLUG = new Map(specDocs.map((doc) => [doc.slug, doc]));
@@ -293,6 +218,9 @@ async function loadSpecDocSource(filename: string, signal?: AbortSignal): Promis
 }
 
 const slugifyHeading = specHeadingId;
+
+/** The id parseSpecDoc gave each `###`/`####` heading, unique within its document. */
+const HEADING_IDS = new WeakMap<object, string>();
 
 function extractFragmentId(href: string): string | null {
   const hashIndex = href.indexOf("#");
@@ -458,16 +386,31 @@ function parseSpecDoc(markdown: string): ParsedSpecDoc {
   const preamble: MarkdownToken[] = [];
   const sections: ParsedDocSection[] = [];
   let currentSection: ParsedDocSection | null = null;
+  // A heading that repeats ("### Detection" once per scenario) gets GitHub's -1, -2 suffix, so
+  // every id in the document stays unique; the first keeps the plain id the copies link to.
+  const usedIds = new Map<string, number>();
+  const uniqueHeadingId = (text: string) => {
+    const base = slugifyHeading(text);
+    const seen = usedIds.get(base) ?? 0;
+    usedIds.set(base, seen + 1);
+    return seen === 0 ? base : `${base}-${seen}`;
+  };
 
   for (const token of workingTokens) {
+    if (token.type === "heading" && token.depth > 2) {
+      HEADING_IDS.set(token, uniqueHeadingId(token.text));
+    }
     if (token.type === "heading" && token.depth === 2) {
       if (currentSection) {
         sections.push(currentSection);
       }
 
+      const titleTokens = getInlineTokens(token);
       currentSection = {
-        id: slugifyHeading(token.text),
+        id: uniqueHeadingId(token.text),
         title: token.text,
+        titleTokens,
+        label: flattenInlineText(titleTokens) || token.text,
         blocks: [],
       };
       continue;
@@ -492,8 +435,23 @@ function parseSpecDoc(markdown: string): ParsedSpecDoc {
   };
 }
 
-function getSectionTone(index: number): SectionTone {
+function getSectionTone(index: number): string {
   return SECTION_TONES[index % SECTION_TONES.length] ?? SECTION_TONES[0];
+}
+
+function toneStyle(index: number): CSSProperties {
+  return { "--tone": getSectionTone(index) } as CSSProperties;
+}
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * A section's name for the jump links and the rail, which print its number beside it: a heading
+ * that numbers itself by its position ("3. Register an agent") drops that number there.
+ */
+function navLabel(section: ParsedDocSection, index: number): string {
+  const match = /^(\d{1,3})[.)]\s+(.+)$/.exec(section.label);
+  return match && Number(match[1]) === index + 1 ? match[2] : section.label;
 }
 
 function sectionKind(title: string): "default" | "jargon" | "read-next" | "site-links" {
@@ -544,6 +502,7 @@ function formatRouteLabel(href: string): string {
 
 export default function SpecViewer() {
   const queryClient = useQueryClient();
+  const prefersReducedMotion = useReducedMotion();
   const initialUrlStateRef = useRef<ViewerUrlState | null>(null);
   if (initialUrlStateRef.current === null) {
     initialUrlStateRef.current = readViewerUrlState();
@@ -786,41 +745,33 @@ export default function SpecViewer() {
       : "Pinned"
     : "None";
 
-  return (
-    <div
-      id="spec-explorer-workspace"
-      data-scaffold-slot="workspace"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/80 shadow-[0_30px_90px_-55px_rgba(59,130,246,0.75)]"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_-10%,rgba(56,189,248,0.2),transparent_42%),radial-gradient(circle_at_88%_6%,rgba(59,130,246,0.16),transparent_34%)]" />
+  // A short fade between panels; none at all when motion is reduced.
+  const panelMotion = prefersReducedMotion
+    ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 1 }, transition: { duration: 0 } }
+    : {
+        initial: { opacity: 0, y: 6 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0 },
+        transition: PANEL_TRANSITION,
+      };
 
-      <header className="relative border-b border-white/10 px-4 py-4 md:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-slate-400">
-              Interactive Reader
-            </p>
-            <p className="mt-1 text-sm text-slate-300">
-              Filter by category, search instantly, and open docs in a dedicated reading pane.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusPill label="Visible" value={`${visibleDocCount}/${specDocs.length}`} />
-            <StatusPill label="Categories" value={String(specCategories.length)} />
-            <StatusPill label="Selection" value={selectionValue} />
-          </div>
+  return (
+    <div id="spec-explorer-workspace" data-scaffold-slot="workspace" className="fig">
+      <header className={s.head}>
+        <div>
+          <p className="micro">Reader</p>
+          <p className={s.headLead}>Search by title or topic; open a document to read it here.</p>
         </div>
+        <ul className={s.status} aria-label="Reader status">
+          <StatusPill label="Visible" value={`${visibleDocCount}/${specDocs.length}`} />
+          <StatusPill label="Categories" value={String(specCategories.length)} />
+          <StatusPill label="Selection" value={selectionValue} />
+        </ul>
       </header>
 
       {isDesktop ? (
-        <section
-          id="spec-desktop-shell"
-          className="relative h-[78vh] min-h-[640px] lg:grid lg:grid-cols-[360px,minmax(0,1fr)]"
-        >
-          <aside
-            id="spec-desktop-index"
-            className="min-h-0 border-r border-white/10 bg-black/25 p-5"
-          >
+        <section id="spec-desktop-shell" className={s.desktop}>
+          <aside id="spec-desktop-index" className={s.index}>
             <Sidebar
               variant="desktop"
               activeCategory={activeCategory}
@@ -834,21 +785,10 @@ export default function SpecViewer() {
             />
           </aside>
 
-          <section
-            id="spec-desktop-reader"
-            data-spec-reader-scroll="true"
-            className="min-h-0 overflow-y-auto bg-slate-950/40 p-8 custom-scrollbar"
-          >
+          <section id="spec-desktop-reader" data-spec-reader-scroll="true" className={s.reader}>
             <AnimatePresence mode="wait">
               {activeDoc ? (
-                <motion.article
-                  key={activeDoc.slug}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={PANEL_TRANSITION}
-                  className="mx-auto max-w-5xl"
-                >
+                <motion.article key={activeDoc.slug} {...panelMotion} className={s.article}>
                   <DocHeader doc={activeDoc} />
                   <DocContent
                     doc={activeDoc}
@@ -865,19 +805,15 @@ export default function SpecViewer() {
                 <motion.div
                   id="spec-desktop-empty-state"
                   key="desktop-empty"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex h-full min-h-[520px] items-center justify-center"
+                  {...panelMotion}
+                  className={s.empty}
                 >
-                  <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-black/35 p-8 text-center shadow-[0_0_60px_-20px_rgba(59,130,246,0.25)]">
-                    <FileText className="mx-auto mb-5 h-14 w-14 animate-float text-blue-300/40" />
-                    <h3 className="text-2xl font-black text-gradient-sync">Select a Document</h3>
-                    <p className="mt-3 text-sm text-slate-400">
-                      Pick a spec from the left rail to load the structured reader. Use
-                      <kbd className="mx-1 rounded border border-white/15 bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
-                        /
-                      </kbd>
-                      to jump into search.
+                  <div className={s.emptyBody}>
+                    <p className="micro">No document open</p>
+                    <h2 className={s.emptyTitle}>Choose a document from the list.</h2>
+                    <p className={s.emptyText}>
+                      It opens here, with its sections listed beside it. Press <kbd>/</kbd> to search
+                      the titles and descriptions.
                     </p>
                   </div>
                 </motion.div>
@@ -886,27 +822,20 @@ export default function SpecViewer() {
           </section>
         </section>
       ) : (
-        <section id="spec-mobile-shell" className="relative p-4">
+        <section id="spec-mobile-shell" className={s.mobile}>
           <AnimatePresence mode="wait">
             {activeDoc ? (
               <motion.div
                 id="spec-mobile-reader"
                 key={`mobile-${activeDoc.slug}`}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 24 }}
-                transition={PANEL_TRANSITION}
-                className="space-y-4"
+                {...panelMotion}
+                className={s.mobileReader}
               >
-                <button
-                  type="button"
-                  onClick={() => closeDoc("push")}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-200 transition-colors hover:border-blue-400/40 hover:text-blue-200"
-                >
-                  <ArrowLeft className="h-4 w-4" />
+                <button type="button" onClick={() => closeDoc("push")} className="btn sm ghost">
+                  <ArrowLeft aria-hidden="true" />
                   Back to Documents
                 </button>
-                <article className="rounded-2xl border border-white/10 bg-black/30 p-5">
+                <article>
                   <DocHeader doc={activeDoc} />
                   <DocContent
                     doc={activeDoc}
@@ -921,15 +850,7 @@ export default function SpecViewer() {
                 </article>
               </motion.div>
             ) : (
-              <motion.div
-                id="spec-mobile-index"
-                key="mobile-index"
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={PANEL_TRANSITION}
-                className="rounded-2xl border border-white/10 bg-black/30 p-4"
-              >
+              <motion.div id="spec-mobile-index" key="mobile-index" {...panelMotion}>
                 <Sidebar
                   variant="mobile"
                   activeCategory={activeCategory}
@@ -993,7 +914,7 @@ function Sidebar({
   const rowVirtualizer = useVirtualizer({
     count: sidebarItems.length,
     getScrollElement: () => listRef.current,
-    estimateSize: (index) => (sidebarItems[index]?.type === "heading" ? 30 : 86),
+    estimateSize: (index) => (sidebarItems[index]?.type === "heading" ? 36 : 72),
     overscan: 8,
   });
 
@@ -1006,18 +927,16 @@ function Sidebar({
     [groupedDocs],
   );
 
-  const listHeightClass = variant === "desktop" ? "max-h-[calc(78vh-16.5rem)]" : "max-h-[58vh]";
-
   return (
-    <div className="flex min-h-0 flex-col gap-4">
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+    <div className={s.sidebar}>
+      <div>
         <SpecSearch value={searchQuery} onChange={setSearchQuery} />
-        <p className="mt-2 text-[11px] text-slate-400">
-          Showing <span className="font-semibold text-slate-200">{visibleDocCount}</span> of {specDocs.length} documents
+        <p className={s.count}>
+          Showing <b>{visibleDocCount}</b> of {specDocs.length} documents
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className={cn("seg", s.filters)} role="group" aria-label="Filter by group">
         <CategoryTab
           label="All"
           active={activeCategory === "All"}
@@ -1036,11 +955,8 @@ function Sidebar({
       </div>
 
       {sidebarItems.length > 0 ? (
-        <div
-          ref={listRef}
-          className={cn("min-h-0 flex-1 overflow-y-auto pr-1 custom-scrollbar", listHeightClass)}
-        >
-          <div className="relative w-full" style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
+        <div ref={listRef} className={cn(s.list, variant === "mobile" && s.listMobile)}>
+          <div className={s.listInner} style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
             {rowVirtualizer.getVirtualItems().map((virtualItem) => {
               const item = sidebarItems[virtualItem.index];
               if (!item) return null;
@@ -1050,11 +966,11 @@ function Sidebar({
                   key={item.id}
                   ref={rowVirtualizer.measureElement}
                   data-index={virtualItem.index}
-                  className="absolute left-0 top-0 w-full"
+                  className={s.row}
                   style={{ transform: `translateY(${virtualItem.start}px)` }}
                 >
                   {item.type === "heading" ? (
-                    <CategoryHeading category={item.category} />
+                    <CategoryHeading category={item.category} count={groupedDocs[item.category]?.length ?? 0} />
                   ) : (
                     <DocListItem
                       doc={item.doc}
@@ -1069,28 +985,21 @@ function Sidebar({
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-white/15 bg-black/20 px-4 py-8 text-center">
-          <AlertCircle className="mx-auto mb-3 h-7 w-7 text-slate-500" />
-          <p className="text-sm font-medium text-slate-300">No documents match this filter.</p>
-          <p className="mt-1 text-xs text-slate-500">Try another category or search term.</p>
-        </div>
+        <p className={s.none}>
+          <b>No documents match this filter.</b>
+          <span>Try another group or search term.</span>
+        </p>
       )}
     </div>
   );
 }
 
-function CategoryHeading({ category }: { category: SpecCategory }) {
-  const Icon = categoryIcons[category] ?? FileText;
-
+function CategoryHeading({ category, count }: { category: SpecCategory; count: number }) {
   return (
-    <div className="px-1 pt-3 pb-2">
-      <div className="flex items-center gap-2">
-        <Icon className="h-3.5 w-3.5 text-blue-300/70" />
-        <span className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
-          {category}
-        </span>
-      </div>
-    </div>
+    <p className={s.group}>
+      {category}
+      <span>{count}</span>
+    </p>
   );
 }
 
@@ -1106,41 +1015,22 @@ function DocListItem({
   onPrefetch: (doc: SpecDoc) => void;
 }) {
   return (
-    <div className="pb-1">
-      <Magnetic strength={0.04}>
-        <button
-          type="button"
-          data-spec-doc-item={doc.slug}
-          aria-pressed={active}
-          onClick={() => onSelect(doc)}
-          onMouseEnter={() => onPrefetch(doc)}
-          onFocus={() => onPrefetch(doc)}
-          className={cn(
-            "group w-full rounded-xl border p-3 text-left transition-all",
-            active
-              ? "border-blue-400/40 bg-blue-500/10 shadow-[0_0_24px_-10px_rgba(59,130,246,0.9)]"
-              : "border-transparent bg-transparent hover:border-white/10 hover:bg-white/[0.035]",
-          )}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h4
-              className={cn(
-                "line-clamp-1 text-sm font-bold transition-colors",
-                active ? "text-blue-200" : "text-slate-100 group-hover:text-blue-100",
-              )}
-            >
-              {doc.title}
-            </h4>
-            <ChevronRight
-              className={cn(
-                "h-3.5 w-3.5 shrink-0 transition-all",
-                active ? "translate-x-0.5 text-blue-200" : "text-slate-600 group-hover:text-slate-300",
-              )}
-            />
-          </div>
-          <p className="mt-1 line-clamp-2 text-[11px] text-slate-500">{doc.description}</p>
-        </button>
-      </Magnetic>
+    <div className={s.item}>
+      <button
+        type="button"
+        data-spec-doc-item={doc.slug}
+        aria-pressed={active}
+        onClick={() => onSelect(doc)}
+        onMouseEnter={() => onPrefetch(doc)}
+        onFocus={() => onPrefetch(doc)}
+        className={s.doc}
+      >
+        <span className={s.itemNum} aria-hidden="true">
+          {pad2(doc.order)}
+        </span>
+        <span className={s.itemTitle}>{doc.title}</span>
+        <span className={s.itemDesc}>{doc.description}</span>
+      </button>
     </div>
   );
 }
@@ -1157,42 +1047,38 @@ function CategoryTab({
   count: number;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "rounded-lg border px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] transition-all",
-        active
-          ? "border-blue-400/35 bg-blue-500/15 text-blue-200"
-          : "border-white/5 bg-white/[0.02] text-slate-500 hover:border-white/15 hover:text-slate-300",
-      )}
-    >
+    <button type="button" aria-pressed={active} onClick={onClick}>
       {label}
-      <span className="ml-1 opacity-70">{count}</span>
+      <span>{count}</span>
     </button>
   );
 }
 
 function DocHeader({ doc }: { doc: SpecDoc }) {
-  const Icon = categoryIcons[doc.category as SpecCategory] ?? FileText;
-
   return (
-    <header className="mb-7 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-transparent p-6">
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-400/30 bg-blue-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.25em] text-blue-200">
-          <Icon className="h-3.5 w-3.5" />
-          {doc.category}
-        </span>
-        <span className="rounded-lg border border-white/10 bg-black/30 px-2 py-1 font-mono text-[10px] text-slate-400">
-          {doc.filename}
+    <header className={s.docHead}>
+      <div className={s.docMeta}>
+        <span className={cn("micro", s.docCat)}>{doc.category}</span>
+        <span className={s.docSource}>{doc.source}</span>
+        <span className={s.docLinks}>
+          <a
+            className="txt"
+            href={`${synced.repository}/blob/${synced.commit}/${doc.source}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a className="txt" href={`/spec-docs/${doc.filename}`} target="_blank" rel="noopener noreferrer">
+            Raw Markdown
+            <ArrowUpRight aria-hidden="true" />
+          </a>
         </span>
       </div>
 
-      <GlitchText trigger="hover" intensity="low">
-        <h1 className="text-3xl font-black tracking-tight text-white md:text-4xl">{doc.title}</h1>
-      </GlitchText>
-      <p className="mt-3 max-w-3xl text-sm font-medium text-slate-300">{doc.description}</p>
+      <h1 className={s.title}>{doc.title}</h1>
+      <p className={s.lede}>{doc.description}</p>
     </header>
   );
 }
@@ -1221,6 +1107,8 @@ function DocContent({
   const parsed = useMemo(() => (source ? parseSpecDoc(source) : null), [source]);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [readerProgress, setReaderProgress] = useState(0);
+  /** The document the reader last put at its top; after that only a requested anchor moves it. */
+  const placedDocRef = useRef<string | null>(null);
   const findContentAnchor = useCallback((anchorId: string) => {
     if (!contentRef.current) return null;
 
@@ -1267,7 +1155,9 @@ function DocContent({
       {
         root: scrollHost ?? null,
         rootMargin: "-16% 0px -62% 0px",
-        threshold: [0.15, 0.4, 0.7],
+        // Any overlap with the band counts: a section taller than about five bands never covers
+        // 15% of its own area inside it, so a ratio threshold would never mark it current.
+        threshold: 0,
       },
     );
 
@@ -1285,8 +1175,13 @@ function DocContent({
     const anchorId = requestedFragment?.replace(/^#/, "") ?? null;
     const isTrackedSectionAnchor =
       Boolean(anchorId) && parsed.sections.some((section) => section.id === anchorId);
+    // This effect re-runs whenever the viewer re-renders (a search keystroke, a category, a rail
+    // jump, a consumed anchor). Only a newly opened document goes back to its top; otherwise the
+    // reader keeps its place.
+    if (!anchorId && placedDocRef.current === doc.slug) return;
 
     const rafId = window.requestAnimationFrame(() => {
+      placedDocRef.current = doc.slug;
       if (anchorId) {
         if (isTrackedSectionAnchor) {
           setActiveSection(anchorId);
@@ -1394,18 +1289,19 @@ function DocContent({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-300" />
+      <div className={s.loading} role="status">
+        <Loader2 className="motion-safe:animate-spin" aria-hidden="true" />
+        <span className="micro">Loading the document</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <SyncContainer className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center">
-        <AlertCircle className="mx-auto mb-3 h-7 w-7 text-red-300" />
-        <p className="text-sm font-semibold text-red-200">{error}</p>
-      </SyncContainer>
+      <div className={s.error} role="alert">
+        <AlertCircle aria-hidden="true" />
+        <p>{error}</p>
+      </div>
     );
   }
 
@@ -1418,18 +1314,17 @@ function DocContent({
       ref={contentRef}
       data-spec-doc-body="true"
       data-spec-current-section={currentSection ?? ""}
-      className="pb-16"
+      className={s.body}
     >
       <ReaderOverview
-        doc={doc}
         parsed={parsed}
         activeSection={currentSection}
         readerProgress={readerProgress}
         onScrollToSection={scrollToSection}
       />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr),250px]">
-        <div className="space-y-6">
+      <div className={s.columns}>
+        <div className={s.flow}>
           {parsed.leadQuote ? <LeadQuoteCard quote={parsed.leadQuote} onOpenDoc={onOpenDoc} /> : null}
           {parsed.preamble.length > 0 ? (
             <PreludeCard blocks={parsed.preamble} onOpenDoc={onOpenDoc} />
@@ -1445,8 +1340,8 @@ function DocContent({
           ))}
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-6 space-y-4">
+        <aside className={s.aside}>
+          <div className={s.railWrap}>
             <SectionRail
               sections={parsed.sections}
               activeSection={currentSection}
@@ -1462,13 +1357,11 @@ function DocContent({
 }
 
 function ReaderOverview({
-  doc,
   parsed,
   activeSection,
   readerProgress,
   onScrollToSection,
 }: {
-  doc: SpecDoc;
   parsed: ParsedSpecDoc;
   activeSection: string | null;
   readerProgress: number;
@@ -1477,88 +1370,49 @@ function ReaderOverview({
   const progressLabel = `${Math.round(readerProgress * 100)}%`;
 
   return (
-    <SyncContainer
-      withPulse={true}
-      accentColor="#60A5FA"
-      className="overflow-hidden border-blue-500/15 bg-black/35"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.14),transparent_48%),radial-gradient(circle_at_85%_18%,rgba(56,189,248,0.1),transparent_38%)]" />
-      <div className="relative p-5 md:p-6">
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr),320px] xl:items-start">
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-blue-300/75">
-              Document Anatomy
-            </p>
-            <h2 className="mt-2 text-xl font-black tracking-tight text-white md:text-2xl">
-              Structured reading mode for {doc.title}
-            </h2>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
-              Each section is rendered as a native React surface with targeted layouts for
-              diagrams, jargon bridges, linked follow-ups, and site route jump-offs.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span
-                data-spec-reader-progress="true"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-slate-300"
-              >
-                <span className="text-slate-500">Progress</span>
-                <span className="text-white">{progressLabel}</span>
-              </span>
-              {activeSection ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-blue-100">
-                  <span className="text-blue-300/80">Active</span>
-                  <span>{activeSection.replace(/-/g, " ")}</span>
-                </span>
-              ) : null}
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {parsed.sections.map((section, index) => {
-                const tone = getSectionTone(index);
-                const isActive = activeSection === section.id;
-                return (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => onScrollToSection(section.id)}
-                    className={cn(
-                      "rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] transition-all",
-                      isActive
-                        ? tone.navClass
-                        : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white",
-                    )}
-                  >
-                    {section.title}
-                  </button>
-                );
-              })}
-            </div>
+    <div className={s.overview}>
+      <div className={s.metrics}>
+        <dl className={s.metricsGrid}>
+          <MetricCard label="Sections" value={String(parsed.stats.sectionCount)} />
+          <MetricCard label="Read time" value={`${parsed.stats.readMinutes} min`} />
+          <MetricCard label="Code blocks" value={String(parsed.stats.codeBlocks)} />
+          <div className={s.live} data-spec-reader-progress="true">
+            <dt>Progress</dt>
+            <dd>{progressLabel}</dd>
           </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-2">
-            <MetricCard label="Sections" value={String(parsed.stats.sectionCount)} />
-            <MetricCard label="Read Time" value={`${parsed.stats.readMinutes} min`} />
-            <MetricCard label="Code Blocks" value={String(parsed.stats.codeBlocks)} />
-            <MetricCard label="Progress" value={progressLabel} />
-          </div>
-        </div>
+        </dl>
+        <span className={s.meter} aria-hidden="true">
+          <i style={{ transform: `scaleX(${readerProgress})` }} />
+        </span>
       </div>
-    </SyncContainer>
+
+      {parsed.sections.length > 0 ? (
+        <nav className={s.jump} aria-label="Sections of this document">
+          {parsed.sections.map((section, index) => (
+            <button
+              key={section.id}
+              type="button"
+              style={toneStyle(index)}
+              title={section.label}
+              aria-current={activeSection === section.id ? "location" : undefined}
+              onClick={() => onScrollToSection(section.id)}
+            >
+              <span aria-hidden="true">{pad2(index + 1)}</span>
+              <b>{navLabel(section, index)}</b>
+            </button>
+          ))}
+        </nav>
+      ) : null}
+    </div>
   );
 }
 
 function MetricCard({ label, value }: { label: string; value: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3"
-    >
-      <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">{label}</p>
-      <p className="mt-2 text-lg font-black text-white">{value}</p>
-    </motion.div>
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
   );
 }
 
@@ -1570,28 +1424,10 @@ function LeadQuoteCard({
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void;
 }) {
   return (
-    <SyncContainer
-      accentColor="#60A5FA"
-      withPulse={true}
-      className="overflow-hidden border-blue-500/15 bg-blue-500/[0.05]"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.15),transparent_46%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.08),transparent_40%)]" />
-      <div className="relative p-5 md:p-6">
-        <div className="flex items-start gap-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-blue-200">
-            <Quote className="h-5 w-5" />
-          </div>
-          <div className="space-y-3">
-            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-blue-300/80">
-              Start Here
-            </p>
-            <div className="text-lg font-semibold leading-8 text-slate-100 md:text-xl">
-              {renderBlockTokens(getBlockTokens(quote), onOpenDoc, true)}
-            </div>
-          </div>
-        </div>
-      </div>
-    </SyncContainer>
+    <aside className={s.lead}>
+      <p className={s.label}>Start here</p>
+      <div className={s.text}>{renderBlockTokens(getBlockTokens(quote), onOpenDoc)}</div>
+    </aside>
   );
 }
 
@@ -1603,17 +1439,10 @@ function PreludeCard({
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void;
 }) {
   return (
-    <SyncContainer accentColor="#22D3EE" className="overflow-hidden border-cyan-500/15 bg-black/30">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.12),transparent_45%)]" />
-      <div className="relative p-5 md:p-6">
-        <p className="text-[10px] font-black uppercase tracking-[0.28em] text-cyan-300/80">
-          Orientation Layer
-        </p>
-        <div className="mt-4 space-y-4 text-slate-200">
-          {renderBlockTokens(blocks, onOpenDoc)}
-        </div>
-      </div>
-    </SyncContainer>
+    <div className={s.intro}>
+      <p className={s.label}>Introduction</p>
+      <div className={s.text}>{renderBlockTokens(blocks, onOpenDoc)}</div>
+    </div>
   );
 }
 
@@ -1626,57 +1455,22 @@ function DocSectionCard({
   index: number;
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void;
 }) {
-  const tone = getSectionTone(index);
-  const Icon = section.title.toLowerCase() === "jargon anchors"
-    ? Hash
-    : section.title.toLowerCase() === "what to read next"
-      ? ArrowUpRight
-      : section.title.toLowerCase() === "where to see it on the site"
-        ? Workflow
-        : section.title.toLowerCase() === "visual mental model"
-          ? Network
-          : BookOpen;
+  const kind = sectionKind(section.title);
 
   return (
-    <motion.section
-      id={section.id}
-      data-spec-section={section.id}
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, delay: index * 0.035 }}
-    >
-      <SyncContainer
-        accentColor={tone.accentColor}
-        withPulse={true}
-        className={cn("overflow-hidden bg-black/35", tone.borderClass)}
-      >
-        <div className={cn("pointer-events-none absolute inset-0", tone.haloClass)} />
-        <div className="relative p-5 md:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-4">
-              <div className={cn("mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border", tone.iconClass)}>
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <p className={cn("text-[10px] font-black uppercase tracking-[0.26em]", tone.textClass)}>
-                  Section {String(index + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-2 text-2xl font-black tracking-tight text-white md:text-[1.9rem]">
-                  {section.title}
-                </h2>
-              </div>
-            </div>
-            <span className={cn("rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em]", tone.chipClass)}>
-              {sectionKind(section.title).replace("-", " ")}
-            </span>
-          </div>
+    <section id={section.id} data-spec-section={section.id} className={s.section} style={toneStyle(index)}>
+      <div className={s.sectionHead}>
+        <p className={s.label}>Section {pad2(index + 1)}</p>
+        {kind !== "default" ? <span className="chip">{kind.replace("-", " ")}</span> : null}
+      </div>
+      <h2 className={s.sectionTitle}>
+        {section.titleTokens.length > 0 ? renderInlineTokens(section.titleTokens, onOpenDoc) : section.title}
+      </h2>
 
-          <div className="mt-6 space-y-5 text-slate-100">
-            <SectionBody section={section} onOpenDoc={onOpenDoc} />
-          </div>
-        </div>
-      </SyncContainer>
-    </motion.section>
+      <div className={cn(s.text, s.sectionBody)}>
+        <SectionBody section={section} onOpenDoc={onOpenDoc} />
+      </div>
+    </section>
   );
 }
 
@@ -1731,33 +1525,21 @@ function SectionBody({
 
 function JargonAnchorGrid({ items }: { items: MarkdownListItem[] }) {
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+    <dl className={s.terms}>
       {items.map((item, index) => {
         const text = flattenBlockText(item.tokens ?? []);
         const match = text.match(/^`?([^`:]+)`?:\s*(.+)$/);
         const term = match?.[1]?.trim() ?? `Term ${index + 1}`;
         const description = match?.[2]?.trim() ?? text;
-        const tone = getSectionTone(index);
 
         return (
-          <div
-            key={`${term}-${index}`}
-            className={cn(
-              "rounded-2xl border bg-black/35 p-4",
-              tone.borderClass,
-            )}
-          >
-            <p className="text-[10px] font-black uppercase tracking-[0.26em] text-slate-500">
-              Jargon Anchor
-            </p>
-            <div className="mt-3 inline-flex rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-sm text-white">
-              {term}
-            </div>
-            <p className="mt-3 text-sm leading-7 text-slate-300">{description}</p>
+          <div key={`${term}-${index}`}>
+            <dt>{term}</dt>
+            <dd>{description}</dd>
           </div>
         );
       })}
-    </div>
+    </dl>
   );
 }
 
@@ -1778,70 +1560,41 @@ function ReadNextGrid({
     .filter((doc): doc is SpecDoc => Boolean(doc));
 
   return (
-    <div className="grid gap-3 md:grid-cols-2">
-      {docs.map((linkedDoc, index) => {
-        const tone = getSectionTone(index + 1);
-        const Icon = categoryIcons[linkedDoc.category as SpecCategory] ?? FileText;
-        return (
-          <button
-            key={linkedDoc.slug}
-            type="button"
-            data-spec-related-doc={linkedDoc.slug}
-            onClick={() => onOpenDoc(linkedDoc)}
-            className={cn(
-              "w-full rounded-2xl border bg-black/35 p-4 text-left transition-colors hover:bg-white/[0.04]",
-              tone.borderClass,
-            )}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em]", tone.chipClass)}>
-                  <Icon className="h-3 w-3" />
-                  {linkedDoc.category}
-                </span>
-                <h3 className="mt-3 text-lg font-black text-white">{linkedDoc.title}</h3>
-              </div>
-              <ArrowUpRight className="mt-1 h-4 w-4 text-slate-500" />
-            </div>
-            <p className="mt-3 text-sm leading-7 text-slate-300">{linkedDoc.description}</p>
-            <p className="mt-4 font-mono text-[11px] text-slate-500">{linkedDoc.filename}</p>
-          </button>
-        );
-      })}
+    <div className={s.related}>
+      {docs.map((linkedDoc, index) => (
+        <button
+          key={linkedDoc.slug}
+          type="button"
+          data-spec-related-doc={linkedDoc.slug}
+          onClick={() => onOpenDoc(linkedDoc)}
+          className={s.relatedDoc}
+          style={toneStyle(index + 1)}
+        >
+          <span className={s.label}>{linkedDoc.category}</span>
+          <span className={s.relatedTitle}>
+            {linkedDoc.title}
+            <ArrowUpRight aria-hidden="true" />
+          </span>
+          <span className={s.relatedDesc}>{linkedDoc.description}</span>
+          <span className={s.relatedFile}>{linkedDoc.source}</span>
+        </button>
+      ))}
     </div>
   );
 }
 
 function SiteRouteGrid({ items }: { items: MarkdownListItem[] }) {
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+    <div className={s.routes}>
       {items.map((item, index) => {
         const rawHref = flattenBlockText(item.tokens ?? []);
         const safeHref = toSafeHref(rawHref);
-        const tone = getSectionTone(index);
-        const interactive = Boolean(safeHref);
-        const cardClassName = cn(
-          "rounded-2xl border bg-black/35 p-4",
-          interactive && "group transition-all hover:-translate-y-0.5 hover:bg-white/[0.04]",
-          tone.borderClass,
-        );
+        const cardClassName = s.route;
         const cardContent = (
           <>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className={cn("text-[10px] font-black uppercase tracking-[0.24em]", tone.textClass)}>
-                  Site Route
-                </p>
-                <h3 className="mt-2 text-base font-black text-white">{formatRouteLabel(rawHref)}</h3>
-              </div>
-              <ArrowUpRight
-                className={cn(
-                  "mt-1 h-4 w-4 text-slate-500",
-                  interactive && "transition-colors group-hover:text-white",
-                )}
-              />
-            </div>
-            <p className="mt-4 font-mono text-[11px] text-slate-400">{rawHref}</p>
+            <b>{formatRouteLabel(rawHref)}</b>
+            <code>{rawHref}</code>
+            {safeHref ? <ArrowUpRight aria-hidden="true" /> : null}
           </>
         );
 
@@ -1891,127 +1644,68 @@ function SectionRail({
   const progressLabel = `${Math.round(readerProgress * 100)}%`;
 
   return (
-    <SyncContainer
-      accentColor="#60A5FA"
-      className="overflow-hidden border-white/10 bg-black/35"
-    >
-      <div className="p-4">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-[10px] font-black uppercase tracking-[0.26em] text-slate-400">
-            On This Page
-          </p>
-          <span
-            data-spec-progress-label="true"
-            className="rounded-full border border-blue-400/20 bg-blue-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-blue-100"
-          >
-            {progressLabel}
-          </span>
-        </div>
-
-        <div className="mt-4 overflow-hidden rounded-full border border-white/10 bg-white/[0.04]">
-          <motion.div
-            data-spec-progress-bar="true"
-            className="h-2 rounded-full bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300"
-            animate={{ width: `${Math.max(readerProgress * 100, 4)}%` }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-          />
-        </div>
-
-        <div className="relative mt-4 space-y-2 pl-5">
-          <div className="pointer-events-none absolute left-[0.55rem] top-1 bottom-1 w-px bg-white/10" />
-          <motion.div
-            className="pointer-events-none absolute left-[0.4rem] top-1 w-[5px] rounded-full bg-gradient-to-b from-blue-400 via-cyan-300 to-amber-300 shadow-[0_0_16px_rgba(96,165,250,0.35)]"
-            animate={{ height: `${Math.max(readerProgress * 100, 4)}%` }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-          />
-          {sections.map((section, index) => {
-            const tone = getSectionTone(index);
-            const active = activeSection === section.id;
-            return (
-              <div key={section.id} className="relative">
-                {active ? (
-                  <motion.div
-                    layoutId="spec-active-rail-item"
-                    className={cn(
-                      "pointer-events-none absolute inset-0 rounded-2xl border shadow-[0_0_26px_-16px_rgba(96,165,250,0.9)]",
-                      tone.navClass,
-                    )}
-                    transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                  />
-                ) : null}
-                <div className="absolute left-[-1.05rem] top-1/2 z-20 -translate-y-1/2">
-                  <motion.div
-                    className={cn(
-                      "h-2.5 w-2.5 rounded-full border border-slate-800 bg-slate-600",
-                      active && "bg-blue-300 shadow-[0_0_12px_rgba(96,165,250,0.75)]",
-                    )}
-                    animate={{ scale: active ? 1.35 : 1 }}
-                    transition={{ duration: 0.18 }}
-                  />
-                </div>
-                <Magnetic strength={0.03}>
-                  <button
-                    type="button"
-                    data-spec-rail-item={section.id}
-                    data-spec-rail-active={active ? "true" : "false"}
-                    aria-pressed={active}
-                    onClick={() => onScrollToSection(section.id)}
-                    className={cn(
-                      "relative z-10 w-full rounded-2xl border px-3 py-3 text-left transition-all",
-                      active
-                        ? "border-transparent bg-transparent text-white"
-                        : "border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]",
-                    )}
-                  >
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-inherit">{section.title}</p>
-                  </button>
-                </Magnetic>
-              </div>
-            );
-          })}
-        </div>
+    <nav className={s.rail} aria-label="On this page">
+      <div className={s.railHead}>
+        <p className={s.label}>On this page</p>
+        <span data-spec-progress-label="true" className={s.railPct}>
+          {progressLabel}
+        </span>
       </div>
-    </SyncContainer>
+
+      <div className={s.track} aria-hidden="true">
+        <div
+          data-spec-progress-bar="true"
+          className={s.fill}
+          style={{ transform: `scaleX(${Math.max(readerProgress, 0.04)})` }}
+        />
+      </div>
+
+      <div className={s.railList}>
+        {sections.map((section, index) => {
+          const active = activeSection === section.id;
+          return (
+            <button
+              key={section.id}
+              type="button"
+              data-spec-rail-item={section.id}
+              data-spec-rail-active={active ? "true" : "false"}
+              aria-pressed={active}
+              onClick={() => onScrollToSection(section.id)}
+              className={s.railItem}
+              style={toneStyle(index)}
+            >
+              <span className={s.railNum} aria-hidden="true">
+                {pad2(index + 1)}
+              </span>
+              <span className={s.railText} title={section.label}>
+                {navLabel(section, index)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
 
 function ReaderSignalsCard({ stats }: { stats: ParsedSpecDoc["stats"] }) {
+  const rows: Array<[string, number]> = [
+    ["Words", stats.wordCount],
+    ["Code blocks", stats.codeBlocks],
+    ["Tables", stats.tableCount],
+    ["Links", stats.linkCount],
+  ];
   return (
-    <SyncContainer accentColor="#22D3EE" className="overflow-hidden border-cyan-500/15 bg-black/35">
-      <div className="p-4">
-        <p className="text-[10px] font-black uppercase tracking-[0.26em] text-cyan-300/80">
-          Reading Signals
-        </p>
-        <div className="mt-4 space-y-3 text-sm text-slate-300">
-          <SignalRow icon={BookOpen} label="Words" value={String(stats.wordCount)} />
-          <SignalRow icon={Code2} label="Code Panels" value={String(stats.codeBlocks)} />
-          <SignalRow icon={TableProperties} label="Tables" value={String(stats.tableCount)} />
-          <SignalRow icon={ArrowUpRight} label="Links" value={String(stats.linkCount)} />
-        </div>
-      </div>
-    </SyncContainer>
-  );
-}
-
-function SignalRow({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: ComponentType<{ className?: string }>;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
-      <div className="flex items-center gap-2 text-slate-300">
-        <Icon className="h-4 w-4 text-cyan-300/70" />
-        <span>{label}</span>
-      </div>
-      <span className="font-mono text-xs text-white">{value}</span>
+    <div className={s.counts}>
+      <p className={s.label}>Counts</p>
+      <dl>
+        {rows.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value.toLocaleString("en-US")}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -2019,7 +1713,6 @@ function SignalRow({
 function renderBlockTokens(
   blocks: MarkdownToken[],
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void,
-  compact = false,
 ): ReactNode[] {
   return blocks.flatMap((token, index) => {
     const key = `${token.type}-${index}`;
@@ -2027,32 +1720,15 @@ function renderBlockTokens(
     switch (token.type) {
       case "paragraph":
       case "text":
-        return [
-          <p
-            key={key}
-            className={cn(
-              compact ? "text-base leading-8 text-slate-100" : "text-[0.98rem] leading-8 text-slate-200",
-            )}
-          >
-            {renderInlineTokens(getInlineTokens(token), onOpenDoc)}
-          </p>,
-        ];
+        return [<p key={key}>{renderInlineTokens(getInlineTokens(token), onOpenDoc)}</p>];
       case "heading": {
-        const headingId = slugifyHeading(token.text);
+        const headingId = HEADING_IDS.get(token) ?? slugifyHeading(token.text);
         const depth = Math.min(token.depth ?? 3, 4);
         if (depth <= 2) return [];
 
         const Tag = depth === 3 ? "h3" : "h4";
         return [
-          <Tag
-            key={key}
-            id={headingId}
-            className={cn(
-              depth === 3
-                ? "pt-2 text-xl font-black tracking-tight text-white"
-                : "pt-1 text-lg font-black tracking-tight text-slate-100",
-            )}
-          >
+          <Tag key={key} id={headingId}>
             {renderInlineTokens(getInlineTokens(token), onOpenDoc)}
           </Tag>,
         ];
@@ -2060,7 +1736,7 @@ function renderBlockTokens(
       case "blockquote":
         return [<InlineCallout key={key} blocks={getBlockTokens(token)} onOpenDoc={onOpenDoc} />];
       case "code":
-        return [<SpecCodeBlock key={key} code={token.text ?? ""} language={token.lang ?? "text"} />];
+        return [<SpecCodeBlock key={key} code={token.text ?? ""} language={token.lang || "text"} />];
       case "list":
         return [
           <ListBlock
@@ -2079,7 +1755,7 @@ function renderBlockTokens(
           />,
         ];
       case "hr":
-        return [<div key={key} className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />];
+        return [<hr key={key} className={s.rule} />];
       default:
         return [];
     }
@@ -2095,26 +1771,11 @@ function renderInlineTokens(
 
     switch (token.type) {
       case "strong":
-        return (
-          <strong key={key} className="font-black text-white">
-            {renderInlineTokens(token.tokens ?? [], onOpenDoc)}
-          </strong>
-        );
+        return <strong key={key}>{renderInlineTokens(token.tokens ?? [], onOpenDoc)}</strong>;
       case "em":
-        return (
-          <em key={key} className="font-medium italic text-slate-100">
-            {renderInlineTokens(token.tokens ?? [], onOpenDoc)}
-          </em>
-        );
+        return <em key={key}>{renderInlineTokens(token.tokens ?? [], onOpenDoc)}</em>;
       case "codespan":
-        return (
-          <code
-            key={key}
-            className="rounded-lg border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[0.82em] text-blue-100"
-          >
-            {token.text}
-          </code>
-        );
+        return <code key={key}>{token.text}</code>;
       case "link":
         return (
           <DocInlineLink key={key} href={token.href ?? ""} title={token.title ?? undefined} onOpenDoc={onOpenDoc}>
@@ -2162,7 +1823,7 @@ function DocInlineLink({
   );
 
   if (!normalizedHref) {
-    return <span title={title} className="font-semibold text-slate-200">{children}</span>;
+    return <span title={title}>{children}</span>;
   }
 
   return (
@@ -2173,7 +1834,7 @@ function DocInlineLink({
       data-spec-inline-doc-link={targetDoc?.slug ?? undefined}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className="font-semibold text-blue-200 underline decoration-blue-400/35 underline-offset-4 transition-colors hover:text-blue-100 hover:decoration-blue-300"
+      className="txt"
     >
       {children}
     </a>
@@ -2187,18 +1848,7 @@ function InlineCallout({
   blocks: MarkdownToken[];
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void;
 }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4">
-      <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-blue-200">
-          <Quote className="h-4 w-4" />
-        </div>
-        <div className="space-y-3 text-sm leading-7 text-slate-300">
-          {renderBlockTokens(blocks, onOpenDoc, true)}
-        </div>
-      </div>
-    </div>
-  );
+  return <blockquote className={s.callout}>{renderBlockTokens(blocks, onOpenDoc)}</blockquote>;
 }
 
 function ListBlock({
@@ -2210,32 +1860,25 @@ function ListBlock({
   items: MarkdownListItem[];
   onOpenDoc: (doc: SpecDoc, fragment?: string | null) => void;
 }) {
+  const List = ordered ? "ol" : "ul";
   return (
-    <div className="space-y-3">
+    <List className={s.list}>
       {items.map((item, index) => (
-        <div
-          key={`${item.text ?? index}-${index}`}
-          className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
-        >
-          <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/40 text-[11px] font-black text-blue-200">
-            {ordered ? String(index + 1) : <span className="h-2.5 w-2.5 rounded-full bg-blue-300" />}
-          </div>
-          <div className="min-w-0 flex-1 space-y-2 text-sm leading-7 text-slate-300">
-            {(item.tokens ?? []).map((token, tokenIndex) => {
-              if (token.type === "paragraph" || token.type === "text") {
-                return (
-                  <p key={`${token.type}-${tokenIndex}`} className="text-sm leading-7 text-slate-300">
-                    {renderInlineTokens(getInlineTokens(token), onOpenDoc)}
-                  </p>
-                );
-              }
+        <li key={`${item.text ?? index}-${index}`}>
+          {(item.tokens ?? []).map((token, tokenIndex) => {
+            if (token.type === "paragraph" || token.type === "text") {
+              return (
+                <p key={`${token.type}-${tokenIndex}`}>
+                  {renderInlineTokens(getInlineTokens(token), onOpenDoc)}
+                </p>
+              );
+            }
 
-              return <Fragment key={`${token.type}-${tokenIndex}`}>{renderBlockTokens([token], onOpenDoc)}</Fragment>;
-            })}
-          </div>
-        </div>
+            return <Fragment key={`${token.type}-${tokenIndex}`}>{renderBlockTokens([token], onOpenDoc)}</Fragment>;
+          })}
+        </li>
       ))}
-    </div>
+    </List>
   );
 }
 
@@ -2257,50 +1900,20 @@ function SpecCodeBlock({ code, language }: { code: string; language: string }) {
     }
   }, [code]);
 
-  const label = language === "text" ? "System Sketch" : language.toUpperCase();
-  const lines = code.replace(/\n$/, "").split("\n");
+  const label = language === "text" ? "Text" : language.toUpperCase();
 
   return (
-    <div className="overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#030812]/95 shadow-[0_25px_60px_-35px_rgba(2,8,23,0.9)]">
-      <div className="flex items-center justify-between border-b border-white/8 bg-white/[0.03] px-5 py-3">
-        <div className="flex items-center gap-4">
-          <div className="flex gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/50" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-300/50" />
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-400/50" />
-          </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">
-            {label}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => void handleCopy()}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-slate-300 transition-colors hover:border-white/20 hover:text-white"
-        >
-          {copied ? <Check className="h-3.5 w-3.5 text-blue-300" /> : <Copy className="h-3.5 w-3.5" />}
+    <div className={cn("well", s.code)}>
+      <div className="well-head">
+        <span className={s.lang}>{label}</span>
+        <button type="button" onClick={() => void handleCopy()} className="copy">
+          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-
-      <div className="overflow-x-auto px-5 py-5">
-        <pre className={cn(
-          "min-w-max font-mono text-[13px] leading-7 text-slate-200",
-          language === "text" && "text-[12.5px] text-cyan-100",
-        )}>
-          <code>
-            {lines.map((line, index) => (
-              <span key={`${line}-${index}`} className="flex">
-                <span className="mr-6 inline-block w-6 select-none text-right text-[10px] font-black text-slate-700">
-                  {(index + 1).toString().padStart(2, "0")}
-                </span>
-                <span>{line || " "}</span>
-              </span>
-            ))}
-          </code>
-        </pre>
-      </div>
+      <pre>
+        <code>{code.replace(/\n$/, "")}</code>
+      </pre>
     </div>
   );
 }
@@ -2314,22 +1927,24 @@ function SpecTable({
 }) {
   const header = (table.header as MarkdownTableCell[] | undefined) ?? [];
   const rows = (table.rows as MarkdownTableCell[][] | undefined) ?? [];
+  // GFM's column alignment (`---:`), so columns of numbers line up.
+  const align = (Array.isArray(table.align) ? table.align : []) as Array<"left" | "right" | "center" | null>;
+  const cellAlign = (index: number) => (align[index] ? { textAlign: align[index] } : undefined);
 
   return (
-    <div className="overflow-hidden rounded-[1.35rem] border border-white/10 bg-black/35">
-      <div className="flex items-center gap-2 border-b border-white/8 bg-white/[0.04] px-5 py-3 text-[10px] font-black uppercase tracking-[0.26em] text-slate-500">
-        <TableProperties className="h-4 w-4 text-blue-300/70" />
-        Structured Matrix
+    <div className={s.table}>
+      <div className={s.tableHead}>
+        <span>Table</span>
+        <span>
+          {rows.length} {rows.length === 1 ? "row" : "rows"}
+        </span>
       </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
+      <div className={s.tableScroll}>
+        <table>
           <thead>
-            <tr className="border-b border-white/8 bg-white/[0.02]">
+            <tr>
               {header.map((cell, index) => (
-                <th
-                  key={`header-${index}`}
-                  className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"
-                >
+                <th key={`header-${index}`} style={cellAlign(index)}>
                   {renderInlineTokens(cell.tokens ?? [], onOpenDoc)}
                 </th>
               ))}
@@ -2337,9 +1952,9 @@ function SpecTable({
           </thead>
           <tbody>
             {rows.map((row, rowIndex) => (
-              <tr key={`row-${rowIndex}`} className="border-b border-white/6 last:border-b-0 even:bg-white/[0.015]">
+              <tr key={`row-${rowIndex}`}>
                 {row.map((cell, cellIndex) => (
-                  <td key={`cell-${rowIndex}-${cellIndex}`} className="px-4 py-3 align-top text-slate-300">
+                  <td key={`cell-${rowIndex}-${cellIndex}`} style={cellAlign(cellIndex)}>
                     {renderInlineTokens(cell.tokens ?? [], onOpenDoc)}
                   </td>
                 ))}
@@ -2354,9 +1969,9 @@ function SpecTable({
 
 function StatusPill({ label, value }: { label: string; value: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
-      <span className="text-slate-500">{label}</span>
-      <span className="text-slate-100">{value}</span>
-    </span>
+    <li className="chip">
+      <span>{label}</span>
+      <b>{value}</b>
+    </li>
   );
 }

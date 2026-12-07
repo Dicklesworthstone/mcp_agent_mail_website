@@ -1,0 +1,199 @@
+/* A first session: a two-way switch, numbered calls each with one line of why, then the configs. */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.1rem;
+}
+.pre .narrow {
+  display: none;
+}
+@container (max-width: 34rem) {
+  .pre .wide {
+    display: none;
+  }
+  .pre .narrow {
+    display: block;
+  }
+}
+
+/* ---- The switch: radios dressed as the site's segmented control ---- */
+.seg {
+  position: relative;
+  justify-self: start;
+}
+.opt {
+  display: contents;
+}
+.opt label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 0.78rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.opt label:hover {
+  color: #fff;
+}
+.opt input:checked + label {
+  background: color-mix(in srgb, var(--chapter) 17%, transparent);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 42%, transparent);
+}
+.opt input:focus-visible + label {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 2px;
+}
+
+/* ---- The two views share one cell ---- */
+.panels {
+  display: grid;
+}
+.panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.root:has(input[value="mcp"]:checked) .panel[data-id="mcp"],
+.root:has(input[value="shell"]:checked) .panel[data-id="shell"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---- Numbered steps: why, then the call ---- */
+.steps {
+  display: grid;
+}
+.steps li {
+  padding: 0.8rem 1rem 0.2rem;
+}
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+.why {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--chapter) 10%, transparent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--chapter) 65%, #fff);
+  transform: translateY(-0.05rem);
+}
+/* The code sits under its explanation, indented to the text. */
+.steps .pre {
+  padding: 0.45rem 0 0.75rem 1.95rem;
+  font-size: 0.75rem;
+}
+.pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pre code {
+  display: block;
+}
+/* One block per source line, with a hanging indent where a long line wraps. */
+.line {
+  display: block;
+  min-height: 1lh;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+.prompt {
+  user-select: none;
+}
+.arg {
+  color: #b7c3d3;
+}
+.agent {
+  color: var(--agent);
+  font-weight: 600;
+}
+
+/* ---- Agent configs ---- */
+.configs {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+.cfgTitle {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  font: 600 0.7rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 72%, #fff);
+}
+.cfgTitle span {
+  font: 400 0.82rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--faint);
+}
+.who {
+  color: var(--faint);
+}
+.configs .pre {
+  font-size: 0.76rem;
+}
+@container (max-width: 34rem) {
+  .configs .pre {
+    font-size: 0.7rem;
+  }
+}
+
+.path {
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .seg {
+    justify-self: stretch;
+  }
+  .opt label {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+  }
+  .steps li {
+    padding-inline: 0.85rem;
+  }
+  .steps .pre {
+    padding-left: 0;
+  }
+}

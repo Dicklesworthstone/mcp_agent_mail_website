@@ -1,0 +1,247 @@
+/* One server, every agent: a ring of clients with spokes on a wide figure, a list on a narrow one. */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.6rem;
+}
+
+/* ---- Shared parts ---- */
+.server {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 15.5rem;
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--chapter) 48%, transparent);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--chapter) 16%, transparent), transparent 70%),
+    #0a0f18;
+  box-shadow: 0 0 60px -12px color-mix(in srgb, var(--chapter) 45%, transparent);
+  text-align: center;
+}
+.srvKicker {
+  font: 500 0.64rem/1.3 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.srvName code {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--chapter);
+}
+.srvAddr {
+  font-size: 0.9rem;
+  color: #fff;
+}
+.srvSub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.clients {
+  z-index: 1;
+}
+.client {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.8rem;
+  background: #0a0f18;
+  transition: border-color 0.2s;
+}
+.client:hover {
+  border-color: color-mix(in srgb, var(--chapter) 50%, transparent);
+}
+.client b {
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.client code {
+  font-size: 0.74rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.spokes {
+  display: none;
+}
+
+/* ---- Wide: the ring ---- */
+@container (min-width: 60rem) {
+  .ring {
+    position: relative;
+    aspect-ratio: 1200 / 560;
+  }
+  .spokes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .server {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .clients {
+    position: absolute;
+    inset: 0;
+  }
+  .client {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: 11.8rem;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+}
+.orbit {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 2 7;
+}
+.spoke {
+  stroke: color-mix(in srgb, var(--chapter) 32%, transparent);
+  stroke-width: 1;
+}
+.packet {
+  fill: var(--chapter);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.seen) .packet {
+    animation: travel 1.5s var(--ease) calc(var(--i) * 90ms + 250ms) 1 both;
+  }
+}
+@keyframes travel {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* ---- Narrow: the server, then the clients on a rail under it ---- */
+@container (max-width: 59.99rem) {
+  .ring {
+    display: grid;
+    justify-items: center;
+  }
+  .server {
+    width: min(100%, 18rem);
+  }
+  .clients {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 1.4rem;
+  }
+  /* A short rail from the server down to the list. */
+  .server::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 1.4rem;
+    background: color-mix(in srgb, var(--chapter) 45%, transparent);
+  }
+  .client {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.8rem;
+  }
+}
+
+/* On a phone, one list with dividers rather than eleven boxes. */
+@container (max-width: 30rem) {
+  .clients {
+    gap: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 0.9rem;
+    background: #0a0f18;
+    overflow: hidden;
+  }
+  .client {
+    padding: 0.62rem 0.9rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .client + .client {
+    border-top: 1px solid var(--line);
+  }
+  .client b {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---- Works with ---- */
+.works {
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+.worksTitle {
+  margin-bottom: 0.8rem;
+  font: 600 0.7rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 72%, #fff);
+}
+.works ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.8rem 1.6rem;
+}
+.worksName {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.worksName b {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.mono {
+  font-family: var(--mono);
+  letter-spacing: 0;
+}
+.worksLine {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.path {
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  color: var(--soft);
+}
