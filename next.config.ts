@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // The chapter pages' share cards are served on request by functions that read
+  // public/share/<chapter>.jpg (lib/share.ts). The file tracer can't see a file name built at
+  // run time, so without this those functions ship without the images and fail on Vercel.
+  outputFileTracingIncludes: {
+    "/\\[chapter\\]/**": ["./public/share/*.jpg"],
+  },
   // The showcase and architecture pages became chapters of the home page.
   async redirects() {
     return [
