@@ -20,7 +20,7 @@ import {
   getFilteredRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "@/components/motion";
 import { AlertCircle, ArrowLeft, ArrowUpRight, Check, Copy, Loader2 } from "lucide-react";
 import { marked } from "marked";
 import { cn, isInternalHref, isTextInputLike, toSafeHref } from "@/lib/utils";

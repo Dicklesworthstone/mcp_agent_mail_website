@@ -11,9 +11,14 @@ import ErrorBoundary from "@/components/error-boundary";
  * - the header's ground fades in once the page has scrolled;
  * - the header marks the chapter in view;
  * - looping pictures pause while they are off screen;
- * - the phone menu closes when one of its links is followed;
+ * - the phone menu closes when one of its links is followed, on Escape, on a tap outside it and
+ *   when the window widens past it;
  * - `#main-content` takes focus when the skip link is followed.
  */
+/** The page the browser loaded this document at, and whether a client navigation has left it since. */
+let firstPath: string | null = null;
+let leftFirstPage = false;
+
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
@@ -23,9 +28,17 @@ export default function ClientShell({ children }: { children: React.ReactNode })
     // Tells the layout's inline script the shell is running, so it leaves the motion armed.
     (window as Window & { __amShell?: boolean }).__amShell = true;
 
-    // A chapter's own page (/mail, /atc, …) opens at that chapter, unless the address names a place.
+    // A chapter's own page (/mail, /atc, …) opens at that chapter, unless the address names a place,
+    // or the page was reloaded or reached back through history: then the browser restores the place
+    // the reader left, and jumping to the chapter would throw it away. That applies to the document's
+    // first page only; later pages are client navigations, whose history Next restores itself.
     const start = document.querySelector<HTMLElement>("main[data-start]")?.dataset.start;
-    if (start && !window.location.hash) {
+    firstPath ??= pathname;
+    if (pathname !== firstPath) leftFirstPage = true;
+    const firstPage = !leftFirstPage;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const restoring = firstPage && (nav?.type === "reload" || nav?.type === "back_forward");
+    if (start && !window.location.hash && !restoring) {
       document.getElementById(start)?.scrollIntoView({ block: "start", behavior: "instant" });
     }
     // Chapter links (`data-chapter-link`) stay in the page on a page that holds the tour, and point
@@ -109,15 +122,38 @@ export default function ClientShell({ children }: { children: React.ReactNode })
       cleanups.push(() => still.disconnect());
     }
 
-    // The phone menu closes once a link inside it is followed.
+    // The phone menu closes once a link inside it is followed, on Escape (focus returns to its
+    // button), on a tap anywhere outside it, and when the window widens to where the header shows
+    // the chapters itself (globals.css hides the menu from 1080px).
     const menu = document.querySelector<HTMLDetailsElement>("details.menu");
     if (menu) {
       menu.open = false;
       const close = (ev: Event) => {
         if ((ev.target as HTMLElement).closest("a")) menu.open = false;
       };
+      const onKey = (ev: KeyboardEvent) => {
+        if (ev.key !== "Escape" || !menu.open) return;
+        ev.preventDefault();
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      };
+      const onDown = (ev: PointerEvent) => {
+        if (menu.open && !menu.contains(ev.target as Node)) menu.open = false;
+      };
+      const wide = window.matchMedia("(min-width: 1080px)");
+      const onWide = () => {
+        if (wide.matches) menu.open = false;
+      };
       menu.addEventListener("click", close);
-      cleanups.push(() => menu.removeEventListener("click", close));
+      document.addEventListener("keydown", onKey);
+      document.addEventListener("pointerdown", onDown);
+      wide.addEventListener("change", onWide);
+      cleanups.push(() => {
+        menu.removeEventListener("click", close);
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onDown);
+        wide.removeEventListener("change", onWide);
+      });
     }
 
     // The skip link moves focus, not only the scroll position.

@@ -73,6 +73,46 @@ test.describe("Primary user journeys", () => {
     diagnostics.breadcrumb("Phone menu navigated to the glossary and closed");
   });
 
+  test("phone menu closes on Escape, on a tap outside it, and when the window widens", async ({ page, diagnostics }) => {
+    diagnostics.setRoute("/glossary");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/glossary");
+    const menu = page.locator("details.menu");
+    const summary = menu.locator("summary");
+
+    await summary.click();
+    await expect(menu).toHaveAttribute("open", "");
+    await page.keyboard.press("Escape");
+    await expect(menu).not.toHaveAttribute("open", "");
+    await expect(summary).toBeFocused();
+
+    await summary.click();
+    await expect(menu).toHaveAttribute("open", "");
+    // The empty middle of the header bar: outside the menu, and not a link.
+    await page.mouse.click(250, 28);
+    await expect(menu).not.toHaveAttribute("open", "");
+
+    await summary.click();
+    await expect(menu).toHaveAttribute("open", "");
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await expect(menu).not.toHaveAttribute("open", "");
+    diagnostics.breadcrumb("Phone menu closed by Escape, an outside tap and a wider window");
+  });
+
+  test("a reloaded chapter page keeps the reader's place instead of jumping back to the chapter", async ({ page, diagnostics }) => {
+    diagnostics.setRoute("/atc");
+    await page.goto("/atc");
+    await expect(page.locator("section.chapter#atc")).toBeInViewport({ timeout: 10_000 });
+    // Read on into the next chapter, then reload: the browser restores the place, and the page
+    // must not throw it away by scrolling back to ATC's opener.
+    await page.locator("section.chapter#console").scrollIntoViewIfNeeded();
+    await expect(page.locator("section.chapter#console")).toBeInViewport();
+    await page.reload();
+    await page.waitForTimeout(1_000);
+    await expect(page.locator("section.chapter#console")).toBeInViewport();
+    diagnostics.breadcrumb("Reload restored the place past the chapter");
+  });
+
   test("footer links the site's pages and the companion app's", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/getting-started");
     await page.goto("/getting-started");

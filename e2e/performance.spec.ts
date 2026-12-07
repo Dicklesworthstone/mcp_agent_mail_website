@@ -65,7 +65,20 @@ test.describe("Performance budget checks", () => {
         })());
       });
 
-      await page.goto(route, { waitUntil: "networkidle" });
+      // The page's load event, then until no request has finished for a second and a half (at most
+      // 20 s). "networkidle" waits for Playwright's own idle heuristic, which a page that keeps a
+      // connection or a poll going can hold open, and which counts requests that never finish.
+      await page.goto(route, { waitUntil: "load" });
+      const settleBy = Date.now() + 20_000;
+      for (let seen = -1, quietSince = Date.now(); Date.now() < settleBy; ) {
+        if (responseSizeTasks.length !== seen) {
+          seen = responseSizeTasks.length;
+          quietSince = Date.now();
+        } else if (Date.now() - quietSince >= 1_500) {
+          break;
+        }
+        await page.waitForTimeout(250);
+      }
       await Promise.allSettled(responseSizeTasks);
 
       // Budget: under 5MB total transfer per page
