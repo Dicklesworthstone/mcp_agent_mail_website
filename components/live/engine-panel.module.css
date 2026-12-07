@@ -1,0 +1,67 @@
+.panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.3rem;
+  margin-top: 1.4rem;
+  padding: 1rem 1.3rem;
+  border: 1px solid var(--line-2);
+  border-radius: 1.1rem;
+  background: linear-gradient(90deg, rgb(110 168 254 / 0.07), rgb(255 161 74 / 0.05)), rgb(7 11 20 / 0.85);
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.8rem;
+  color: var(--k-cyan);
+}
+.glyph svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.line {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.line b {
+  color: #fff;
+  font-weight: 650;
+}
+.line a {
+  font-family: var(--mono);
+  color: var(--k-cyan);
+}
+.line a:hover {
+  color: #fff;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 1.4rem;
+  margin: 0;
+}
+.counts dt {
+  font: 600 0.6rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.counts dd {
+  margin: 0.25rem 0 0;
+  font: 600 0.95rem/1.2 var(--mono);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .panel {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .counts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

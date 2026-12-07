@@ -1,0 +1,313 @@
+.board {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem 2.75rem;
+}
+
+/* The silence chart, with the "now" scrubber laid over its state ribbon. */
+.chart {
+  position: relative;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.grid text,
+.tick {
+  font: 500 11.5px var(--mono);
+  fill: var(--faint);
+}
+.grid text {
+  text-anchor: end;
+}
+.area {
+  stroke: none;
+}
+.silence {
+  fill: none;
+  stroke: color-mix(in srgb, var(--soft) 75%, transparent);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.over {
+  fill: none;
+  stroke: var(--k-amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgb(248 194 74 / 0.7));
+}
+.stair {
+  fill: none;
+  stroke: color-mix(in srgb, var(--k-amber) 70%, #fff);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  opacity: 0.8;
+}
+.act {
+  stroke: var(--a-blue);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.rail {
+  fill: rgb(255 255 255 / 0.05);
+}
+.review {
+  stroke: #04070c;
+  stroke-width: 0.9;
+  opacity: 0.75;
+}
+.mark line {
+  stroke: var(--m);
+  stroke-width: 1;
+  stroke-dasharray: 1.5 2.5;
+  opacity: 0.7;
+}
+.mark circle {
+  fill: #04070c;
+  stroke: var(--m);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 5px var(--m));
+}
+.mark text {
+  font: 600 11.5px var(--mono);
+  fill: var(--m);
+  paint-order: stroke;
+  stroke: #04070c;
+  stroke-width: 3px;
+}
+.future {
+  fill: #04070c;
+  opacity: 0.58;
+  pointer-events: none;
+}
+.nowLine {
+  stroke: #fff;
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.later {
+  opacity: 0.42;
+}
+g.now rect {
+  fill: color-mix(in srgb, var(--k-amber) 22%, #04070c);
+  stroke: color-mix(in srgb, var(--k-amber) 60%, transparent);
+  stroke-width: 0.8;
+}
+g.now text {
+  font: 600 11.5px var(--mono);
+  fill: #fff;
+}
+.legend text {
+  font: 500 11.5px var(--mono);
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: #04070c;
+  stroke-width: 3px;
+}
+
+/* A transparent range over the ribbon: its thumb is the handle, its track the ribbon itself. */
+input.now {
+  position: absolute;
+  top: var(--rib);
+  left: calc(var(--pl) - 7px);
+  width: calc(var(--pw) + 14px);
+  height: 1.7rem;
+  margin: 0;
+  transform: translateY(-50%);
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: ew-resize;
+}
+input.now::-webkit-slider-runnable-track {
+  height: 100%;
+  background: none;
+}
+input.now::-moz-range-track {
+  background: none;
+}
+input.now::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: calc((1.7rem - 14px) / 2);
+  border: 2px solid #04070c;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--k-amber), 0 0 12px rgb(248 194 74 / 0.8);
+}
+input.now::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #04070c;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--k-amber), 0 0 12px rgb(248 194 74 / 0.8);
+}
+input.now:focus-visible {
+  outline: none;
+}
+input.now:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--k-amber), 0 0 14px rgb(248 194 74 / 0.9);
+}
+input.now:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--k-amber), 0 0 14px rgb(248 194 74 / 0.9);
+}
+
+/* What ATC believes at "now", and what each action would cost. */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.1rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.015);
+}
+.head {
+  margin-bottom: 0.3rem;
+  font: 600 0.6rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label value"
+    "bar bar";
+  align-items: center;
+  gap: 0.12rem 0.4rem;
+  padding-bottom: 0.3rem;
+  font: 500 0.68rem/1.2 var(--mono);
+  color: var(--muted);
+}
+.bar span {
+  grid-area: label;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar i {
+  grid-area: bar;
+  height: 0.26rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.bar i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  opacity: 0.85;
+  transform: scaleX(var(--v));
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.bar b {
+  grid-area: value;
+  font-weight: 600;
+  text-align: right;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.best span,
+.best b {
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+}
+.best span::after {
+  content: " ◂";
+}
+.best i::before {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--c);
+}
+
+.verdict {
+  min-height: 2.6rem;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.prior {
+  color: var(--faint);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--tile) 40%, var(--line-2));
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--tile) 10%, transparent);
+  color: var(--tile);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.play:hover,
+.play[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 70%, transparent);
+  background: color-mix(in srgb, var(--tile) 18%, transparent);
+}
+.play svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+}
+.slider {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.5rem;
+  font: 500 0.74rem/1.2 var(--mono);
+  color: var(--muted);
+}
+.slider span {
+  flex: none;
+}
+.slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--k-amber);
+}
+.slider output {
+  flex: none;
+  min-width: 2.8rem;
+  text-align: right;
+  font-weight: 600;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  input.now {
+    height: 2.5rem;
+  }
+  input.now::-webkit-slider-thumb {
+    margin-top: calc((2.5rem - 14px) / 2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar i::before {
+    transition: none;
+  }
+}

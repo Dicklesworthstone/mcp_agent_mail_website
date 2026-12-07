@@ -1,0 +1,289 @@
+.stage {
+  padding: 0.7rem 0.75rem 3rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  font: 600 0.62rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.head b {
+  color: color-mix(in srgb, var(--tile) 65%, #fff);
+  font-weight: 600;
+}
+
+/* The dot field: one cell per adjective + noun pair, a star per drawn name. */
+.space {
+  position: relative;
+  margin-bottom: 1.1rem;
+}
+.space svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cross line {
+  stroke-width: 0.6;
+  stroke-dasharray: 1.6 1.6;
+  opacity: 0.7;
+}
+.leader {
+  stroke-width: 0.6;
+  opacity: 0.55;
+}
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.6s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.star circle + circle {
+  filter: drop-shadow(0 0 2.5px currentColor);
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.ring circle:first-child {
+  stroke-width: 0.9;
+  stroke-dasharray: 2 1.4;
+}
+.ring circle + circle {
+  filter: drop-shadow(0 0 3px #fff);
+}
+
+.label {
+  position: absolute;
+  height: 17px;
+  padding: 0 0.32rem;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 0.32rem;
+  background: rgb(4 7 12 / 0.78);
+  box-shadow: 0 0 14px -6px var(--c);
+  font: 600 0.68rem/15px var(--sans);
+  letter-spacing: -0.005em;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fade 0.6s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+.adj {
+  color: color-mix(in srgb, var(--c) 82%, #fff);
+}
+.lead {
+  border-color: color-mix(in srgb, var(--c) 70%, transparent);
+}
+.asked {
+  z-index: 1;
+  border-color: rgb(255 255 255 / 0.85);
+  background: rgb(4 7 12 / 0.92);
+  box-shadow: 0 0 16px -4px rgb(255 255 255 / 0.5);
+  animation: none;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+/* Under the focused star: the adjective and noun it is made of. */
+.tag {
+  position: absolute;
+  top: 100%;
+  padding: 0.14rem 0.34rem;
+  border-radius: 0.28rem;
+  background: color-mix(in srgb, var(--c) 16%, rgb(4 7 12));
+  font: 600 0.62rem/1 var(--mono);
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+}
+.tag i {
+  font-style: normal;
+  color: var(--faint);
+}
+.tag.start {
+  transform: translate(-0.5rem, 4px);
+}
+.tag.end {
+  transform: translate(calc(-100% + 0.5rem), 4px);
+}
+
+.draw {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  min-height: 1.95rem;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--tile) 45%, transparent);
+  border-radius: 99rem;
+  background: color-mix(in srgb, var(--tile) 13%, rgb(4 7 12));
+  font: 600 0.72rem/1 var(--sans);
+  color: #fff;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.draw:hover {
+  background: color-mix(in srgb, var(--tile) 24%, rgb(4 7 12));
+  box-shadow: 0 0 18px -6px var(--tile);
+}
+.draw:focus-visible,
+.preset:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tile) 75%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .label {
+    animation: none;
+  }
+}
+
+/* Controls: the name to ask for, presets, and register_agent's answer. */
+.field {
+  position: relative;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.prefix {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 500 0.72rem/1 var(--mono);
+  color: var(--faint);
+  pointer-events: none;
+}
+.field input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem 0.4rem 3.1rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.35);
+  font: 500 0.82rem/1.2 var(--mono);
+  color: #fff;
+}
+.field input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tile) 70%, transparent);
+  outline-offset: 1px;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  width: 100%;
+}
+.preset {
+  min-height: 2rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.02);
+  font: 500 0.7rem/1.2 var(--mono);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.preset:hover {
+  color: #fff;
+}
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 55%, transparent);
+  color: #fff;
+}
+
+.verdict {
+  --v: var(--line-3);
+  width: 100%;
+  min-height: 7.6rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: rgb(0 0 0 / 0.22);
+}
+.ok {
+  --v: var(--ok);
+  border-color: rgb(95 211 141 / 0.32);
+  background: rgb(95 211 141 / 0.06);
+}
+.warn {
+  --v: var(--warn);
+  border-color: rgb(246 196 83 / 0.32);
+  background: rgb(246 196 83 / 0.06);
+}
+.bad {
+  --v: var(--refuse);
+  border-color: rgb(255 107 129 / 0.36);
+  background: rgb(255 107 129 / 0.06);
+}
+.call {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font: 500 0.7rem/1.3 var(--mono);
+  color: var(--soft);
+}
+.call > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.call em {
+  font-style: normal;
+  color: var(--faint);
+}
+.call b {
+  flex: none;
+  font: 700 0.62rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--v) 80%, #fff);
+}
+.kind {
+  margin-top: 0.4rem;
+  font: 600 0.64rem/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--v) 75%, #fff);
+  overflow-wrap: anywhere;
+}
+.msg {
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.msg b {
+  color: #fff;
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding-bottom: 3.7rem;
+  }
+  .draw,
+  .preset {
+    min-height: 2.5rem;
+  }
+}

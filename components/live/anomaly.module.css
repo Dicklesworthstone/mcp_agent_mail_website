@@ -1,0 +1,262 @@
+.board {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.55rem 0.55rem 2.6rem;
+  container-type: inline-size;
+}
+.plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cap,
+.key text {
+  font: 500 11px var(--mono);
+  fill: var(--faint);
+}
+.cap {
+  fill: var(--soft);
+}
+.grid line {
+  stroke: var(--line);
+}
+.grid text,
+.axis {
+  font: 500 11px var(--mono);
+  fill: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Latency: the calls, and the interval the console showed before each one arrived. */
+.band {
+  fill: color-mix(in srgb, var(--tile) 15%, transparent);
+  stroke: color-mix(in srgb, var(--tile) 55%, transparent);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.bandKey {
+  fill: color-mix(in srgb, var(--tile) 22%, transparent);
+  stroke: color-mix(in srgb, var(--tile) 60%, transparent);
+  stroke-width: 0.8;
+}
+.dot {
+  fill: rgb(220 228 240 / 0.78);
+}
+.early {
+  fill: rgb(148 161 179 / 0.55);
+}
+.miss {
+  fill: var(--tile);
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--tile) 80%, transparent));
+}
+
+/* The run-length posterior: the classic BOCPD sawtooth. */
+.heatBg {
+  fill: #05080e;
+  stroke: var(--line);
+}
+.short {
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-dasharray: 2 3;
+}
+.map {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.92);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.mapKey {
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+
+.cp {
+  stroke: var(--tile);
+  stroke-width: 1;
+  stroke-dasharray: 3 2.5;
+  opacity: 0.85;
+}
+.flag rect {
+  fill: #12090a;
+  stroke: var(--tile);
+  stroke-width: 0.9;
+}
+.target {
+  margin-left: 0.15rem;
+  font-size: 0.7rem;
+  color: var(--faint);
+}
+.flag text {
+  font: 600 11px var(--mono);
+  fill: color-mix(in srgb, var(--tile) 55%, #fff);
+}
+
+/* The anomaly card, as the Tool Metrics screen draws the latest one. */
+/* Tall enough for either answer, so the controls below stay put. */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 5.4rem;
+  padding: 0.55rem 0.75rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.alert {
+  border-color: color-mix(in srgb, var(--tile) 40%, transparent);
+  background: color-mix(in srgb, var(--tile) 6%, transparent);
+}
+.quiet {
+  border-color: rgb(95 211 141 / 0.3);
+  background: rgb(95 211 141 / 0.06);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+  font: 600 0.64rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tile) 70%, #fff);
+}
+.cardHead span {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--faint);
+}
+.headline {
+  margin-top: 0.3rem;
+  font: 600 0.76rem/1.4 var(--mono);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.headline b {
+  padding: 0 0.25rem;
+  border-radius: 0.2rem;
+  color: #0c131d;
+}
+.med {
+  background: rgb(220 180 50);
+}
+.high {
+  background: rgb(255 120 50);
+}
+.conf {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.3rem;
+  font: 500 0.7rem/1 var(--mono);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.conf span {
+  flex: 1;
+  height: 0.4rem;
+  border-radius: 99rem;
+  background: rgb(255 255 255 / 0.07);
+  overflow: hidden;
+}
+.conf i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--conf) 45%, transparent), var(--conf));
+}
+/* The console's confidence colours: sure from 0.8, a warning below. */
+.sure {
+  --conf: var(--ok);
+}
+.unsure {
+  --conf: var(--warn);
+}
+.none {
+  color: #c9f3d9;
+}
+.none b {
+  color: #fff;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: 100%;
+}
+.preset {
+  min-height: 2.2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.78rem;
+  font-weight: 560;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.preset:hover {
+  color: #fff;
+}
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 55%, transparent);
+  background: color-mix(in srgb, var(--tile) 12%, transparent);
+  color: #fff;
+}
+
+.slider {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.5rem;
+  font: 500 0.74rem/1.2 var(--mono);
+  color: var(--muted);
+}
+.slider span {
+  flex: none;
+  min-width: 4.2rem;
+}
+.slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--tile);
+}
+.slider output {
+  flex: none;
+  min-width: 4.2rem;
+  text-align: right;
+  font-weight: 600;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 23.5rem) {
+  .card {
+    min-height: 6.6rem;
+  }
+}
+@container (max-width: 20rem) {
+  .card {
+    min-height: 7.4rem;
+  }
+}
+@container (max-width: 15.5rem) {
+  .card {
+    min-height: 8.3rem;
+  }
+}
+@media (max-width: 640px) {
+  .preset {
+    min-height: 2.6rem;
+  }
+}

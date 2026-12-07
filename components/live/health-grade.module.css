@@ -1,0 +1,423 @@
+.stage {
+  container-type: inline-size;
+  padding: 0.75rem 0.8rem 2.9rem;
+}
+
+/* Who is being graded. */
+.who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+}
+.who > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+.who i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 9px var(--a);
+}
+.who b {
+  font-weight: 650;
+  color: color-mix(in srgb, var(--a) 80%, #fff);
+}
+.who em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: normal;
+  color: var(--faint);
+}
+.window {
+  flex: none;
+  font: 600 0.6rem/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.flag {
+  flex: none;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid rgb(255 161 74 / 0.45);
+  border-radius: 99rem;
+  background: rgb(255 161 74 / 0.1);
+  font: 600 0.62rem/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  color: #ffd0a6;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr);
+  grid-template-areas:
+    "gauge metrics"
+    "ladder metrics";
+  grid-template-rows: auto 1fr;
+  gap: 0.7rem 0.95rem;
+  align-items: start;
+}
+
+/* The grade ring: each signal's points laid end to end, the bands outside. */
+.gauge {
+  grid-area: gauge;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.gauge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.track {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 11;
+}
+.arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  filter: drop-shadow(0 0 3px currentColor);
+  transition:
+    stroke-dasharray 0.45s var(--ease),
+    stroke-dashoffset 0.45s var(--ease);
+}
+.tick {
+  stroke: rgb(255 255 255 / 0.28);
+  stroke-width: 1;
+}
+.band {
+  fill: color-mix(in srgb, var(--b) 45%, transparent);
+  font: 700 11px/1 var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill 0.3s;
+}
+.band.on {
+  fill: var(--b);
+}
+.letter {
+  fill: var(--g);
+  font: 750 44px/1 var(--sans);
+  letter-spacing: -0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--g) 55%, transparent));
+  transition: fill 0.3s;
+}
+.score {
+  fill: #fff;
+  font: 600 13px/1 var(--mono);
+  text-anchor: middle;
+}
+.of {
+  fill: var(--faint);
+  font-size: 11px;
+}
+.decisions {
+  font: 500 0.64rem/1.3 var(--mono);
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* The A to F bands as a ladder, the agent's own band lit. */
+.ladder {
+  grid-area: ladder;
+  align-self: stretch;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.ladder ul {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ladder li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.12rem;
+  padding: 0 0.4rem;
+  border-radius: 0.3rem;
+  font: 500 0.64rem/1 var(--mono);
+  color: var(--faint);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.ladder li b {
+  width: 0.6rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--b) 60%, transparent);
+}
+.ladder li em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+}
+.ladder li.on {
+  background: color-mix(in srgb, var(--b) 16%, transparent);
+  box-shadow: inset 2px 0 0 var(--b);
+  color: var(--soft);
+}
+.ladder li.on b {
+  color: var(--b);
+}
+.ladder li:nth-child(n + 3) {
+  border-right: 2px solid rgb(255 161 74 / 0.35);
+  border-radius: 0.3rem 0 0 0.3rem;
+}
+.ladder p {
+  padding: 0 0.4rem;
+  font: 500 0.6rem/1.35 var(--mono);
+  color: color-mix(in srgb, var(--k-orange) 70%, var(--faint));
+}
+
+/* The five signals. */
+.metrics {
+  grid-area: metrics;
+  display: grid;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.metrics li {
+  min-width: 0;
+}
+.mHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.2;
+}
+.mHead i {
+  flex: none;
+  align-self: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 0.12rem;
+  background: var(--m);
+}
+.mLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+.weight {
+  flex: none;
+  font: 500 0.62rem/1 var(--mono);
+  color: var(--faint);
+}
+.mHead b {
+  flex: none;
+  margin-left: auto;
+  font: 650 0.78rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--m) 75%, #fff);
+}
+.bar {
+  display: block;
+  height: 3px;
+  margin: 0.28rem 0 0.22rem;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.07);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--m);
+  box-shadow: 0 0 8px var(--m);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+/* Two lines kept for every line of evidence, so the card keeps its height from agent to agent. */
+.evidence {
+  min-height: 2.7em;
+  font: 500 0.64rem/1.35 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.off .mLabel,
+.off .mHead b {
+  color: var(--faint);
+}
+.off .mHead i {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--m);
+}
+.off .weight {
+  text-decoration: line-through;
+}
+.off .bar {
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 4px, transparent 4px 8px);
+}
+.off .evidence {
+  color: var(--faint);
+}
+
+/* A narrow card: the ring sits beside the summary, the signals below. */
+@container (max-width: 21rem) {
+  .body {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-areas:
+      "gauge ladder"
+      "metrics metrics";
+    grid-template-rows: auto auto;
+    gap: 0.8rem 0.9rem;
+  }
+  .ladder {
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .bar i {
+    transition: none;
+  }
+}
+
+/* Controls: an agent, then two of its inputs. */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  width: 100%;
+}
+.preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.1rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.preset::before {
+  content: "";
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--a);
+  opacity: 0.6;
+}
+.preset:hover {
+  color: #fff;
+}
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 55%, transparent);
+  background: color-mix(in srgb, var(--tile) 10%, transparent);
+  color: #fff;
+}
+.preset[aria-pressed="true"]::before {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--a);
+}
+.preset:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tile) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.slider {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sliderHead b {
+  font: 600 0.72rem/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.slider input {
+  --fill: color-mix(in srgb, var(--tile) 80%, #fff);
+  display: block;
+  width: 100%;
+  height: 1.7rem;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.slider input:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--tile) var(--pct), rgb(255 255 255 / 0.12) var(--pct));
+}
+.slider input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--tile) var(--pct), rgb(255 255 255 / 0.12) var(--pct));
+}
+.slider input::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: calc(2px - 0.5rem);
+  border: 2px solid #04070c;
+  border-radius: 50%;
+  background: var(--fill);
+  box-shadow: 0 0 0 1px var(--tile), 0 0 12px var(--tile);
+  appearance: none;
+}
+.slider input::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #04070c;
+  border-radius: 50%;
+  background: var(--fill);
+  box-shadow: 0 0 0 1px var(--tile), 0 0 12px var(--tile);
+}
+.slider input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tile) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .preset {
+    min-height: 2.5rem;
+  }
+  .slider input {
+    height: 2.5rem;
+  }
+}

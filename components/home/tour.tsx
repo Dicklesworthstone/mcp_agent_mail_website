@@ -1,4 +1,6 @@
 import Hero from "@/components/home/hero";
+import Lab from "@/components/home/lab";
+import Jobs from "@/components/home/jobs";
 import Coordination from "@/components/home/ch-coordination";
 import Mail from "@/components/home/ch-mail";
 import Leases from "@/components/home/ch-leases";
@@ -18,6 +20,8 @@ export default function Tour({ start }: { start?: ChapterId }) {
   return (
     <main id="main-content" tabIndex={-1} data-start={start}>
       <Hero />
+      <Lab />
+      <Jobs />
       <Coordination />
       <Mail />
       <Leases />

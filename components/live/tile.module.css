@@ -1,0 +1,202 @@
+/* One card of the live lab. Its colour comes from --tile, set by the card. */
+.tile {
+  --tile: var(--accent);
+  /* The site's shared controls (.seg, .chip) take their colour from --chapter. */
+  --chapter: var(--tile);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--tile) 9%, transparent), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 12rem),
+    rgb(7 11 20 / 0.9);
+  overflow: hidden;
+  overflow: clip;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.tile:hover,
+.tile:focus-within {
+  border-color: color-mix(in srgb, var(--tile) 38%, var(--line-2));
+  box-shadow: 0 18px 60px -30px color-mix(in srgb, var(--tile) 55%, transparent);
+}
+
+.head {
+  padding: 1.25rem 1.3rem 0.95rem;
+}
+.area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 0.68rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tile) 70%, #fff);
+}
+.area i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--tile);
+  box-shadow: 0 0 10px var(--tile);
+}
+.title {
+  margin-top: 0.7rem;
+  font-size: 1.08rem;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+  color: #fff;
+}
+.blurb {
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.stage {
+  position: relative;
+  margin: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--tile) 7%, transparent), transparent 70%),
+    #04070c;
+  overflow: hidden;
+  overflow: clip;
+  min-height: 12rem;
+}
+.badge,
+.error {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.26rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--tile) 30%, transparent);
+  border-radius: 99rem;
+  background: rgb(4 7 12 / 0.82);
+  backdrop-filter: blur(6px);
+  font: 500 0.68rem/1.3 var(--mono);
+  color: color-mix(in srgb, var(--tile) 50%, #fff);
+  pointer-events: none;
+}
+.badge i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--tile);
+}
+.badge span {
+  color: var(--muted);
+}
+.badge span::before {
+  content: "·";
+  margin-right: 0.45rem;
+}
+.pulse {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+.error {
+  position: absolute;
+  inset: auto 0.6rem 0.6rem;
+  border-color: rgb(255 107 129 / 0.4);
+  border-radius: 0.6rem;
+  color: #ffb3bf;
+  white-space: normal;
+  pointer-events: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  padding: 0.9rem 1.3rem 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.95rem 1.3rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.stats > div {
+  padding: 0.55rem 0.7rem 0.6rem;
+  min-width: 0;
+}
+.stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.stats dt {
+  font: 600 0.6rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stats dd {
+  margin: 0.3rem 0 0;
+  font: 600 0.92rem/1.2 var(--mono);
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stats dd.hot {
+  color: color-mix(in srgb, var(--tile) 70%, #fff);
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.95rem 1.3rem 1.05rem;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.files code {
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.4rem;
+  background: rgb(255 255 255 / 0.03);
+  font: 500 0.66rem/1.35 var(--mono);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.commit {
+  flex: none;
+  font: 500 0.66rem/1.35 var(--mono);
+  color: var(--faint);
+}

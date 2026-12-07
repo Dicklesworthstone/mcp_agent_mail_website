@@ -1,0 +1,321 @@
+.board {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem 2.6rem;
+  container-type: inline-size;
+}
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-dasharray: 2 5;
+}
+.legend text,
+.status {
+  font: 500 11px var(--mono);
+  fill: var(--faint);
+}
+.status {
+  letter-spacing: 0.04em;
+  fill: #a6ecc2;
+}
+.statusHot {
+  fill: color-mix(in srgb, var(--tile) 75%, #fff);
+}
+
+/* Waits-for arrows: grey when the queue will drain, the tile's colour and flowing when in a cycle. */
+.link {
+  animation: arrive 0.45s var(--ease) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+.edge,
+.edgeHot,
+.glow {
+  fill: none;
+  stroke-linecap: round;
+}
+.edge {
+  stroke: rgb(195 204 217 / 0.55);
+  stroke-width: 1.4;
+}
+.edgeHot {
+  stroke: var(--tile);
+  stroke-width: 2;
+  stroke-dasharray: 7 4;
+  animation: flow 0.8s linear infinite;
+}
+.glow {
+  stroke: var(--tile);
+  stroke-width: 6;
+  opacity: 0.45;
+  animation: breathe 1.8s ease-in-out infinite;
+}
+.headCold {
+  fill: rgb(195 204 217 / 0.7);
+}
+.headHot {
+  fill: var(--tile);
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Agents: a card each, which is also the button that changes what it wants. */
+.node {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card {
+  fill: #070b12;
+  stroke: color-mix(in srgb, var(--agent) 45%, transparent);
+  stroke-width: 1.2;
+  transition:
+    stroke 0.25s,
+    fill 0.25s;
+}
+.node:hover .card {
+  stroke: var(--agent);
+}
+.node:focus-visible .card {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.halo {
+  fill: none;
+  stroke: var(--tile);
+  stroke-width: 6;
+  opacity: 0;
+  filter: blur(4px);
+}
+.dot {
+  fill: var(--agent);
+}
+.name {
+  font: 650 12.5px var(--sans);
+  letter-spacing: -0.01em;
+  fill: color-mix(in srgb, var(--agent) 80%, #fff);
+}
+.lock {
+  fill: none;
+  stroke: color-mix(in srgb, var(--agent) 70%, #fff);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.lease {
+  font: 500 11px var(--mono);
+  fill: var(--soft);
+}
+.want {
+  font: 500 11px var(--mono);
+  fill: var(--faint);
+}
+.waiting .want {
+  fill: #c3ccd9;
+}
+.free .want {
+  fill: #a6ecc2;
+}
+.stuck .card,
+.inCycle .card {
+  fill: color-mix(in srgb, var(--tile) 9%, #070b12);
+  stroke: color-mix(in srgb, var(--tile) 55%, transparent);
+}
+.stuck .want,
+.inCycle .want {
+  fill: color-mix(in srgb, var(--tile) 70%, #fff);
+}
+.inCycle .card {
+  stroke: var(--tile);
+}
+.inCycle .halo {
+  animation: breathe-in 1.8s ease-in-out infinite;
+}
+@keyframes breathe-in {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* What ATC mails the agents in a cycle, or how the queue drains: tall enough for either, so the
+   controls below never move when the answer changes. */
+.mail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 8.3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.alarm {
+  border-color: color-mix(in srgb, var(--tile) 42%, transparent);
+  background: color-mix(in srgb, var(--tile) 7%, transparent);
+}
+.calm {
+  border-color: rgb(95 211 141 / 0.3);
+  background: rgb(95 211 141 / 0.06);
+}
+.from {
+  font: 600 0.66rem/1.3 var(--mono);
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--tile) 70%, #fff);
+}
+.from span {
+  font-weight: 500;
+  color: var(--faint);
+}
+.body {
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #f3dcc8;
+  overflow-wrap: anywhere;
+}
+.note {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.drains {
+  color: #c9f3d9;
+}
+.drains b {
+  color: #fff;
+}
+.queue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: turn;
+}
+.queue li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: 500 0.7rem/1 var(--mono);
+  color: var(--faint);
+  counter-increment: turn;
+}
+.queue li + li::before {
+  content: "then";
+}
+.queue span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--agent) 40%, transparent);
+  border-radius: 99rem;
+  background: color-mix(in srgb, var(--agent) 9%, transparent);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--agent) 80%, #fff);
+}
+.queue span::before {
+  content: counter(turn);
+  font: 600 0.62rem/1 var(--mono);
+  color: var(--faint);
+}
+@container (max-width: 23.5rem) {
+  .mail {
+    min-height: 9.6rem;
+  }
+}
+@container (max-width: 21.5rem) {
+  .mail {
+    min-height: 10.6rem;
+  }
+}
+@container (max-width: 20rem) {
+  .mail {
+    min-height: 11.5rem;
+  }
+}
+@container (max-width: 18rem) {
+  .mail {
+    min-height: 12.4rem;
+  }
+}
+@container (max-width: 15.5rem) {
+  .mail {
+    min-height: 14.6rem;
+  }
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: 100%;
+}
+.preset {
+  min-height: 2.2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.78rem;
+  font-weight: 560;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.preset:hover {
+  color: #fff;
+}
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 55%, transparent);
+  background: color-mix(in srgb, var(--tile) 12%, transparent);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .preset {
+    min-height: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .edgeHot,
+  .glow,
+  .inCycle .halo {
+    animation: none;
+  }
+  .inCycle .halo {
+    opacity: 0.35;
+  }
+}

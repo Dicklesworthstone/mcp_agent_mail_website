@@ -1,0 +1,237 @@
+.board {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem 2.75rem;
+}
+
+/* The belief simplex: the engine's answers painted on a canvas, labels and the probe in SVG over it. */
+.plot {
+  position: relative;
+  border-radius: 0.5rem;
+}
+.plot:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tile) 70%, transparent);
+  outline-offset: 2px;
+}
+.plot canvas,
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.edge {
+  fill: none;
+  stroke: var(--line-3);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.grid {
+  stroke: rgb(4 7 12 / 0.55);
+  stroke-width: 0.6;
+  stroke-dasharray: 1.5 2.5;
+}
+.corner {
+  font: 600 11.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--soft);
+}
+.legend text,
+.key text {
+  font: 500 11.5px var(--mono);
+  fill: var(--soft);
+}
+.share {
+  fill: var(--faint) !important;
+}
+.key circle {
+  fill: none;
+  stroke: var(--a-blue);
+  stroke-width: 1.6;
+}
+.prior circle {
+  fill: #04070c;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.prior text {
+  font: 600 11.5px var(--mono);
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #04070c;
+  stroke-width: 3px;
+}
+.path polyline {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.path circle {
+  stroke: #04070c;
+  stroke-width: 0.6;
+}
+.path circle.here {
+  fill: none;
+  stroke: var(--a-blue);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 4px var(--a-blue));
+}
+.path text {
+  font: 600 11.5px var(--mono);
+  fill: color-mix(in srgb, var(--a-blue) 60%, #fff);
+  paint-order: stroke;
+  stroke: #04070c;
+  stroke-width: 3px;
+}
+.callout polyline {
+  fill: none;
+  stroke: var(--refuse);
+  stroke-width: 0.9;
+}
+.callout text {
+  font: 600 11.5px var(--mono);
+  fill: var(--refuse);
+}
+.probe circle:first-child {
+  fill: rgb(4 7 12 / 0.35);
+  stroke: #fff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 6px var(--c));
+  transition:
+    cx 0.15s var(--ease),
+    cy 0.15s var(--ease);
+}
+.probe circle:last-child {
+  fill: #fff;
+  transition:
+    cx 0.15s var(--ease),
+    cy 0.15s var(--ease);
+}
+
+/* The loss matrix, its weights at the probe, and the expected loss of each row. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 0.7rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.table th,
+.table td {
+  padding: 0.28rem 0.35rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.table thead th {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line);
+}
+.table thead th:first-child {
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.table small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--soft);
+}
+.table tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--soft);
+}
+.table tbody th::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  background: var(--c);
+  vertical-align: 0.05rem;
+}
+.table .sum {
+  border-left: 1px solid var(--line);
+  color: var(--soft);
+}
+.table tbody .sum {
+  font-weight: 600;
+}
+.best th,
+.best td {
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: #fff !important;
+}
+.best .sum {
+  color: color-mix(in srgb, var(--c) 70%, #fff) !important;
+}
+
+.verdict {
+  min-height: 2.3rem;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  width: 100%;
+}
+.preset {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.02);
+  font: 500 0.74rem/1.2 var(--mono);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.preset:hover {
+  color: #fff;
+}
+.preset[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tile) 55%, transparent);
+  background: color-mix(in srgb, var(--tile) 12%, transparent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .presets {
+    gap: 0.25rem;
+  }
+  .preset {
+    padding-inline: 0.4rem;
+    font-size: 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .probe circle {
+    transition: none !important;
+  }
+}
