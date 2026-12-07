@@ -1,4 +1,5 @@
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import SpeedArt from "@/components/art/speed-art";
 import PerfWins from "@/components/figures/perf-wins";
 import ReleaseTrend from "@/components/figures/release-trend";
 import LatencyTable from "@/components/figures/latency-table";
@@ -29,6 +30,7 @@ export default function Speed() {
           { value: "53×", label: "less CPU per reservation lookup" },
           { value: "114 ms", label: "server cold start at p95, peaking under 72 MiB" },
         ]}
+        art={<SpeedArt />}
       />
       <Section
         split

@@ -1,0 +1,153 @@
+.art {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--mono);
+}
+
+/* The wall. */
+.wall {
+  fill: url(#speed-art-wall);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.decade {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.baseLine {
+  stroke: var(--line-3);
+  stroke-width: 1;
+}
+.axis {
+  font-size: 10px;
+  fill: var(--faint);
+  text-anchor: end;
+}
+.scan {
+  opacity: 0;
+}
+.scanLine {
+  stroke: var(--chapter);
+  stroke-width: 1.2;
+}
+
+/* Towers. */
+.afterRight {
+  fill: color-mix(in srgb, var(--chapter) 48%, #05080d);
+}
+.afterLeft {
+  fill: color-mix(in srgb, var(--chapter) 76%, #05080d);
+}
+.afterTop {
+  fill: color-mix(in srgb, var(--chapter) 62%, white);
+}
+.glassRight,
+.glassLeft {
+  fill: url(#speed-art-glass);
+  stroke: color-mix(in srgb, var(--chapter) 40%, transparent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.glassLeft {
+  fill: color-mix(in srgb, var(--chapter) 7%, transparent);
+}
+.glassTop {
+  fill: color-mix(in srgb, var(--chapter) 16%, transparent);
+  stroke: color-mix(in srgb, var(--chapter) 80%, transparent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.drop {
+  fill: none;
+  stroke: color-mix(in srgb, var(--chapter) 50%, transparent);
+  stroke-width: 1;
+}
+.factor,
+.factorHero {
+  text-anchor: middle;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #05080d;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.factor {
+  font-size: 11px;
+  fill: var(--soft);
+}
+.factorHero {
+  font-size: 14px;
+  fill: var(--chapter);
+}
+.tower {
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.bracket {
+  stroke: var(--line-3);
+  stroke-width: 1;
+}
+.group {
+  font-size: 10px;
+  fill: var(--faint);
+  text-anchor: middle;
+}
+
+/* Captions. */
+.micro {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: var(--faint);
+}
+.legend {
+  font-size: 10px;
+  fill: var(--muted);
+}
+.keyGlass {
+  fill: color-mix(in srgb, var(--chapter) 14%, transparent);
+  stroke: color-mix(in srgb, var(--chapter) 75%, transparent);
+  stroke-width: 1;
+}
+.keyAfter {
+  fill: color-mix(in srgb, var(--chapter) 80%, #05080d);
+}
+
+@container (max-width: 400px) {
+  .fine {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan {
+    animation: scan 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  6% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-228px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-228px);
+  }
+}

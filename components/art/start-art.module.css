@@ -1,0 +1,129 @@
+.art {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  font-family: var(--mono);
+}
+
+/* The windows. */
+.far,
+.near {
+  fill: #080c14;
+  stroke-width: 1;
+}
+.far {
+  stroke: var(--line);
+}
+.near {
+  stroke: var(--line-2);
+}
+.glow {
+  fill: var(--chapter);
+  opacity: 0.14;
+}
+.window {
+  fill: var(--panel);
+  stroke: color-mix(in srgb, var(--chapter) 60%, transparent);
+  stroke-width: 1.2;
+}
+.rule {
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.light {
+  fill: var(--line-3);
+}
+.bar {
+  font-size: 10px;
+  fill: var(--faint);
+  text-anchor: middle;
+}
+
+/* The session. */
+.cmd {
+  font-size: 10px;
+  fill: var(--text);
+  white-space: pre;
+}
+.dollar {
+  fill: var(--chapter);
+}
+.check {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ok);
+}
+.verb {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.what {
+  font-size: 10px;
+  fill: var(--muted);
+}
+.chip {
+  fill: color-mix(in srgb, var(--chapter) 7%, transparent);
+  stroke: color-mix(in srgb, var(--chapter) 42%, transparent);
+  stroke-width: 1;
+}
+.flash {
+  fill: color-mix(in srgb, var(--chapter) 30%, transparent);
+  stroke: var(--chapter);
+  stroke-width: 1;
+  opacity: 0;
+}
+.dot {
+  fill: var(--chapter);
+}
+.client {
+  font-size: 10px;
+  fill: var(--soft);
+}
+.tabBand {
+  fill: color-mix(in srgb, var(--chapter) 5%, transparent);
+}
+.tabOn {
+  fill: var(--chapter);
+}
+.tabText,
+.tabTextOn {
+  font-size: 10px;
+  white-space: pre;
+}
+.tabText {
+  fill: var(--muted);
+}
+.tabTextOn {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.tabKey {
+  fill: var(--chapter);
+}
+.micro {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: var(--faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flash {
+    animation: flash 7.2s ease-out infinite;
+  }
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}

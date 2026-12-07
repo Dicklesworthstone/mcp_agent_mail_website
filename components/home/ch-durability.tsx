@@ -1,4 +1,5 @@
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import DurabilityArt from "@/components/art/durability-art";
 import DualWrite from "@/components/figures/dual-write";
 import CrashTest from "@/components/figures/crash-test";
 import DoctorMap from "@/components/figures/doctor-map";
@@ -28,6 +29,7 @@ export default function Durability() {
           { value: c.autoFixable, label: "of them it repairs by itself, and can undo" },
           { value: 7, label: "mailbox health states, each with its own read and write rights" },
         ]}
+        art={<DurabilityArt />}
       />
       <Section
         split

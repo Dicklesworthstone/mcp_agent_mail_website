@@ -1,0 +1,159 @@
+.art {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.name {
+  font: 500 12.5px var(--sans);
+  fill: var(--soft);
+}
+.aka {
+  fill: var(--faint);
+  font-weight: 400;
+}
+.mono {
+  font: 500 12px var(--mono);
+  letter-spacing: -0.01em;
+}
+.hub {
+  font: 600 14px var(--sans);
+  letter-spacing: -0.01em;
+  fill: var(--text);
+}
+.detail {
+  fill: var(--muted);
+}
+.name,
+.mono,
+.hub {
+  paint-order: stroke;
+  stroke: #05080d;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.env {
+  transform: translate(var(--rx), var(--ry));
+}
+
+/* Narrow screens: the agents' and the hub's details give way to the picture. */
+@container (max-width: 400px) {
+  .aka,
+  .detail {
+    display: none;
+  }
+  .name {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .env {
+    animation: travel linear infinite;
+  }
+  .spin {
+    animation: spin 120s linear infinite;
+  }
+  .orbit {
+    animation: spin 70s linear infinite;
+  }
+  .orbitSlow {
+    animation: spin 140s linear infinite reverse;
+  }
+  .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 4.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+  .halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: breathe 3.6s ease-in-out infinite alternate;
+  }
+  .twinkle {
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  from {
+    transform: scale(0.85);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.08;
+  }
+}
+@keyframes travel {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  10% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  20% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  30% {
+    transform: translate(var(--x3), var(--y3));
+  }
+  40% {
+    transform: translate(var(--x4), var(--y4));
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--x5), var(--y5));
+    opacity: 0;
+  }
+  60% {
+    transform: translate(var(--x6), var(--y6));
+    opacity: 1;
+  }
+  70% {
+    transform: translate(var(--x7), var(--y7));
+  }
+  80% {
+    transform: translate(var(--x8), var(--y8));
+  }
+  90% {
+    transform: translate(var(--x9), var(--y9));
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x10), var(--y10));
+    opacity: 0;
+  }
+}

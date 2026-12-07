@@ -1,5 +1,6 @@
 import { Ban, GitBranchPlus, Mail, Timer } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import CoordinationArt from "@/components/art/coordination-art";
 import ProtocolSequence from "@/components/figures/protocol-sequence";
 import { facts } from "@/lib/facts";
 
@@ -50,6 +51,7 @@ export default function Coordination() {
           { value: c.clients, label: "coding agents it configures for you" },
           { value: 0, label: "humans needed to relay messages between agents" },
         ]}
+        art={<CoordinationArt />}
       />
       <Section
         eyebrow="A session, start to finish"

@@ -1,5 +1,6 @@
 import { FileLock2, Globe, PackageCheck, ScanSearch } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import ConsoleArt from "@/components/art/console-art";
 import TuiAtlas from "@/components/figures/tui-atlas";
 import ThemeWall from "@/components/figures/theme-wall";
 import RobotFigure from "@/components/figures/robot";
@@ -53,6 +54,7 @@ export default function Console() {
           { value: c.robotCommands, label: "robot commands with TOON, JSON or Markdown output" },
           { value: c.cliPaths, label: "am command paths, every one self-describing" },
         ]}
+        art={<ConsoleArt />}
       />
       <Section
         eyebrow="The operator console"

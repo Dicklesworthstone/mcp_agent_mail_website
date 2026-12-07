@@ -1,0 +1,121 @@
+.art {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.title {
+  font: 600 15px var(--sans);
+  letter-spacing: -0.01em;
+  fill: var(--text);
+}
+.mono {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+}
+.small {
+  fill: var(--faint);
+}
+.label {
+  font: 500 14px var(--sans);
+  fill: var(--soft);
+}
+.digit {
+  font: 600 22px var(--mono);
+  fill: var(--chapter);
+}
+.tag text {
+  paint-order: stroke;
+  stroke: #05080d;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.packet {
+  transform: translate(var(--rx), var(--ry));
+  opacity: 0;
+}
+
+@container (max-width: 400px) {
+  .small,
+  .tag .mono {
+    display: none;
+  }
+}
+
+.flash {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .packet {
+    animation: travel 6s linear infinite;
+  }
+  .flash {
+    animation: flash 6s ease-out infinite;
+  }
+}
+
+/* The packets' arrival lights the leaf and the commit. */
+@keyframes flash {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes travel {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  6% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  12% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  18% {
+    transform: translate(var(--x3), var(--y3));
+  }
+  24% {
+    transform: translate(var(--x4), var(--y4));
+  }
+  32% {
+    transform: translate(var(--x5), var(--y5));
+  }
+  40% {
+    transform: translate(var(--x6), var(--y6));
+  }
+  48% {
+    transform: translate(var(--x7), var(--y7));
+  }
+  56% {
+    transform: translate(var(--x8), var(--y8));
+    opacity: 1;
+  }
+  64% {
+    transform: translate(var(--x9), var(--y9));
+  }
+  70% {
+    transform: translate(var(--x10), var(--y10));
+    opacity: 0;
+  }
+  100% {
+    transform: translate(var(--x10), var(--y10));
+    opacity: 0;
+  }
+}

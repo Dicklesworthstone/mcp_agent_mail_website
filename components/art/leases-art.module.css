@@ -1,0 +1,92 @@
+.art {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.who {
+  font: 600 12.5px var(--mono);
+  letter-spacing: -0.01em;
+}
+.glob {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+}
+.tag text {
+  paint-order: stroke;
+  stroke: #05080d;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.mark {
+  fill: var(--faint);
+  paint-order: stroke;
+  stroke: #05080d;
+  stroke-width: 3px;
+}
+.caption {
+  font: 500 12px var(--mono);
+  fill: var(--faint);
+}
+.narrow {
+  display: none;
+}
+
+/* Narrow screens: owners' names only, larger, each underlined to its own width. */
+@container (max-width: 400px) {
+  .glob,
+  .caption,
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: inline;
+  }
+  .who {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lease {
+    animation: breathe 3.8s ease-in-out infinite alternate;
+  }
+  .lock {
+    animation: bob 2.8s ease-in-out infinite alternate;
+  }
+  .ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

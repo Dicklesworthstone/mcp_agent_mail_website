@@ -1,0 +1,160 @@
+.art {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.subj {
+  font: 500 13.5px var(--sans);
+  letter-spacing: -0.01em;
+  fill: var(--text);
+}
+.meta {
+  font: 500 11.5px var(--mono);
+}
+.tag {
+  font: 600 12px var(--mono);
+  fill: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.legend text {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+}
+.owner text {
+  font: 600 12.5px var(--mono);
+}
+.spark {
+  transform: translate(var(--rx), var(--ry));
+}
+
+@container (max-width: 400px) {
+  .legend {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spark {
+    animation: travel 7s linear infinite;
+  }
+  .lifted {
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+  .urgent {
+    animation: blink 2.4s ease-in-out infinite alternate;
+  }
+  .r0,
+  .r1,
+  .r2 {
+    animation: 9s linear infinite;
+  }
+  .r0 {
+    animation-name: r0;
+  }
+  .r1 {
+    animation-name: r1;
+  }
+  .r2 {
+    animation-name: r2;
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.45;
+  }
+}
+/* The newest message's receipt fills in, fact by fact, then starts over. */
+@keyframes r0 {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  11%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes r1 {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  29%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes r2 {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  51%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes travel {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  10% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  20% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  30% {
+    transform: translate(var(--x3), var(--y3));
+  }
+  40% {
+    transform: translate(var(--x4), var(--y4));
+  }
+  50% {
+    transform: translate(var(--x5), var(--y5));
+  }
+  60% {
+    transform: translate(var(--x6), var(--y6));
+  }
+  70% {
+    transform: translate(var(--x7), var(--y7));
+  }
+  80% {
+    transform: translate(var(--x8), var(--y8));
+  }
+  90% {
+    transform: translate(var(--x9), var(--y9));
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x10), var(--y10));
+    opacity: 0;
+  }
+}

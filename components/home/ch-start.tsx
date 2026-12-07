@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import StartArt from "@/components/art/start-art";
 import InstallFigure from "@/components/figures/install";
 import QuickStart from "@/components/figures/quick-start";
 import Clients from "@/components/figures/clients";
@@ -31,6 +32,7 @@ export default function Start() {
             { value: 1, label: "binary for the server, the console and the CLI" },
             { value: c.doctorVerbs, label: "am doctor commands for when something looks off" },
           ]}
+          art={<StartArt />}
         />
         <Section
           split

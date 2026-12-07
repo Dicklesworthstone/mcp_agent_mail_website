@@ -1,4 +1,5 @@
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import AtcArt from "@/components/art/atc-art";
 import AtcRadar from "@/components/figures/atc-radar";
 import HealthCards from "@/components/figures/health-cards";
 
@@ -25,6 +26,7 @@ export default function Atc() {
           { value: 5, label: "weighted signals in every agent's health grade" },
           { value: 19, label: "tuning knobs, each one explained by am config atc" },
         ]}
+        art={<AtcArt />}
       />
       <Section
         split

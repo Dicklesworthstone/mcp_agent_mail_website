@@ -1,5 +1,6 @@
 import { Gauge, Hammer, ShieldCheck } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import LeasesArt from "@/components/art/leases-art";
 import ReservationMap from "@/components/figures/reservation-map";
 import GuardFigure from "@/components/figures/guard";
 import { facts } from "@/lib/facts";
@@ -45,6 +46,7 @@ export default function Leases() {
           { value: 3, label: "Git hooks by default: pre-commit, post-commit and pre-push" },
           { value: "100k", label: "reservations in one consistent snapshot" },
         ]}
+        art={<LeasesArt />}
       />
       <Section
         split

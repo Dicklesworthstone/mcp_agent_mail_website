@@ -1,5 +1,6 @@
 import { AtSign, Hash, Inbox, Users } from "lucide-react";
 import { Chapter, Opener, Section } from "@/components/home/parts";
+import MailArt from "@/components/art/mail-art";
 import InboxFigure from "@/components/figures/inbox";
 import DeliveryFigure from "@/components/figures/delivery";
 
@@ -49,6 +50,7 @@ export default function Mail() {
           { value: 3, label: "delivery facts per recipient: persisted, signaled, acknowledged" },
           { value: "24 h", label: "idempotency window, so a retried send lands once" },
         ]}
+        art={<MailArt />}
       />
       <Section
         split

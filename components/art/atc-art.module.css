@@ -1,0 +1,258 @@
+.art {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  font-family: var(--mono);
+}
+.art :where(circle, path, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+/* The scope. */
+.slab {
+  fill: #070b12;
+  stroke: color-mix(in srgb, var(--chapter) 26%, transparent);
+  stroke-width: 1;
+}
+.face {
+  fill: #080d16;
+  stroke: none;
+}
+.ring {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.axis {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.cross {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.tick {
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.tickMajor {
+  stroke: color-mix(in srgb, var(--chapter) 60%, transparent);
+  stroke-width: 1;
+}
+.rim {
+  fill: none;
+  stroke: color-mix(in srgb, var(--chapter) 55%, transparent);
+  stroke-width: 1.2;
+}
+.hub {
+  fill: var(--chapter);
+}
+
+/* The beam. */
+.sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.trail {
+  fill: var(--chapter);
+  opacity: 0.026;
+}
+.beam,
+.beamHalo {
+  stroke: var(--chapter);
+  stroke-linecap: round;
+}
+.beam {
+  stroke-width: 1.4;
+}
+.beamHalo {
+  stroke-width: 5;
+  opacity: 0.22;
+}
+
+/* Agents. */
+.halo {
+  fill: color-mix(in srgb, var(--ok) 12%, transparent);
+  stroke: color-mix(in srgb, var(--ok) 40%, transparent);
+  stroke-width: 1;
+}
+.dot {
+  fill: var(--ok);
+}
+.dotHot {
+  fill: var(--warn);
+}
+.echo,
+.echoHot {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0;
+}
+.echo {
+  stroke: var(--ok);
+}
+.echoHot {
+  stroke: var(--warn);
+}
+.sigmaTrack {
+  fill: color-mix(in srgb, var(--warn) 8%, transparent);
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.silence {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.sigmaTick {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+.sigmaHot {
+  stroke: var(--warn);
+  stroke-width: 1.6;
+}
+.ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.pingRing {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 1.2;
+}
+
+/* Tags. */
+.stem {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ok) 42%, transparent);
+  stroke-width: 1;
+}
+.tagHot .stem {
+  stroke: var(--warn);
+  stroke-dasharray: none;
+}
+.tagBox {
+  fill: rgb(5 8 13 / 0.88);
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.tagHot .tagBox {
+  stroke: color-mix(in srgb, var(--warn) 70%, transparent);
+}
+.name {
+  font-size: 11px;
+  fill: var(--soft);
+}
+.tagHot .name {
+  fill: var(--text);
+}
+.status {
+  font-size: 10px;
+  fill: var(--warn);
+  text-anchor: end;
+}
+
+/* The loss panel. */
+.panel {
+  fill: rgb(5 8 13 / 0.86);
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.micro {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: var(--faint);
+}
+.column {
+  fill: color-mix(in srgb, var(--warn) 9%, transparent);
+}
+.head,
+.headHot,
+.cost,
+.costBest,
+.costHot {
+  font-size: 10px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.head {
+  fill: var(--faint);
+}
+.headHot {
+  fill: var(--warn);
+}
+.action {
+  font-size: 10px;
+  fill: var(--muted);
+}
+.actionHot {
+  font-size: 10px;
+  fill: var(--text);
+}
+.cost {
+  fill: var(--faint);
+}
+.costBest {
+  fill: var(--soft);
+}
+.costHot {
+  fill: var(--warn);
+  font-weight: 700;
+}
+.pick {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 1;
+}
+.leader {
+  fill: none;
+  stroke: color-mix(in srgb, var(--warn) 55%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    animation: sweep 9s linear infinite;
+  }
+  .echo,
+  .echoHot {
+    animation: echo 9s linear infinite;
+  }
+  .ping {
+    animation: ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes echo {
+  0% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
