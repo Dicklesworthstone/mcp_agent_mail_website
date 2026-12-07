@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import {
   siteConfig,
   navItems,
@@ -11,19 +12,22 @@ import {
   heroDemoTranscript,
   dashboardDemoStoryboard,
   comparisonData,
-  generalFaq,
   gettingStartedPillars,
   gettingStartedFaq,
   tuiScreenCopy,
   credibilityHighlights,
 } from "@/lib/content";
+import { facts } from "@/lib/facts";
 import {
+  SPEC_DOCS_DIR,
   specCategories,
   specDocs,
+  specHeadingId,
   resolveSpecDocFromHref,
   toSpecExplorerHref,
   toSpecDocPublicHref,
 } from "@/lib/spec-docs";
+import synced from "@/public/spec-docs/current/sync.json";
 
 // Note: Basic navItems, siteConfig, heroStats, faq, glossaryTerms, changelog
 // tests are in navigation.test.ts.
@@ -54,7 +58,6 @@ describe("navItems", () => {
 
 describe("content arrays not covered in other test files", () => {
   it("features is non-empty", () => expect(features.length).toBeGreaterThan(0));
-  it("generalFaq", () => expect(generalFaq.length).toBeGreaterThan(0));
   it("comparisonData", () => expect(comparisonData.length).toBeGreaterThan(0));
   it("gettingStartedPillars", () =>
     expect(gettingStartedPillars.length).toBeGreaterThan(0));
@@ -209,34 +212,91 @@ describe("specDocs", () => {
     }
   });
 
-  it("resolves relative markdown links to known spec docs", () => {
-    const topology = resolveSpecDocFromHref("./system-topology.md#visual-mental-model");
-    const migration = resolveSpecDocFromHref("../migration-rollout-and-parity.md");
+  it("resolves relative markdown links to known spec docs by file name", () => {
+    const cookbook = resolveSpecDocFromHref("./OPERATOR_COOKBOOK.md#search-messages-and-continue-a-result-page");
+    const threats = resolveSpecDocFromHref("docs/SPEC-threat-model.md");
+    const readme = resolveSpecDocFromHref("../current/README-4-tools-and-interfaces.md");
 
-    expect(topology?.slug).toBe("system-topology");
-    expect(migration?.slug).toBe("migration-rollout-and-parity");
+    expect(cookbook?.slug).toBe("operator-cookbook");
+    expect(threats?.slug).toBe("threat-model");
+    expect(readme?.slug).toBe("readme-tools-and-interfaces");
+    expect(resolveSpecDocFromHref("./NOT_REGISTERED.md")).toBeNull();
+    expect(resolveSpecDocFromHref("https://example.com/OPERATOR_COOKBOOK.md")).toBeNull();
   });
 
   it("builds safe public spec-doc hrefs for known markdown links", () => {
-    expect(toSpecDocPublicHref("./system-topology.md#visual-mental-model")).toBe(
-      "/spec-docs/system-topology.md#visual-mental-model",
+    expect(toSpecDocPublicHref("./OPERATOR_COOKBOOK.md#search-messages")).toBe(
+      "/spec-docs/current/OPERATOR_COOKBOOK.md#search-messages",
     );
     expect(toSpecDocPublicHref("../src/lab/oracle/mod.rs")).toBeNull();
     expect(toSpecDocPublicHref("javascript:alert(1)")).toBeNull();
   });
 
   it("builds spec explorer deep links for known markdown links", () => {
-    expect(toSpecExplorerHref("./system-topology.md#visual-mental-model")).toBe(
-      "/spec-explorer?doc=system-topology&category=Coordination+Flows#visual-mental-model",
+    expect(toSpecExplorerHref("./OPERATOR_COOKBOOK.md#search-messages")).toBe(
+      "/spec-explorer?doc=operator-cookbook&category=Operations#search-messages",
+    );
+    expect(toSpecExplorerHref("./AGENT_HEALTH_SCORING.md")).toBe(
+      "/spec-explorer?doc=agent-health-scoring&category=ATC+%26+Health",
     );
     expect(toSpecExplorerHref("../src/lab/oracle/mod.rs")).toBeNull();
     expect(toSpecExplorerHref("javascript:alert(1)")).toBeNull();
   });
 
-  it("points to files that exist in public/spec-docs", () => {
+  it("serves current copies from public/spec-docs/current, never the old site-authored files", () => {
     for (const doc of specDocs) {
-      expect(existsSync(`public/spec-docs/${doc.filename}`)).toBe(true);
+      expect(doc.filename.startsWith(`${SPEC_DOCS_DIR}/`), doc.slug).toBe(true);
+      expect(existsSync(`public/spec-docs/${doc.filename}`), doc.filename).toBe(true);
     }
+  });
+
+  it("matches the copies the sync script recorded, byte for byte", () => {
+    // A hand edit to a copy, or a registry entry added without re-running
+    // scripts/sync-spec-docs.ts, fails here.
+    expect(synced.commit).toMatch(/^[0-9a-f]{40}$/);
+    const recorded = new Map(synced.docs.map((d) => [d.filename, d]));
+    for (const doc of specDocs) {
+      const entry = recorded.get(doc.filename);
+      expect(entry, doc.filename).toBeDefined();
+      expect(entry!.source).toBe(doc.source);
+      const bytes = readFileSync(`public/spec-docs/${doc.filename}`);
+      expect(bytes.byteLength, doc.filename).toBe(entry!.bytes);
+      expect(createHash("sha256").update(bytes).digest("hex"), doc.filename).toBe(entry!.sha256);
+    }
+  });
+
+  it("splits the README into parts that each open with their title and carry whole sections", () => {
+    const parts = specDocs.filter((d) => d.source === "README.md");
+    expect(parts.length).toBeGreaterThan(1);
+    const claimed = parts.flatMap((p) => p.sections ?? []);
+    expect(new Set(claimed).size).toBe(claimed.length);
+    for (const part of parts) {
+      const text = readFileSync(`public/spec-docs/${part.filename}`, "utf8");
+      expect(text.startsWith(`# ${part.title}\n`), part.slug).toBe(true);
+      for (const section of part.sections ?? []) {
+        expect(text, `${part.slug} carries "${section}"`).toContain(`\n## ${section}\n`);
+      }
+    }
+  });
+
+  it("rewrites links in the copies so none points at a path that only exists in the Rust repo", () => {
+    for (const doc of specDocs) {
+      const text = readFileSync(`public/spec-docs/${doc.filename}`, "utf8").replace(/```[\s\S]*?```/g, "");
+      const targets = [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!);
+      for (const target of targets) {
+        const relative = !/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target);
+        if (!relative) continue;
+        // A relative link may only point at another registered copy.
+        expect(resolveSpecDocFromHref(target), `${doc.filename} -> ${target}`).not.toBeNull();
+      }
+    }
+  });
+
+  it("gives headings the ids the sync script links to", () => {
+    expect(specHeadingId("Robot Mode (`am robot`)")).toBe("robot-mode-am-robot");
+    expect(specHeadingId("1. Bootstrap a local checkout and inspect setup [read-only]")).toBe(
+      "1-bootstrap-a-local-checkout-and-inspect-setup-read-only",
+    );
   });
 });
 
@@ -259,6 +319,20 @@ describe("JSON-LD generators", () => {
     expect(data.offers).toHaveProperty("price");
     expect(data.codeRepository).toMatch(/github\.com/);
     expect(data.programmingLanguage).toBe("Rust");
+  });
+
+  it("getSoftwareApplicationJsonLd carries the recorded release and its license", () => {
+    const data = getSoftwareApplicationJsonLd();
+    expect(data.softwareVersion).toBe(facts.version);
+    expect(data.softwareVersion).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(data.datePublished).toBe(facts.released);
+    expect(data.license).toMatch(/\/LICENSE$/);
+  });
+
+  it("getHowToJsonLd installs with the signed installer, not cargo install", () => {
+    const text = JSON.stringify(getHowToJsonLd());
+    expect(text).toContain(siteConfig.install.unix.replace(/"/g, '\\"'));
+    expect(text).not.toMatch(/cargo install/i);
   });
 
   it("getFaqPageJsonLd has questions with answer structure", () => {

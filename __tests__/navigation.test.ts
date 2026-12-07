@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  chapters,
   siteConfig,
   navItems,
   heroStats,
@@ -29,6 +30,32 @@ describe("navItems", () => {
   it("all hrefs start with /", () => {
     for (const item of navItems) {
       expect(item.href).toMatch(/^\//);
+    }
+  });
+
+  it("lists the site's pages beside the chapters: home, get started, docs and glossary", () => {
+    expect(navItems.map((n) => n.href)).toEqual(["/", "/getting-started", "/spec-explorer", "/glossary"]);
+    expect(navItems.find((n) => n.href === "/spec-explorer")?.label).toBe("Docs");
+  });
+});
+
+describe("chapters", () => {
+  it("walk the spectrum in order, each with a unique id, colour and blurb", () => {
+    expect(chapters.map((c) => c.id)).toEqual([
+      "coordination",
+      "mail",
+      "leases",
+      "durability",
+      "atc",
+      "console",
+      "speed",
+      "start",
+    ]);
+    expect(new Set(chapters.map((c) => c.hex)).size).toBe(chapters.length);
+    for (const c of chapters) {
+      expect(c.colour).toMatch(/^var\(--k-[a-z]+\)$/);
+      expect(c.hex).toMatch(/^#[0-9a-f]{6}$/);
+      expect(c.blurb.length, c.id).toBeGreaterThan(60);
     }
   });
 });
@@ -61,6 +88,78 @@ describe("glossaryTerms", () => {
       expect(entry.short.length).toBeGreaterThan(0);
       expect(entry.long.length).toBeGreaterThan(0);
     }
+  });
+
+  it("links every term to a chapter of the home page", () => {
+    const ids = new Set<string>(chapters.map((c) => c.id));
+    for (const entry of glossaryTerms) {
+      expect(ids.has(entry.chapter), `${entry.term} -> ${entry.chapter}`).toBe(true);
+    }
+    // Every chapter is reachable from the glossary.
+    for (const c of chapters) {
+      expect(glossaryTerms.some((t) => t.chapter === c.id), c.id).toBe(true);
+    }
+  });
+
+  it("defines each term in one or two sentences", () => {
+    for (const entry of glossaryTerms) {
+      // Code spans and version numbers hold full stops that do not end a sentence.
+      const prose = entry.long.replace(/`[^`]*`/g, "code").replace(/\d\.\d/g, "0");
+      const sentences = prose.split(/[.!?](?:\s+|$)/).filter((s) => s.trim()).length;
+      expect(sentences, entry.term).toBeGreaterThanOrEqual(1);
+      expect(sentences, entry.term).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("covers the concepts the product has today", () => {
+    const terms = new Set(glossaryTerms.map((t) => t.term.toLowerCase()));
+    for (const needed of [
+      "atc (air traffic control)",
+      "expected-loss decision",
+      "evidence ledger",
+      "shadow mode",
+      "agent health grade",
+      "am doctor",
+      "failure mode",
+      "durability state",
+      "idempotency key",
+      "inbox event cursor",
+      "delivery receipt",
+      "project mailbox",
+      "topic",
+      "contact policy",
+      "product bus",
+      "build slot",
+      "verify lane",
+      "admission receipt",
+      "robot mode",
+      "toon",
+      "search v3 (tantivy)",
+      "frankensqlite",
+      "write-behind queue",
+      "commit coalescer",
+      "session-bound identity",
+      "registration proof gate",
+      "pane identity",
+      "human overseer",
+      "am setup",
+    ]) {
+      expect(terms.has(needed), needed).toBe(true);
+    }
+  });
+
+  it("repeats none of the old site's stale claims", () => {
+    // From the audit of the pre-redesign site: counts, install path, license and search engine
+    // that the Rust repository no longer supports.
+    const text = glossaryTerms.map((t) => `${t.term} ${t.short} ${t.long}`).join("\n");
+    expect(text).not.toMatch(/\b38 (?:MCP )?tools\b/i);
+    expect(text).not.toMatch(/\b16 (?:robot )?(?:sub)?commands\b/i);
+    expect(text).not.toMatch(/\b(?:five|5) themes\b/i);
+    expect(text).not.toMatch(/cargo install/i);
+    expect(text).not.toMatch(/\bFTS5\b/);
+    expect(text).not.toMatch(/MIT License/);
+    // Retained stress-campaign figures that no checked-in artifact backs.
+    expect(text).not.toMatch(/9\.1x|100 (?:concurrent )?writes|49 (?:RPS|requests)/i);
   });
 });
 

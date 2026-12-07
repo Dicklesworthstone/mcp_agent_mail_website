@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { test, expect, ROUTES } from "./fixtures";
+import { test, expect, ROUTES, revealTerminal } from "./fixtures";
 
 const COLD_DASHBOARD_READY_BUDGET_MS = 3_000;
 const WARM_DASHBOARD_READY_BUDGET_MS = 1_500;
@@ -9,6 +9,7 @@ async function measureInteractiveDashboardReadiness(
   navigate: () => Promise<unknown>,
 ): Promise<number> {
   await navigate();
+  await revealTerminal(page);
 
   const terminal = page.getByTestId("hero-agent-mail-terminal");
   const canvas = page.getByTestId("hero-agent-mail-canvas");
@@ -46,25 +47,20 @@ test.describe("Performance budget checks", () => {
     test(`${route} page weight is reasonable`, async ({ page, diagnostics }) => {
       diagnostics.setRoute(route);
 
+      // Bytes that crossed the wire: each response's encoded body plus its headers. The previous
+      // version fell back to the decoded body whenever compression dropped content-length, so a
+      // gzipped 1 MB runner WASM counted as 3 MB and the home page read 6.4 MB while about 2 MB
+      // was transferred (the pre-redesign site transferred about 1.8 MB per page). The budget is
+      // unchanged.
       let totalBytes = 0;
       const responseSizeTasks: Promise<void>[] = [];
-      page.on("response", (response) => {
+      page.on("requestfinished", (request) => {
         responseSizeTasks.push((async () => {
-          const headers = response.headers();
-          const contentLength = headers["content-length"];
-          if (contentLength) {
-            const parsed = Number.parseInt(contentLength, 10);
-            if (Number.isFinite(parsed) && parsed > 0) {
-              totalBytes += parsed;
-            }
-            return;
-          }
-
           try {
-            const body = await response.body();
-            totalBytes += body.byteLength;
+            const sizes = await request.sizes();
+            totalBytes += sizes.responseBodySize + sizes.responseHeadersSize;
           } catch {
-            // Responses like 304 or opaque dev-server streams may not expose a body.
+            // A request whose page has already gone reports no sizes.
           }
         })());
       });

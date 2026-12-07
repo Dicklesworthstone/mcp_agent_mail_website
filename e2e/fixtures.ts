@@ -137,16 +137,53 @@ export { expect };
 
 // ─── Route Helpers ───────────────────────────────────────────────
 
+/** The site's own pages. The home page holds the tour; the rest are plain pages. */
 export const ROUTES = [
   "/",
-  "/showcase",
-  "/architecture",
   "/getting-started",
   "/glossary",
   "/spec-explorer",
+  "/privacy",
+  "/support",
 ] as const;
 
 export type AppRoute = (typeof ROUTES)[number];
+
+/**
+ * The home page's chapters, in order; each also has its own page (/mail, /atc, …). The same list
+ * as `chapters` in lib/content.ts, which __tests__/navigation.test.ts pins.
+ */
+export const CHAPTERS = [
+  "coordination",
+  "mail",
+  "leases",
+  "durability",
+  "atc",
+  "console",
+  "speed",
+  "start",
+] as const;
+
+export const CHAPTER_ROUTES = CHAPTERS.map((id) => `/${id}`);
+
+/** Pages the redesign folded into home chapters, and where they now send a visitor (308). */
+export const REDIRECTS = [
+  { from: "/showcase", to: "/#coordination" },
+  { from: "/architecture", to: "/#durability" },
+] as const;
+
+/**
+ * The hero terminal starts once its box is within a quarter-window below the screen
+ * (TERMINAL_START_MARGIN in components/hero-media.tsx). On a phone it sits further down, so this
+ * scrolls toward it as a reader would; on a desktop it is already that close and the page is left
+ * exactly where it is, so geometry checks are unaffected.
+ */
+export async function revealTerminal(page: Page) {
+  await page.getByTestId("hero-tui-demo").evaluate((el) => {
+    const top = el.getBoundingClientRect().top;
+    if (top > window.innerHeight * 1.25) window.scrollBy(0, top - window.innerHeight * 0.4);
+  });
+}
 
 type GotoOptions = Exclude<Parameters<Page["goto"]>[1], undefined>;
 

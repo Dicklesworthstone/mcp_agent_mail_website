@@ -1,6 +1,6 @@
 import type { Locator, Page, TestInfo } from "@playwright/test";
 
-import { test, expect, gotoRoute } from "./fixtures";
+import { test, expect, gotoRoute, CHAPTERS, revealTerminal } from "./fixtures";
 
 function collectUnexpectedErrors(page: Page) {
   const errors: string[] = [];
@@ -52,42 +52,62 @@ async function gotoAndWaitForMain(page: Page, route: string) {
   return main;
 }
 
-test.describe("Interactive visualizations", () => {
-  test("showcase page loads all visualization sections", async ({ page, diagnostics }) => {
-    diagnostics.setRoute("/showcase");
-    await gotoAndWaitForMain(page, "/showcase");
-    await expect(page.locator("#showcase-viz-gallery")).toBeVisible();
-    await expect(page.locator("#file-reservations")).toBeAttached();
+/** Scrolls through the page so every figure has come into view once (they reveal on scroll). */
+async function scrollThrough(page: Page) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 600) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(40);
+  }
+}
 
-    diagnostics.breadcrumb("Showcase page loaded");
-  });
-
-  test("home page visualization components render", async ({ page, diagnostics }) => {
+test.describe("Home chapters and their figures", () => {
+  test("every chapter opens with its number, name and headline", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await gotoAndWaitForMain(page, "/");
 
-    const conceptsSection = page.locator("#home-concepts");
-    await expect(conceptsSection).toBeVisible();
-
-    diagnostics.breadcrumb("Concepts section with visualizations present");
+    for (const [index, id] of CHAPTERS.entries()) {
+      const chapter = page.locator(`section.chapter#${id}`);
+      await expect(chapter).toBeAttached();
+      await expect(chapter.locator(".opener .kick .num")).toHaveText(String(index + 1).padStart(2, "0"));
+      await expect(chapter.locator(`h2#${id}-title`)).toBeAttached();
+    }
+    diagnostics.breadcrumb(`${CHAPTERS.length} chapter openers present`);
   });
 
-  test("architecture page loads visualization", async ({ page, diagnostics }) => {
-    diagnostics.setRoute("/architecture");
-    await gotoAndWaitForMain(page, "/architecture");
-    await expect(page.locator("#overview")).toBeAttached();
+  test("figures render framed, titled and inside the page width", async ({ page, diagnostics }) => {
+    const errors = collectUnexpectedErrors(page);
+    diagnostics.setRoute("/");
+    await gotoAndWaitForMain(page, "/");
+    await scrollThrough(page);
 
-    diagnostics.breadcrumb("Architecture page with visualizations loaded");
+    const figures = page.locator("main figure.fig");
+    const count = await figures.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      await expect(figures.nth(i).locator(".fig-title")).not.toBeEmpty();
+    }
+    await expectNoHorizontalOverflow(page);
+    expectNoUnexpectedErrors(errors);
+    diagnostics.breadcrumb(`${count} figures rendered without overflow or runtime errors`);
   });
 
-  test("visualizations handle reduced motion gracefully", async ({ page, diagnostics }) => {
+  test("the home page renders with reduced motion", async ({ page, diagnostics }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    const errors = collectUnexpectedErrors(page);
 
-    diagnostics.setRoute("/showcase");
-    await gotoAndWaitForMain(page, "/showcase");
-    await expect(page.locator("#showcase-viz-gallery")).toBeVisible();
+    diagnostics.setRoute("/");
+    await gotoAndWaitForMain(page, "/");
+    await scrollThrough(page);
+    await expect(page.locator("section.chapter#start")).toBeAttached();
+    // Blocks that rise into view on scroll stand still and visible instead.
+    const hidden = await page.locator(".reveal").evaluateAll(
+      (nodes) => nodes.filter((n) => Number(getComputedStyle(n).opacity) < 0.99).length,
+    );
+    expect(hidden).toBe(0);
+    expectNoUnexpectedErrors(errors);
 
-    diagnostics.breadcrumb("Reduced motion: showcase page renders correctly");
+    diagnostics.breadcrumb("Reduced motion: home page renders with every block visible");
   });
 });
 
@@ -100,18 +120,16 @@ test.describe("Mobile visualization regressions", () => {
   test("home page renders on mobile without hydration or runtime errors", async ({
     page,
     diagnostics,
-  }, testInfo) => {
+  }) => {
     const errors = collectUnexpectedErrors(page);
 
-    diagnostics.setRoute("/#flywheel");
+    diagnostics.setRoute("/");
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await gotoAndWaitForMain(page, "/#flywheel");
-    const flywheel = page.locator("#flywheel");
-    await flywheel.scrollIntoViewIfNeeded();
-    await expect(flywheel.getByRole("button", { name: /NTM/i })).toBeVisible({ timeout: 30_000 });
+    await gotoAndWaitForMain(page, "/");
+    await scrollThrough(page);
     await page.waitForTimeout(1200);
 
-    await attachLocatorScreenshot(testInfo, "mobile-home-flywheel", flywheel);
+    await expectNoHorizontalOverflow(page);
     expectNoUnexpectedErrors(errors);
     diagnostics.breadcrumb("Mobile home render completed without hydration/runtime console errors");
   });
@@ -119,6 +137,7 @@ test.describe("Mobile visualization regressions", () => {
   test("hero media stays inside the mobile viewport", async ({ page, diagnostics }, testInfo) => {
     diagnostics.setRoute("/");
     await gotoAndWaitForMain(page, "/");
+    await revealTerminal(page);
 
     const hero = page.getByTestId("hero-tui-demo");
     const terminal = hero.getByRole("region", {
@@ -140,75 +159,13 @@ test.describe("Mobile visualization regressions", () => {
     diagnostics.breadcrumb(`Hero media fits within ${widths.innerWidth}px mobile viewport`);
   });
 
-  test("file reservations visualization stays inside the mobile viewport", async ({
-    page,
-    diagnostics,
-  }, testInfo) => {
-    diagnostics.setRoute("/showcase#file-reservations");
-    await gotoAndWaitForMain(page, "/showcase#file-reservations");
-
-    const section = page.locator("#file-reservations");
-    await section.waitFor({ state: "visible" });
-    await page.evaluate(() => {
-      document.querySelector("#file-reservations")?.scrollIntoView({ block: "start" });
+  for (const route of ["/leases", "/glossary", "/spec-explorer"]) {
+    test(`${route} stays inside the mobile viewport`, async ({ page, diagnostics }) => {
+      diagnostics.setRoute(route);
+      await gotoAndWaitForMain(page, route);
+      await scrollThrough(page);
+      await expectNoHorizontalOverflow(page);
+      diagnostics.breadcrumb(`${route} has no horizontal overflow on a phone`);
     });
-    await page.waitForTimeout(1200);
-
-    await expect(
-      section.getByRole("heading", { name: /Advisory File Reservations/i }),
-    ).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText(/File Reservations \+ Guardrail Policy/i)).toBeVisible({
-      timeout: 30_000,
-    });
-    await expect(section.getByText("BlueLake")).toBeVisible({ timeout: 30_000 });
-    await expect(section.getByText("RedBear")).toBeVisible({ timeout: 30_000 });
-
-    const widths = await expectNoHorizontalOverflow(page);
-    const sectionBox = await section.boundingBox();
-    expect(sectionBox?.width ?? 0).toBeLessThanOrEqual(widths.innerWidth + 1);
-
-    await attachLocatorScreenshot(testInfo, "mobile-file-reservations", section);
-    diagnostics.breadcrumb("File reservations visualization stays within the mobile viewport");
-  });
-
-  test("flywheel uses the mobile bottom-sheet interaction without overflow", async ({
-    page,
-    diagnostics,
-  }, testInfo) => {
-    const errors = collectUnexpectedErrors(page);
-
-    diagnostics.setRoute("/#flywheel");
-    await gotoAndWaitForMain(page, "/#flywheel");
-
-    const section = page.locator("#flywheel");
-    await section.waitFor({ state: "visible" });
-    await page.evaluate(() => {
-      document.querySelector("#flywheel")?.scrollIntoView({ block: "start" });
-    });
-    await page.waitForTimeout(1800);
-
-    await expect(section.getByRole("button", { name: /NTM/i })).toBeVisible({ timeout: 30_000 });
-
-    const widths = await expectNoHorizontalOverflow(page);
-    const sectionBox = await section.boundingBox();
-    expect(sectionBox?.width ?? 0).toBeLessThanOrEqual(widths.innerWidth + 1);
-
-    await attachLocatorScreenshot(testInfo, "mobile-flywheel-idle", section);
-
-    const ntmButton = section.getByRole("button", { name: /NTM/i });
-    await expect(ntmButton).toBeVisible();
-    await ntmButton.click();
-
-    const dialog = page.getByRole("dialog", { name: /Named Tmux Manager/i });
-    await expect(dialog).toBeVisible();
-    expect(await page.getByText(/Node_Analysis_Active/i).count()).toBe(0);
-
-    await attachLocatorScreenshot(testInfo, "mobile-flywheel-dialog", dialog);
-
-    await page.getByRole("button", { name: "Close" }).click();
-    await expect(dialog).toBeHidden();
-
-    expectNoUnexpectedErrors(errors);
-    diagnostics.breadcrumb("Flywheel uses the mobile bottom sheet and stays within viewport bounds");
-  });
+  }
 });

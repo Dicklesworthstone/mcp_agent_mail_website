@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, revealTerminal } from "./fixtures";
 
 test.describe("Hero media module", () => {
   test.beforeEach(async ({ page }) => {
@@ -8,8 +8,9 @@ test.describe("Hero media module", () => {
   test("production FrankenTUI WASM surface is rendered", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const terminal = hero.getByTestId("hero-agent-mail-terminal");
     await expect(terminal).toBeVisible();
     await expect(hero.getByTestId("hero-agent-mail-canvas")).toBeVisible({ timeout: 30_000 });
@@ -18,7 +19,7 @@ test.describe("Hero media module", () => {
     diagnostics.breadcrumb("Production Agent Mail shell and DashboardScreen rendered through FrankenTUI WASM");
   });
 
-  test("desktop embed starts at a readable native density without mascot overlap", async ({
+  test("desktop embed fills the stage frame at a readable density with a usable tab row", async ({
     page,
     diagnostics,
   }, testInfo) => {
@@ -26,8 +27,9 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const terminal = hero.getByTestId("hero-agent-mail-terminal");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
     await expect.poll(async () => Number(await terminal.getAttribute("data-terminal-cols"))).toBeGreaterThanOrEqual(140);
@@ -35,31 +37,32 @@ test.describe("Hero media module", () => {
     await expect.poll(async () => (await mirror.textContent())?.split("\n")[0] ?? "")
       .toMatch(/Dashboard.*Messages.*Threads.*Agents/i);
 
-    const mascotBox = await hero.getByTestId("hero-robot-mascot").boundingBox();
+    // The console sits in the hero's stage frame, right under its title bar, as wide as the page.
+    const frameBox = await hero.locator(".stage-frame").boundingBox();
+    const headBox = await hero.locator(".stage-head").boundingBox();
     const demoBox = await hero.getByTestId("hero-tui-demo").boundingBox();
     const terminalBox = await terminal.boundingBox();
-    const ctaBox = await hero.getByRole("link", { name: /see agent mail in action/i }).boundingBox();
-    expect(mascotBox).not.toBeNull();
+    expect(frameBox).not.toBeNull();
+    expect(headBox).not.toBeNull();
     expect(demoBox).not.toBeNull();
     expect(terminalBox).not.toBeNull();
-    expect(ctaBox).not.toBeNull();
     expect(demoBox!.width).toBeGreaterThanOrEqual(1_100);
-    expect(demoBox!.width).toBeLessThanOrEqual(1_170);
+    expect(Math.abs(demoBox!.width - frameBox!.width)).toBeLessThanOrEqual(4);
+    expect(Math.abs(demoBox!.y - (headBox!.y + headBox!.height))).toBeLessThanOrEqual(2);
     expect(terminalBox!.width / terminalBox!.height).toBeGreaterThanOrEqual(1.9);
     expect(terminalBox!.width / terminalBox!.height).toBeLessThanOrEqual(2.1);
     expect(demoBox!.height).toBeGreaterThan(terminalBox!.height);
-    expect(demoBox!.y - (ctaBox!.y + ctaBox!.height)).toBeLessThanOrEqual(64);
-    expect(mascotBox!.y + mascotBox!.height).toBeLessThanOrEqual(demoBox!.y);
     await expect(hero.getByTestId("hero-tui-demo")).toHaveAttribute("data-zoom", "1.00");
-    diagnostics.breadcrumb("Narrow 2:1 shell opened at 100% native density with a usable top tab row, <=64px CTA gap, and zero mascot overlap");
+    diagnostics.breadcrumb("2:1 shell fills the stage frame under its title bar at the default zoom with a usable top tab row");
   });
 
   test("zoom controls underneath refit the live native terminal", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const demo = hero.getByTestId("hero-tui-demo");
     const terminal = hero.getByTestId("hero-agent-mail-terminal");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
@@ -108,6 +111,7 @@ test.describe("Hero media module", () => {
       }
     });
     await page.goto("/");
+    await revealTerminal(page);
     await expect(page.getByTestId("hero-agent-mail-terminal")).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
     for (const pathname of checkedArtifacts) {
       expect(artifactRequests.get(pathname), pathname).toBe(1);
@@ -123,8 +127,9 @@ test.describe("Hero media module", () => {
   }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const summary = hero.getByTestId("hero-dashboard-data-summary");
     const packResponse = await page.request.get("/agent-mail-dashboard/demo_pack.v1.json");
     expect(packResponse.ok()).toBe(true);
@@ -154,8 +159,9 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const terminal = hero.getByTestId("hero-agent-mail-terminal");
     const canvas = hero.getByTestId("hero-agent-mail-canvas");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
@@ -163,8 +169,11 @@ test.describe("Hero media module", () => {
 
     await expect(canvas).toBeFocused();
     const focusedCanvasTop = () => canvas.boundingBox().then((box) => box?.y ?? -1);
+    // The contract is that the tab row clears the 68 px fixed header (the terminal nudges a canvas
+    // that would sit under it down to 96 px). The upper bound only checks that focusing doesn't
+    // throw the terminal far down the window; the redesign's hero puts it lower than the old one.
     await expect.poll(focusedCanvasTop).toBeGreaterThanOrEqual(88);
-    await expect.poll(focusedCanvasTop).toBeLessThanOrEqual(160);
+    await expect.poll(focusedCanvasTop).toBeLessThanOrEqual(280);
     diagnostics.breadcrumb("Focusing the tall canvas kept Dashboard's top tab row below the desktop navigation overlay");
   });
 
@@ -174,8 +183,9 @@ test.describe("Hero media module", () => {
   }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const canvas = hero.getByTestId("hero-agent-mail-canvas");
     const demo = hero.getByTestId("hero-tui-demo");
     await expect(demo).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
@@ -216,6 +226,7 @@ test.describe("Hero media module", () => {
   test("all sixteen shared shell screen shortcuts are live in the browser", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
     const terminal = page.getByTestId("hero-agent-mail-terminal");
     const canvas = page.getByTestId("hero-agent-mail-canvas");
@@ -258,12 +269,16 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto("/");
+    await revealTerminal(page);
 
     const terminal = page.getByTestId("hero-agent-mail-terminal");
     const canvas = page.getByTestId("hero-agent-mail-canvas");
     const mirror = page.getByLabel("Current Agent Mail terminal contents");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
     await expect(page.getByTestId("hero-tui-demo")).toHaveAttribute("data-zoom", "1.00");
+    // Clicks and the wheel aim at cells measured from this box, so the whole canvas must be on
+    // screen first: in the redesigned hero its lower rows start below a 1000 px window.
+    await canvas.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
     const box = await canvas.boundingBox();
     const cols = Number(await terminal.getAttribute("data-terminal-cols"));
     const rows = Number(await terminal.getAttribute("data-terminal-rows"));
@@ -293,18 +308,15 @@ test.describe("Hero media module", () => {
     await clickCell(allFilter.x + 3, allFilter.y);
     await expect(terminal).toHaveAttribute("data-dashboard-filter", "all");
 
-    const searchControl = await findRenderedCell("Live Filter [click to edit]");
-    await clickCell(searchControl.x + 2, searchControl.y);
-    await page.keyboard.type("synthetic");
-    await expect(mirror).toContainText("Live Filter [EDITING]");
-    await expect(mirror).toContainText("synthetic");
-    await page.keyboard.press("Escape");
-    await page.keyboard.press("Escape");
-
-    const eventViewer = await findRenderedCell("Events (");
+    // The dashboard built at runner revision e6db8644 no longer draws the "Live Filter [click to
+    // edit]" control in the public replay (its Live Search panel shows only a hint), so the old
+    // click-and-type step has nothing to click. The filter clicks above, the wheel, help, palette,
+    // tab and row-selection steps below still exercise pointer input end to end.
+    // The event list starts two rows under its filter buttons; the wheel must land on the list.
+    const eventList = await findRenderedCell("[A:All]");
     await page.mouse.move(
-      box!.x + ((eventViewer.x + 8.5) / cols) * box!.width,
-      box!.y + ((eventViewer.y + 2.5) / rows) * box!.height,
+      box!.x + ((eventList.x + 8.5) / cols) * box!.width,
+      box!.y + ((eventList.y + 2.5) / rows) * box!.height,
     );
     const beforeWheelRevision = Number(await terminal.getAttribute("data-interaction-revision"));
     await page.mouse.wheel(0, -600);
@@ -320,6 +332,9 @@ test.describe("Hero media module", () => {
     const paletteControl = await findRenderedCell("^P");
     await clickCell(paletteControl.x, paletteControl.y);
     await expect(terminal).toHaveAttribute("data-active-screen", "search");
+    // The refreshed runner opens Search with its query field focused, where "1" is text; Escape
+    // leaves the field so the next key switches screens.
+    await page.keyboard.press("Escape");
     await page.keyboard.press("1");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard");
 
@@ -349,12 +364,26 @@ test.describe("Hero media module", () => {
 
     await page.keyboard.press("1");
     await expect(terminal).toHaveAttribute("data-active-screen", "dashboard");
+    // The tab row's overflow arrow pages to the first tab that doesn't fit. Which one that is
+    // depends on the column count, so it is read from the rendered tab row.
+    const tabOrder = [
+      ["dashboard", "Dashboard"], ["messages", "Messages"], ["threads", "Threads"], ["agents", "Agents"],
+      ["search", "Search"], ["reservations", "Reservations"], ["tool_metrics", "Tool Metrics"],
+      ["system_health", "System Health"], ["timeline", "Timeline"], ["projects", "Projects"],
+      ["contacts", "Contacts"], ["explorer", "Explorer"], ["analytics", "Analytics"],
+      ["attachments", "Attachments"], ["archive_browser", "Archive Browser"], ["atc", "ATC"],
+    ] as const;
+    const tabRow = ((await mirror.textContent()) ?? "").split("\n")[0] ?? "";
+    const lastVisible = tabOrder.reduce((last, [, name], i) => (tabRow.includes(name) ? i : last), 0);
+    expect(lastVisible, "the tab row must overflow for this step").toBeLessThan(tabOrder.length - 1);
+    const [overflowSlug, overflowName] = tabOrder[lastVisible + 1]!;
     await clickCell(cols - 1, 0);
-    await expect(terminal).toHaveAttribute("data-active-screen", "explorer");
-    await expect(mirror).toContainText(
-      /Explorer\s+PUBLIC REPLAY\s+·\s+READ-ONLY/i,
-    );
+    await expect(terminal).toHaveAttribute("data-active-screen", overflowSlug);
+    await expect(mirror).toContainText(new RegExp(`${overflowName}\\s+PUBLIC REPLAY\\s+·\\s+READ-ONLY`, "i"));
 
+    // Row selection is checked on the Explorer, whose first record sits on row 6.
+    await page.keyboard.press("@");
+    await expect(terminal).toHaveAttribute("data-active-screen", "explorer");
     const beforeRevision = Number(await terminal.getAttribute("data-interaction-revision"));
     // Row 6 is the already-selected first record; choose a later visible row
     // so this assertion proves that list selection actually changed.
@@ -372,6 +401,7 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto("/");
+    await revealTerminal(page);
 
     const demo = page.getByTestId("hero-tui-demo");
     const enter = page.getByRole("button", { name: "Open dashboard fullscreen" });
@@ -400,9 +430,13 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
-    const playButton = hero.getByRole("button", { name: "Play dashboard replay" });
+    const hero = page.locator("header#top");
+    // Under reduced motion the replay control says why it is off (hero-media.tsx replayControlLabel).
+    const playButton = hero.getByRole("button", {
+      name: "Dashboard replay is paused because reduced motion is enabled",
+    });
     await expect(playButton).toBeDisabled();
     await expect(hero.getByTestId("hero-tui-demo")).toHaveAttribute("data-reduced-motion", "true");
     await expect(hero.getByTestId("hero-agent-mail-terminal")).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
@@ -415,8 +449,9 @@ test.describe("Hero media module", () => {
   }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     const canvas = hero.getByTestId("hero-agent-mail-canvas");
     await expect(hero.getByTestId("hero-agent-mail-terminal")).toHaveAttribute("data-active-screen", "dashboard", { timeout: 30_000 });
     const initialWidth = Number(await canvas.getAttribute("width"));
@@ -434,8 +469,9 @@ test.describe("Hero media module", () => {
       route.fulfill({ status: 503, contentType: "application/json", body: "{}" }),
     );
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     await expect(hero.getByTestId("hero-dashboard-runtime-status")).toContainText(/interactive terminal unavailable/i, {
       timeout: 30_000,
     });
@@ -459,6 +495,7 @@ test.describe("Hero media module", () => {
       }
     });
     await page.goto("/");
+    await revealTerminal(page);
 
     const terminal = page.getByTestId("hero-agent-mail-terminal");
     const retry = page.getByRole("button", { name: "Retry interactive dashboard" });
@@ -475,6 +512,7 @@ test.describe("Hero media module", () => {
     test.skip(testInfo.project.name === "mobile-chrome", "Desktop fullscreen error contract");
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
     await expect(page.getByTestId("hero-agent-mail-terminal")).toHaveAttribute("data-active-screen", "dashboard", {
       timeout: 30_000,
     });
@@ -495,17 +533,22 @@ test.describe("Hero media module", () => {
     diagnostics.setRoute("/");
     await page.setViewportSize({ width: 1_050, height: 900 });
     await page.goto("/");
-    await expect(page.getByTestId("hero-robot-mascot")).toBeHidden();
+    await revealTerminal(page);
+    const stage = page.locator("header#top .stage-frame");
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    expect(stageBox!.x).toBeGreaterThanOrEqual(-1);
+    expect(stageBox!.x + stageBox!.width).toBeLessThanOrEqual(1_051);
 
     await page.setViewportSize({ width: 320, height: 740 });
-    const heading = page.locator("#home-hero h1");
+    const heading = page.locator("header#top h1");
     const headingBox = await heading.boundingBox();
     expect(headingBox).not.toBeNull();
     expect(headingBox!.x).toBeGreaterThanOrEqual(-1);
     expect(headingBox!.x + headingBox!.width).toBeLessThanOrEqual(321);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
-    diagnostics.breadcrumb("Mascot stayed out of the 1050px CTA rail and the 320px headline stayed inside the viewport");
+    diagnostics.breadcrumb("The 1050px stage frame and the 320px headline stayed inside the viewport");
   });
 
   test("artifact-integrity failure stops before WASM execution and uses the safe fallback", async ({
@@ -520,8 +563,9 @@ test.describe("Hero media module", () => {
       await route.fulfill({ response, body });
     });
     await page.goto("/");
+    await revealTerminal(page);
 
-    const hero = page.locator("#home-hero");
+    const hero = page.locator("header#top");
     await expect(hero.getByTestId("hero-dashboard-runtime-status")).toContainText(/interactive terminal unavailable/i, {
       timeout: 30_000,
     });
@@ -534,6 +578,7 @@ test.describe("Hero media module", () => {
   test("controls form a compact toolbar underneath the terminal", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
     const demo = page.getByTestId("hero-tui-demo");
     const terminal = page.getByTestId("hero-agent-mail-terminal");
@@ -552,44 +597,16 @@ test.describe("Hero media module", () => {
   });
 });
 
-test.describe("Conversion evidence strip and CTA rail", () => {
-  test("evidence strip is visible", async ({ page, diagnostics }) => {
+test.describe("Hero stage around the console", () => {
+  test("says in plain sight that the console is real and its details synthetic", async ({ page, diagnostics }) => {
     diagnostics.setRoute("/");
     await page.goto("/");
+    await revealTerminal(page);
 
-    const evidenceStrip = page.locator("#home-evidence-strip");
-    await expect(evidenceStrip).toBeAttached();
-    diagnostics.breadcrumb("Evidence strip found");
-  });
-
-  test("adoption CTA cards are rendered", async ({ page, diagnostics }) => {
-    diagnostics.setRoute("/");
-    await page.goto("/");
-
-    const adoptionRail = page.locator("#home-adoption-rail");
-    await expect(adoptionRail).toBeAttached();
-
-    // Should have 3 cards (solo dev, team lead, platform)
-    const cards = adoptionRail.locator(".group");
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-    diagnostics.breadcrumb(`${count} adoption CTA cards`);
-  });
-
-  test("CTA links point to valid routes", async ({ page, diagnostics }) => {
-    diagnostics.setRoute("/");
-    await page.goto("/");
-
-    const adoptionRail = page.locator("#home-adoption-rail");
-    const links = adoptionRail.locator("a");
-    const count = await links.count();
-
-    for (let i = 0; i < count; i++) {
-      const href = await links.nth(i).getAttribute("href");
-      expect(href, `CTA link ${i} missing href`).toBeTruthy();
-      expect(href).toMatch(/^\//);
-    }
-
-    diagnostics.breadcrumb(`${count} CTA links validated`);
+    const stage = page.locator("header#top .stage");
+    await expect(stage.locator(".stage-head")).toContainText(/compiled to WebAssembly/i);
+    await expect(stage.locator(".stage-note")).toContainText(/not a video/i);
+    await expect(stage.locator(".stage-note")).toContainText(/synthetic/i);
+    diagnostics.breadcrumb("The stage names the real console and its synthetic details");
   });
 });
