@@ -866,10 +866,12 @@ function cards(): Card[] {
       "before you touch",
       [
         [String(cluster("file_reservations")), "lease tools"],
-        ["2", "Git hooks"],
+        // pre-commit, post-commit and pre-push: what `am guard install` adds by default
+        // (mcp-agent-mail-guard/src/lib.rs, install_guard).
+        ["3", "Git hooks"],
         ["100k", "leases per snapshot"],
       ],
-      `The Agent Mail repository's crates as a file tree, six of them leased by agents in their colours with the minutes left on each, and RedStone's claim on server/src/** refused because SilverOtter holds src/tui_*.rs. ${cluster("file_reservations")} lease tools, 2 Git hooks, 100k reservations in one snapshot.`,
+      `The Agent Mail repository's crates as a file tree, six of them leased by agents in their colours with the minutes left on each, and RedStone's claim on server/src/** refused because SilverOtter holds src/tui_*.rs. ${cluster("file_reservations")} lease tools, 3 Git hooks, 100k reservations in one snapshot.`,
       { width: 500 },
     ),
     ch(

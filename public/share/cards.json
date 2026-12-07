@@ -13,7 +13,7 @@
   },
   "leases": {
     "path": "/leases",
-    "alt": "Chapter 03, Leases: “Claim the files before you touch them.” The Agent Mail repository's crates as a file tree, six of them leased by agents in their colours with the minutes left on each, and RedStone's claim on server/src/** refused because SilverOtter holds src/tui_*.rs. 5 lease tools, 2 Git hooks, 100k reservations in one snapshot."
+    "alt": "Chapter 03, Leases: “Claim the files before you touch them.” The Agent Mail repository's crates as a file tree, six of them leased by agents in their colours with the minutes left on each, and RedStone's claim on server/src/** refused because SilverOtter holds src/tui_*.rs. 5 lease tools, 3 Git hooks, 100k reservations in one snapshot."
   },
   "durability": {
     "path": "/durability",
