@@ -6,19 +6,19 @@
   "loop_replay": true,
   "provenance": {
     "source_label": "aggregate counts exported from Agent Mail SQLite; all details synthetic",
-    "captured_at": "2026-08-02T15:22:33Z",
-    "source_revision": "d8ad1f76b8659cf356c5d185705aeafb1030aa4b",
+    "captured_at": "2026-12-07T04:30:24Z",
+    "source_revision": "e6db86448f0a559e18df8dc35e3ef18eb4b6dee3",
     "privacy_policy": "agent-mail-dashboard-public-demo-v1",
-    "content_sha256": "f85e3ccb0553d0da52fecd52b686cb03cbe24597f723550406ea8e1ff44216d6"
+    "content_sha256": "5b542daa993cea0b3ae013cbc4edbad52fcdc692698a023138bb1e2f06b43b62"
   },
   "bootstrap": {
     "db_stats": {
-      "projects": 45,
-      "agents": 1557,
-      "messages": 8156,
-      "file_reservations": 38,
-      "contact_links": 537,
-      "ack_pending": 1617,
+      "projects": 156,
+      "agents": 979,
+      "messages": 44825,
+      "file_reservations": 187,
+      "contact_links": 824,
+      "ack_pending": 314,
       "agents_list": [
         {
           "project": "mcp-agent-mail-rust",
@@ -6615,27 +6615,85 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20004,
         "timestamp_micros": 1772668659000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30004,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "frankentui"
+        },
         "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20005,
+        "timestamp_micros": 1772668659750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 89,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 16.5,
+        "per_table": [
+          [
+            "messages",
+            6
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "frankentui",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20006,
+        "timestamp_micros": 1772668660500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 409,
+        "duration_ms": 120,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20007,
+        "timestamp_micros": 1772668661250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "frankensqlite",
+        "attempt_n": 2,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -6643,18 +6701,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20005,
-        "timestamp_micros": 1772668659750000,
+        "seq": 20008,
+        "timestamp_micros": 1772668662000000,
         "source": "mail",
         "redacted": true,
-        "id": 30005,
-        "from": "BrownGlacier",
+        "id": 30008,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
+        "subject": "Coordination thread follow-up",
+        "thread_id": "public-coordination-8",
+        "project": "frankensqlite",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20009,
+        "timestamp_micros": 1772668662750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30009,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Performance trace summary",
+        "thread_id": "public-coordination-9",
+        "project": "agent-tooling",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -6662,55 +6740,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20006,
-        "timestamp_micros": 1772668660500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20010,
+        "timestamp_micros": 1772668663500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30006,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "frankensqlite",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "agent-tooling"
+        },
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20007,
-        "timestamp_micros": 1772668661250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20011,
+        "timestamp_micros": 1772668664250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30007,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 50,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 14.0,
+        "per_table": [
+          [
+            "messages",
+            12
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20008,
-        "timestamp_micros": 1772668662000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20012,
+        "timestamp_micros": 1772668665000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "frankensqlite"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 202,
+        "duration_ms": 35,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -6718,104 +6803,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20009,
-        "timestamp_micros": 1772668662750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "docs/browser-dashboard.md"
-        ],
-        "exclusive": false,
-        "ttl_s": 7200,
-        "project": "agent-tooling"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20010,
-        "timestamp_micros": 1772668663500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30010,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "agent-tooling",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20011,
-        "timestamp_micros": 1772668664250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30011,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20012,
-        "timestamp_micros": 1772668665000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30012,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
-        "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20013,
         "timestamp_micros": 1772668665750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30013,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "components/terminal/**"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": true,
+        "ttl_s": 7200,
+        "project": "edge-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20014,
         "timestamp_micros": 1772668666500000,
         "source": "mail",
@@ -6848,7 +6853,7 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -6921,27 +6926,85 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20020,
         "timestamp_micros": 1772668671000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30020,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
         "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20021,
+        "timestamp_micros": 1772668671750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 63,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 4.0,
+        "per_table": [
+          [
+            "messages",
+            10
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "release-automation",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20022,
+        "timestamp_micros": 1772668672500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 202,
+        "duration_ms": 18,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20023,
+        "timestamp_micros": 1772668673250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "browser-runtime",
+        "attempt_n": 3,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -6949,18 +7012,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20021,
-        "timestamp_micros": 1772668671750000,
+        "seq": 20024,
+        "timestamp_micros": 1772668674000000,
         "source": "mail",
         "redacted": true,
-        "id": 30021,
-        "from": "BrownGlacier",
+        "id": 30024,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
+        "subject": "Dashboard parity review is ready",
+        "thread_id": "public-coordination-0",
+        "project": "mcp-agent-mail-rust",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20025,
+        "timestamp_micros": 1772668674750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30025,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Reservation handoff completed",
+        "thread_id": "public-coordination-1",
+        "project": "mcp-agent-mail-rust",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -6968,55 +7051,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20022,
-        "timestamp_micros": 1772668672500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20026,
+        "timestamp_micros": 1772668675500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30022,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "browser-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "mcp-agent-mail-rust"
+        },
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20023,
-        "timestamp_micros": 1772668673250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20027,
+        "timestamp_micros": 1772668676250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30023,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 24,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 19.0,
+        "per_table": [
+          [
+            "messages",
+            4
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20024,
-        "timestamp_micros": 1772668674000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20028,
+        "timestamp_micros": 1772668677000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "claude-code",
-        "model_name": "opus",
-        "project": "mcp-agent-mail-rust"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 200,
+        "duration_ms": 120,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -7024,17 +7114,17 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20025,
-        "timestamp_micros": 1772668674750000,
+        "seq": 20029,
+        "timestamp_micros": 1772668677750000,
         "source": "reservations",
         "redacted": true,
-        "agent": "BlueMeadow",
+        "agent": "CopperField",
         "paths": [
-          "crates/dashboard/**"
+          "crates/ftui-web/**"
         ],
         "exclusive": true,
         "ttl_s": 7200,
-        "project": "mcp-agent-mail-rust"
+        "project": "frankentui"
       }
     },
     {
@@ -7042,86 +7132,6 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20026,
-        "timestamp_micros": 1772668675500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30026,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "mcp-agent-mail-rust",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20027,
-        "timestamp_micros": 1772668676250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30027,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20028,
-        "timestamp_micros": 1772668677000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30028,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
-        "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20029,
-        "timestamp_micros": 1772668677750000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30029,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
-        ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
         "seq": 20030,
         "timestamp_micros": 1772668678500000,
         "source": "mail",
@@ -7154,7 +7164,7 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -7227,27 +7237,85 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20036,
         "timestamp_micros": 1772668683000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30036,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "edge-runtime"
+        },
         "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20037,
+        "timestamp_micros": 1772668683750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 37,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 9.0,
+        "per_table": [
+          [
+            "messages",
+            2
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "edge-runtime",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20038,
+        "timestamp_micros": 1772668684500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 200,
+        "duration_ms": 103,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20039,
+        "timestamp_micros": 1772668685250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "skills-library",
+        "attempt_n": 1,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -7255,18 +7323,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20037,
-        "timestamp_micros": 1772668683750000,
+        "seq": 20040,
+        "timestamp_micros": 1772668686000000,
         "source": "mail",
         "redacted": true,
-        "id": 30037,
-        "from": "BrownGlacier",
+        "id": 30040,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
+        "subject": "Shared renderer integration update",
+        "thread_id": "public-coordination-4",
+        "project": "skills-library",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20041,
+        "timestamp_micros": 1772668686750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30041,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Replay fixture privacy review",
+        "thread_id": "public-coordination-5",
+        "project": "skills-library",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -7274,55 +7362,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20038,
-        "timestamp_micros": 1772668684500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20042,
+        "timestamp_micros": 1772668687500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30038,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "edge-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20039,
-        "timestamp_micros": 1772668685250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20043,
+        "timestamp_micros": 1772668688250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30039,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 115,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 6.5,
+        "per_table": [
+          [
+            "messages",
+            8
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20040,
-        "timestamp_micros": 1772668686000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20044,
+        "timestamp_micros": 1772668689000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "skills-library"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 200,
+        "duration_ms": 18,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -7330,104 +7425,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20041,
-        "timestamp_micros": 1772668686750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "tests/replay/**"
-        ],
-        "exclusive": true,
-        "ttl_s": 7200,
-        "project": "skills-library"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20042,
-        "timestamp_micros": 1772668687500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30042,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "release-automation",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20043,
-        "timestamp_micros": 1772668688250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30043,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20044,
-        "timestamp_micros": 1772668689000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30044,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
-        "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20045,
         "timestamp_micros": 1772668689750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30045,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "scripts/verification/**"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": false,
+        "ttl_s": 7200,
+        "project": "browser-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20046,
         "timestamp_micros": 1772668690500000,
         "source": "mail",
@@ -7460,7 +7475,7 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -7533,27 +7548,85 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20052,
         "timestamp_micros": 1772668695000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30052,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "frankentui"
+        },
         "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20053,
+        "timestamp_micros": 1772668695750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 128,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 14.0,
+        "per_table": [
+          [
+            "messages",
+            6
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "frankentui",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20054,
+        "timestamp_micros": 1772668696500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 200,
+        "duration_ms": 188,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20055,
+        "timestamp_micros": 1772668697250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "frankensqlite",
+        "attempt_n": 2,
+        "signal": 11,
+        "exhausted": true
       }
     },
     {
@@ -7561,18 +7634,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20053,
-        "timestamp_micros": 1772668695750000,
+        "seq": 20056,
+        "timestamp_micros": 1772668698000000,
         "source": "mail",
         "redacted": true,
-        "id": 30053,
-        "from": "BrownGlacier",
+        "id": 30056,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
+        "subject": "Coordination thread follow-up",
+        "thread_id": "public-coordination-8",
+        "project": "frankensqlite",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20057,
+        "timestamp_micros": 1772668698750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30057,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Performance trace summary",
+        "thread_id": "public-coordination-9",
+        "project": "agent-tooling",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -7580,55 +7673,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20054,
-        "timestamp_micros": 1772668696500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20058,
+        "timestamp_micros": 1772668699500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30054,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "frankensqlite",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "agent-tooling"
+        },
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20055,
-        "timestamp_micros": 1772668697250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20059,
+        "timestamp_micros": 1772668700250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30055,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 89,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 11.5,
+        "per_table": [
+          [
+            "messages",
+            12
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20056,
-        "timestamp_micros": 1772668698000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20060,
+        "timestamp_micros": 1772668701000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "frankensqlite"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 503,
+        "duration_ms": 103,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -7636,104 +7736,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20057,
-        "timestamp_micros": 1772668698750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "docs/browser-dashboard.md"
-        ],
-        "exclusive": false,
-        "ttl_s": 7200,
-        "project": "agent-tooling"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20058,
-        "timestamp_micros": 1772668699500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30058,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "agent-tooling",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20059,
-        "timestamp_micros": 1772668700250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30059,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20060,
-        "timestamp_micros": 1772668701000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30060,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
-        "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20061,
         "timestamp_micros": 1772668701750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30061,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "components/terminal/**"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": true,
+        "ttl_s": 7200,
+        "project": "edge-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20062,
         "timestamp_micros": 1772668702500000,
         "source": "mail",
@@ -7766,7 +7786,7 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -7839,27 +7859,85 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20068,
         "timestamp_micros": 1772668707000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30068,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
         "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20069,
+        "timestamp_micros": 1772668707750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 102,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 19.0,
+        "per_table": [
+          [
+            "messages",
+            10
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "release-automation",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20070,
+        "timestamp_micros": 1772668708500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 503,
+        "duration_ms": 86,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20071,
+        "timestamp_micros": 1772668709250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "browser-runtime",
+        "attempt_n": 3,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -7867,18 +7945,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20069,
-        "timestamp_micros": 1772668707750000,
+        "seq": 20072,
+        "timestamp_micros": 1772668710000000,
         "source": "mail",
         "redacted": true,
-        "id": 30069,
-        "from": "BrownGlacier",
+        "id": 30072,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
+        "subject": "Dashboard parity review is ready",
+        "thread_id": "public-coordination-0",
+        "project": "mcp-agent-mail-rust",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20073,
+        "timestamp_micros": 1772668710750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30073,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Reservation handoff completed",
+        "thread_id": "public-coordination-1",
+        "project": "mcp-agent-mail-rust",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -7886,55 +7984,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20070,
-        "timestamp_micros": 1772668708500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20074,
+        "timestamp_micros": 1772668711500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30070,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "browser-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "mcp-agent-mail-rust"
+        },
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20071,
-        "timestamp_micros": 1772668709250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20075,
+        "timestamp_micros": 1772668712250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30071,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 63,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 16.5,
+        "per_table": [
+          [
+            "messages",
+            4
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20072,
-        "timestamp_micros": 1772668710000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20076,
+        "timestamp_micros": 1772668713000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "claude-code",
-        "model_name": "opus",
-        "project": "mcp-agent-mail-rust"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 409,
+        "duration_ms": 188,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -7942,17 +8047,17 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20073,
-        "timestamp_micros": 1772668710750000,
+        "seq": 20077,
+        "timestamp_micros": 1772668713750000,
         "source": "reservations",
         "redacted": true,
-        "agent": "BlueMeadow",
+        "agent": "CopperField",
         "paths": [
-          "crates/dashboard/**"
+          "crates/ftui-web/**"
         ],
         "exclusive": true,
         "ttl_s": 7200,
-        "project": "mcp-agent-mail-rust"
+        "project": "frankentui"
       }
     },
     {
@@ -7960,86 +8065,6 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20074,
-        "timestamp_micros": 1772668711500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30074,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "mcp-agent-mail-rust",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20075,
-        "timestamp_micros": 1772668712250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30075,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20076,
-        "timestamp_micros": 1772668713000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30076,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
-        "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20077,
-        "timestamp_micros": 1772668713750000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30077,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
-        ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
         "seq": 20078,
         "timestamp_micros": 1772668714500000,
         "source": "mail",
@@ -8072,7 +8097,7 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -8145,27 +8170,85 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20084,
         "timestamp_micros": 1772668719000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30084,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "edge-runtime"
+        },
         "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20085,
+        "timestamp_micros": 1772668719750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 76,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 6.5,
+        "per_table": [
+          [
+            "messages",
+            2
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "edge-runtime",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20086,
+        "timestamp_micros": 1772668720500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 409,
+        "duration_ms": 171,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20087,
+        "timestamp_micros": 1772668721250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "skills-library",
+        "attempt_n": 1,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -8173,18 +8256,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20085,
-        "timestamp_micros": 1772668719750000,
+        "seq": 20088,
+        "timestamp_micros": 1772668722000000,
         "source": "mail",
         "redacted": true,
-        "id": 30085,
-        "from": "BrownGlacier",
+        "id": 30088,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
+        "subject": "Shared renderer integration update",
+        "thread_id": "public-coordination-4",
+        "project": "skills-library",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20089,
+        "timestamp_micros": 1772668722750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30089,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Replay fixture privacy review",
+        "thread_id": "public-coordination-5",
+        "project": "skills-library",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -8192,55 +8295,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20086,
-        "timestamp_micros": 1772668720500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20090,
+        "timestamp_micros": 1772668723500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30086,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "edge-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20087,
-        "timestamp_micros": 1772668721250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20091,
+        "timestamp_micros": 1772668724250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30087,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 37,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 4.0,
+        "per_table": [
+          [
+            "messages",
+            8
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20088,
-        "timestamp_micros": 1772668722000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20092,
+        "timestamp_micros": 1772668725000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "skills-library"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 202,
+        "duration_ms": 86,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -8248,104 +8358,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20089,
-        "timestamp_micros": 1772668722750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "tests/replay/**"
-        ],
-        "exclusive": true,
-        "ttl_s": 7200,
-        "project": "skills-library"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20090,
-        "timestamp_micros": 1772668723500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30090,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "release-automation",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20091,
-        "timestamp_micros": 1772668724250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30091,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20092,
-        "timestamp_micros": 1772668725000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30092,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
-        "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20093,
         "timestamp_micros": 1772668725750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30093,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "scripts/verification/**"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": false,
+        "ttl_s": 7200,
+        "project": "browser-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20094,
         "timestamp_micros": 1772668726500000,
         "source": "mail",
@@ -8378,7 +8408,7 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -8451,27 +8481,85 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20100,
         "timestamp_micros": 1772668731000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30100,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "frankentui"
+        },
         "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20101,
+        "timestamp_micros": 1772668731750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 50,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 11.5,
+        "per_table": [
+          [
+            "messages",
+            6
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "frankentui",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20102,
+        "timestamp_micros": 1772668732500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 202,
+        "duration_ms": 69,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20103,
+        "timestamp_micros": 1772668733250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "frankensqlite",
+        "attempt_n": 2,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -8479,18 +8567,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20101,
-        "timestamp_micros": 1772668731750000,
+        "seq": 20104,
+        "timestamp_micros": 1772668734000000,
         "source": "mail",
         "redacted": true,
-        "id": 30101,
-        "from": "BrownGlacier",
+        "id": 30104,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
+        "subject": "Coordination thread follow-up",
+        "thread_id": "public-coordination-8",
+        "project": "frankensqlite",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20105,
+        "timestamp_micros": 1772668734750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30105,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Performance trace summary",
+        "thread_id": "public-coordination-9",
+        "project": "agent-tooling",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -8498,55 +8606,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20102,
-        "timestamp_micros": 1772668732500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20106,
+        "timestamp_micros": 1772668735500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30102,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "frankensqlite",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "agent-tooling"
+        },
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20103,
-        "timestamp_micros": 1772668733250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20107,
+        "timestamp_micros": 1772668736250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30103,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 128,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 9.0,
+        "per_table": [
+          [
+            "messages",
+            12
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20104,
-        "timestamp_micros": 1772668734000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20108,
+        "timestamp_micros": 1772668737000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "frankensqlite"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 200,
+        "duration_ms": 171,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -8554,104 +8669,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20105,
-        "timestamp_micros": 1772668734750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "docs/browser-dashboard.md"
-        ],
-        "exclusive": false,
-        "ttl_s": 7200,
-        "project": "agent-tooling"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20106,
-        "timestamp_micros": 1772668735500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30106,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "agent-tooling",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20107,
-        "timestamp_micros": 1772668736250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30107,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20108,
-        "timestamp_micros": 1772668737000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30108,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
-        "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20109,
         "timestamp_micros": 1772668737750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30109,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "components/terminal/**"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": true,
+        "ttl_s": 7200,
+        "project": "edge-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20110,
         "timestamp_micros": 1772668738500000,
         "source": "mail",
@@ -8684,7 +8719,7 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -8757,27 +8792,85 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20116,
         "timestamp_micros": 1772668743000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30116,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
         "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20117,
+        "timestamp_micros": 1772668743750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 24,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 16.5,
+        "per_table": [
+          [
+            "messages",
+            10
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "release-automation",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20118,
+        "timestamp_micros": 1772668744500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 200,
+        "duration_ms": 154,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20119,
+        "timestamp_micros": 1772668745250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "browser-runtime",
+        "attempt_n": 3,
+        "signal": 11,
+        "exhausted": true
       }
     },
     {
@@ -8785,18 +8878,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20117,
-        "timestamp_micros": 1772668743750000,
+        "seq": 20120,
+        "timestamp_micros": 1772668746000000,
         "source": "mail",
         "redacted": true,
-        "id": 30117,
-        "from": "BrownGlacier",
+        "id": 30120,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
+        "subject": "Dashboard parity review is ready",
+        "thread_id": "public-coordination-0",
+        "project": "mcp-agent-mail-rust",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20121,
+        "timestamp_micros": 1772668746750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30121,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Reservation handoff completed",
+        "thread_id": "public-coordination-1",
+        "project": "mcp-agent-mail-rust",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -8804,55 +8917,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20118,
-        "timestamp_micros": 1772668744500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20122,
+        "timestamp_micros": 1772668747500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30118,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "browser-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "mcp-agent-mail-rust"
+        },
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20119,
-        "timestamp_micros": 1772668745250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20123,
+        "timestamp_micros": 1772668748250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30119,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 102,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 14.0,
+        "per_table": [
+          [
+            "messages",
+            4
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20120,
-        "timestamp_micros": 1772668746000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20124,
+        "timestamp_micros": 1772668749000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "claude-code",
-        "model_name": "opus",
-        "project": "mcp-agent-mail-rust"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 200,
+        "duration_ms": 69,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -8860,17 +8980,17 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20121,
-        "timestamp_micros": 1772668746750000,
+        "seq": 20125,
+        "timestamp_micros": 1772668749750000,
         "source": "reservations",
         "redacted": true,
-        "agent": "BlueMeadow",
+        "agent": "CopperField",
         "paths": [
-          "crates/dashboard/**"
+          "crates/ftui-web/**"
         ],
         "exclusive": true,
         "ttl_s": 7200,
-        "project": "mcp-agent-mail-rust"
+        "project": "frankentui"
       }
     },
     {
@@ -8878,86 +8998,6 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20122,
-        "timestamp_micros": 1772668747500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30122,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "mcp-agent-mail-rust",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20123,
-        "timestamp_micros": 1772668748250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30123,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20124,
-        "timestamp_micros": 1772668749000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30124,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
-        "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20125,
-        "timestamp_micros": 1772668749750000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30125,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
-        ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
         "seq": 20126,
         "timestamp_micros": 1772668750500000,
         "source": "mail",
@@ -8990,7 +9030,7 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -9063,27 +9103,85 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20132,
         "timestamp_micros": 1772668755000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30132,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "edge-runtime"
+        },
         "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20133,
+        "timestamp_micros": 1772668755750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 115,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 4.0,
+        "per_table": [
+          [
+            "messages",
+            2
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "edge-runtime",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20134,
+        "timestamp_micros": 1772668756500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 200,
+        "duration_ms": 52,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20135,
+        "timestamp_micros": 1772668757250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "skills-library",
+        "attempt_n": 1,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -9091,18 +9189,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20133,
-        "timestamp_micros": 1772668755750000,
+        "seq": 20136,
+        "timestamp_micros": 1772668758000000,
         "source": "mail",
         "redacted": true,
-        "id": 30133,
-        "from": "BrownGlacier",
+        "id": 30136,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
+        "subject": "Shared renderer integration update",
+        "thread_id": "public-coordination-4",
+        "project": "skills-library",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20137,
+        "timestamp_micros": 1772668758750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30137,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Replay fixture privacy review",
+        "thread_id": "public-coordination-5",
+        "project": "skills-library",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -9110,55 +9228,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20134,
-        "timestamp_micros": 1772668756500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20138,
+        "timestamp_micros": 1772668759500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30134,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "edge-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20135,
-        "timestamp_micros": 1772668757250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20139,
+        "timestamp_micros": 1772668760250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30135,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 76,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 19.0,
+        "per_table": [
+          [
+            "messages",
+            8
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20136,
-        "timestamp_micros": 1772668758000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20140,
+        "timestamp_micros": 1772668761000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "skills-library"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 503,
+        "duration_ms": 154,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -9166,104 +9291,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20137,
-        "timestamp_micros": 1772668758750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "tests/replay/**"
-        ],
-        "exclusive": true,
-        "ttl_s": 7200,
-        "project": "skills-library"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20138,
-        "timestamp_micros": 1772668759500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30138,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "release-automation",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20139,
-        "timestamp_micros": 1772668760250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30139,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20140,
-        "timestamp_micros": 1772668761000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30140,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
-        "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20141,
         "timestamp_micros": 1772668761750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30141,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "scripts/verification/**"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": false,
+        "ttl_s": 7200,
+        "project": "browser-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20142,
         "timestamp_micros": 1772668762500000,
         "source": "mail",
@@ -9296,7 +9341,7 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -9369,27 +9414,85 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20148,
         "timestamp_micros": 1772668767000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30148,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "frankentui"
+        },
         "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20149,
+        "timestamp_micros": 1772668767750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 89,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 9.0,
+        "per_table": [
+          [
+            "messages",
+            6
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "frankentui",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20150,
+        "timestamp_micros": 1772668768500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 503,
+        "duration_ms": 137,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20151,
+        "timestamp_micros": 1772668769250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "frankensqlite",
+        "attempt_n": 2,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -9397,18 +9500,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20149,
-        "timestamp_micros": 1772668767750000,
+        "seq": 20152,
+        "timestamp_micros": 1772668770000000,
         "source": "mail",
         "redacted": true,
-        "id": 30149,
-        "from": "BrownGlacier",
+        "id": 30152,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
+        "subject": "Coordination thread follow-up",
+        "thread_id": "public-coordination-8",
+        "project": "frankensqlite",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20153,
+        "timestamp_micros": 1772668770750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30153,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Performance trace summary",
+        "thread_id": "public-coordination-9",
+        "project": "agent-tooling",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -9416,55 +9539,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20150,
-        "timestamp_micros": 1772668768500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20154,
+        "timestamp_micros": 1772668771500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30150,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "frankensqlite",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "agent-tooling"
+        },
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20151,
-        "timestamp_micros": 1772668769250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20155,
+        "timestamp_micros": 1772668772250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30151,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 50,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 6.5,
+        "per_table": [
+          [
+            "messages",
+            12
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "agent-tooling",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20152,
-        "timestamp_micros": 1772668770000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20156,
+        "timestamp_micros": 1772668773000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "frankensqlite"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 409,
+        "duration_ms": 52,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -9472,104 +9602,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20153,
-        "timestamp_micros": 1772668770750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "docs/browser-dashboard.md"
-        ],
-        "exclusive": false,
-        "ttl_s": 7200,
-        "project": "agent-tooling"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20154,
-        "timestamp_micros": 1772668771500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30154,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "agent-tooling",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20155,
-        "timestamp_micros": 1772668772250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30155,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20156,
-        "timestamp_micros": 1772668773000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30156,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
-        "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20157,
         "timestamp_micros": 1772668773750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30157,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "components/terminal/**"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": true,
+        "ttl_s": 7200,
+        "project": "edge-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20158,
         "timestamp_micros": 1772668774500000,
         "source": "mail",
@@ -9602,7 +9652,7 @@
         "subject": "Release validation passed",
         "thread_id": "public-coordination-3",
         "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -9675,27 +9725,85 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20164,
         "timestamp_micros": 1772668779000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30164,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
         "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20165,
+        "timestamp_micros": 1772668779750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 63,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 14.0,
+        "per_table": [
+          [
+            "messages",
+            10
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "release-automation",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20166,
+        "timestamp_micros": 1772668780500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 409,
+        "duration_ms": 35,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20167,
+        "timestamp_micros": 1772668781250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "browser-runtime",
+        "attempt_n": 3,
+        "signal": 11,
+        "exhausted": false
       }
     },
     {
@@ -9703,18 +9811,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20165,
-        "timestamp_micros": 1772668779750000,
+        "seq": 20168,
+        "timestamp_micros": 1772668782000000,
         "source": "mail",
         "redacted": true,
-        "id": 30165,
-        "from": "BrownGlacier",
+        "id": 30168,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
+        "subject": "Dashboard parity review is ready",
+        "thread_id": "public-coordination-0",
+        "project": "mcp-agent-mail-rust",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20169,
+        "timestamp_micros": 1772668782750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30169,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Reservation handoff completed",
+        "thread_id": "public-coordination-1",
+        "project": "mcp-agent-mail-rust",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -9722,55 +9850,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20166,
-        "timestamp_micros": 1772668780500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20170,
+        "timestamp_micros": 1772668783500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30166,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Cross-project dependency resolved",
-        "thread_id": "public-coordination-10",
-        "project": "browser-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "mcp-agent-mail-rust"
+        },
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20167,
-        "timestamp_micros": 1772668781250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20171,
+        "timestamp_micros": 1772668784250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30167,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 24,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 11.5,
+        "per_table": [
+          [
+            "messages",
+            4
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Fresh-eyes review findings",
-        "thread_id": "public-coordination-11",
-        "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "mcp-agent-mail-rust",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20168,
-        "timestamp_micros": 1772668782000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20172,
+        "timestamp_micros": 1772668785000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "claude-code",
-        "model_name": "opus",
-        "project": "mcp-agent-mail-rust"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 202,
+        "duration_ms": 137,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -9778,17 +9913,17 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20169,
-        "timestamp_micros": 1772668782750000,
+        "seq": 20173,
+        "timestamp_micros": 1772668785750000,
         "source": "reservations",
         "redacted": true,
-        "agent": "BlueMeadow",
+        "agent": "CopperField",
         "paths": [
-          "crates/dashboard/**"
+          "crates/ftui-web/**"
         ],
         "exclusive": true,
         "ttl_s": 7200,
-        "project": "mcp-agent-mail-rust"
+        "project": "frankentui"
       }
     },
     {
@@ -9796,86 +9931,6 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20170,
-        "timestamp_micros": 1772668783500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30170,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "mcp-agent-mail-rust",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20171,
-        "timestamp_micros": 1772668784250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30171,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "frankentui",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20172,
-        "timestamp_micros": 1772668785000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30172,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Shared renderer integration update",
-        "thread_id": "public-coordination-4",
-        "project": "frankentui",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20173,
-        "timestamp_micros": 1772668785750000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30173,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
-        ],
-        "subject": "Replay fixture privacy review",
-        "thread_id": "public-coordination-5",
-        "project": "frankentui",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
         "seq": 20174,
         "timestamp_micros": 1772668786500000,
         "source": "mail",
@@ -9908,7 +9963,7 @@
         "subject": "Mailbox migration checkpoint",
         "thread_id": "public-coordination-7",
         "project": "frankensqlite",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -9981,27 +10036,85 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "agent-tooling",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "tool_call_start",
         "seq": 20180,
         "timestamp_micros": 1772668791000000,
-        "source": "mail",
+        "source": "tooling",
         "redacted": true,
-        "id": 30180,
-        "from": "CoralDog",
-        "to": [
-          "JadePine"
-        ],
-        "subject": "Dashboard parity review is ready",
-        "thread_id": "public-coordination-0",
+        "tool_name": "search_messages",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "edge-runtime"
+        },
         "project": "edge-runtime",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "tool_call_end",
+        "seq": 20181,
+        "timestamp_micros": 1772668791750000,
+        "source": "tooling",
+        "redacted": true,
+        "tool_name": "search_messages",
+        "duration_ms": 37,
+        "result_preview": "synthetic public result",
+        "queries": 2,
+        "query_time_ms": 19.0,
+        "per_table": [
+          [
+            "messages",
+            2
+          ],
+          [
+            "agents",
+            1
+          ]
+        ],
+        "project": "edge-runtime",
+        "agent": "CoralDog"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "http_request",
+        "seq": 20182,
+        "timestamp_micros": 1772668792500000,
+        "source": "http",
+        "redacted": true,
+        "method": "GET",
+        "path": "/api/agents",
+        "status": 202,
+        "duration_ms": 120,
+        "client_ip": "synthetic-public-client"
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "git_segfault_retry",
+        "seq": 20183,
+        "timestamp_micros": 1772668793250000,
+        "source": "tooling",
+        "redacted": true,
+        "name": "git_status",
+        "repo_slug": "skills-library",
+        "attempt_n": 1,
+        "signal": 11,
+        "exhausted": true
       }
     },
     {
@@ -10009,18 +10122,38 @@
       "type": "publish_event",
       "event": {
         "kind": "message_received",
-        "seq": 20181,
-        "timestamp_micros": 1772668791750000,
+        "seq": 20184,
+        "timestamp_micros": 1772668794000000,
         "source": "mail",
         "redacted": true,
-        "id": 30181,
-        "from": "BrownGlacier",
+        "id": 30184,
+        "from": "SilverCove",
         "to": [
-          "SilverCove"
+          "GoldenReef"
         ],
-        "subject": "Reservation handoff completed",
-        "thread_id": "public-coordination-1",
-        "project": "edge-runtime",
+        "subject": "Shared renderer integration update",
+        "thread_id": "public-coordination-4",
+        "project": "skills-library",
+        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
+      }
+    },
+    {
+      "at_ms": 0,
+      "type": "publish_event",
+      "event": {
+        "kind": "message_sent",
+        "seq": 20185,
+        "timestamp_micros": 1772668794750000,
+        "source": "mail",
+        "redacted": true,
+        "id": 30185,
+        "from": "BlueMeadow",
+        "to": [
+          "VioletBrook"
+        ],
+        "subject": "Replay fixture privacy review",
+        "thread_id": "public-coordination-5",
+        "project": "skills-library",
         "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
       }
     },
@@ -10028,55 +10161,62 @@
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20182,
-        "timestamp_micros": 1772668792500000,
-        "source": "mail",
+        "kind": "tool_call_start",
+        "seq": 20186,
+        "timestamp_micros": 1772668795500000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30182,
-        "from": "WindyLynx",
-        "to": [
-          "BlueMeadow"
-        ],
-        "subject": "Browser frame hash verified",
-        "thread_id": "public-coordination-2",
-        "project": "edge-runtime",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
+        "tool_name": "file_reservation",
+        "params_json": {
+          "mode": "synthetic_public_replay",
+          "scope": "release-automation"
+        },
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
-        "seq": 20183,
-        "timestamp_micros": 1772668793250000,
-        "source": "mail",
+        "kind": "tool_call_end",
+        "seq": 20187,
+        "timestamp_micros": 1772668796250000,
+        "source": "tooling",
         "redacted": true,
-        "id": 30183,
-        "from": "JadePine",
-        "to": [
-          "IvoryPeak"
+        "tool_name": "file_reservation",
+        "duration_ms": 115,
+        "result_preview": "synthetic public result",
+        "queries": 4,
+        "query_time_ms": 16.5,
+        "per_table": [
+          [
+            "messages",
+            8
+          ],
+          [
+            "agents",
+            1
+          ]
         ],
-        "subject": "Release validation passed",
-        "thread_id": "public-coordination-3",
-        "project": "skills-library",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "project": "release-automation",
+        "agent": "IvoryPeak"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "agent_registered",
-        "seq": 20184,
-        "timestamp_micros": 1772668794000000,
-        "source": "lifecycle",
+        "kind": "http_request",
+        "seq": 20188,
+        "timestamp_micros": 1772668797000000,
+        "source": "http",
         "redacted": true,
-        "name": "SilverCove",
-        "program": "codex-cli",
-        "model_name": "gpt-5",
-        "project": "skills-library"
+        "method": "POST",
+        "path": "/api/mcp",
+        "status": 200,
+        "duration_ms": 35,
+        "client_ip": "synthetic-public-client"
       }
     },
     {
@@ -10084,104 +10224,24 @@
       "type": "publish_event",
       "event": {
         "kind": "reservation_granted",
-        "seq": 20185,
-        "timestamp_micros": 1772668794750000,
-        "source": "reservations",
-        "redacted": true,
-        "agent": "BlueMeadow",
-        "paths": [
-          "tests/replay/**"
-        ],
-        "exclusive": true,
-        "ttl_s": 7200,
-        "project": "skills-library"
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
-        "seq": 20186,
-        "timestamp_micros": 1772668795500000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30186,
-        "from": "IvoryPeak",
-        "to": [
-          "CopperField"
-        ],
-        "subject": "Responsive layout test results",
-        "thread_id": "public-coordination-6",
-        "project": "release-automation",
-        "body_md": "Release candidate is ready for verification.\n\nPlease compare the 220-column terminal buffer, then check Dashboard filters, screen tabs, wheel scrolling, and fullscreen restoration."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20187,
-        "timestamp_micros": 1772668796250000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30187,
-        "from": "GoldenReef",
-        "to": [
-          "TealFalcon"
-        ],
-        "subject": "Mailbox migration checkpoint",
-        "thread_id": "public-coordination-7",
-        "project": "release-automation",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_sent",
-        "seq": 20188,
-        "timestamp_micros": 1772668797000000,
-        "source": "mail",
-        "redacted": true,
-        "id": 30188,
-        "from": "VioletBrook",
-        "to": [
-          "CrimsonLake"
-        ],
-        "subject": "Coordination thread follow-up",
-        "thread_id": "public-coordination-8",
-        "project": "release-automation",
-        "body_md": "Parity review complete.\n\nThe browser frame now uses the production tab chrome and DashboardScreen. Mouse hit regions are derived from the rendered layout, so resizing cannot desynchronize clicks."
-      }
-    },
-    {
-      "at_ms": 0,
-      "type": "publish_event",
-      "event": {
-        "kind": "message_received",
         "seq": 20189,
         "timestamp_micros": 1772668797750000,
-        "source": "mail",
+        "source": "reservations",
         "redacted": true,
-        "id": 30189,
-        "from": "CopperField",
-        "to": [
-          "AmberDeer"
+        "agent": "CopperField",
+        "paths": [
+          "scripts/verification/**"
         ],
-        "subject": "Performance trace summary",
-        "thread_id": "public-coordination-9",
-        "project": "browser-runtime",
-        "body_md": "Fresh-eyes pass found the input queue waiting on the replay clock.\n\nPointer events now wake the runner on the next animation frame while the deterministic replay remains throttled."
+        "exclusive": false,
+        "ttl_s": 7200,
+        "project": "browser-runtime"
       }
     },
     {
       "at_ms": 0,
       "type": "publish_event",
       "event": {
-        "kind": "message_sent",
+        "kind": "message_received",
         "seq": 20190,
         "timestamp_micros": 1772668798500000,
         "source": "mail",
@@ -10214,7 +10274,7 @@
         "subject": "Fresh-eyes review findings",
         "thread_id": "public-coordination-11",
         "project": "browser-runtime",
-        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: aggregate counts come from the snapshot exporter while all names, paths, messages, and event details are synthetic."
+        "body_md": "Reservation handoff confirmed.\n\nThe public replay remains read-only: the aggregate counter baseline comes from the snapshot exporter and synthetic events may evolve it, while all names, paths, messages, and event details are synthetic."
       }
     },
     {
@@ -10247,12 +10307,12 @@
       "at_ms": 2000,
       "type": "merge_db_stats",
       "snapshot": {
-        "projects": 45,
-        "agents": 1557,
-        "messages": 8157,
-        "file_reservations": 38,
-        "contact_links": 537,
-        "ack_pending": 1618,
+        "projects": 156,
+        "agents": 979,
+        "messages": 44826,
+        "file_reservations": 187,
+        "contact_links": 824,
+        "ack_pending": 315,
         "agents_list": [],
         "projects_list": [],
         "contacts_list": [],
@@ -10365,12 +10425,12 @@
       "at_ms": 6000,
       "type": "merge_db_stats",
       "snapshot": {
-        "projects": 45,
-        "agents": 1557,
-        "messages": 8157,
-        "file_reservations": 38,
-        "contact_links": 537,
-        "ack_pending": 1617,
+        "projects": 156,
+        "agents": 979,
+        "messages": 44826,
+        "file_reservations": 187,
+        "contact_links": 824,
+        "ack_pending": 314,
         "agents_list": [],
         "projects_list": [],
         "contacts_list": [],
@@ -10505,12 +10565,12 @@
       "at_ms": 10000,
       "type": "merge_db_stats",
       "snapshot": {
-        "projects": 45,
-        "agents": 1557,
-        "messages": 8157,
-        "file_reservations": 37,
-        "contact_links": 537,
-        "ack_pending": 1617,
+        "projects": 156,
+        "agents": 979,
+        "messages": 44826,
+        "file_reservations": 186,
+        "contact_links": 824,
+        "ack_pending": 314,
         "agents_list": [],
         "projects_list": [],
         "contacts_list": [],
@@ -10629,12 +10689,12 @@
         "source": "lifecycle",
         "redacted": true,
         "db_stats": {
-          "projects": 45,
-          "agents": 1557,
-          "messages": 8157,
-          "file_reservations": 37,
-          "contact_links": 537,
-          "ack_pending": 1617,
+          "projects": 156,
+          "agents": 979,
+          "messages": 44826,
+          "file_reservations": 186,
+          "contact_links": 824,
+          "ack_pending": 314,
           "agents_list": [],
           "projects_list": [],
           "contacts_list": [],

@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // The showcase and architecture pages became chapters of the home page.
+  async redirects() {
+    return [
+      { source: "/showcase", destination: "/#coordination", permanent: true },
+      { source: "/architecture", destination: "/#durability", permanent: true },
+    ];
+  },
   async headers() {
     const scriptSrc =
       process.env.NODE_ENV === "development"

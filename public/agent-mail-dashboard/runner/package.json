@@ -5,7 +5,7 @@
     "Jeff Emanuel"
   ],
   "description": "Portable real Agent Mail dashboard runner for browser WASM",
-  "version": "0.3.24",
+  "version": "0.3.25",
   "license": "SEE LICENSE IN ../../LICENSE",
   "repository": {
     "type": "git",

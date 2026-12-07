@@ -44,6 +44,18 @@ const MAX_DEVICE_PIXEL_RATIO = 2;
 const MAX_BACKING_PIXELS = 8_500_000;
 const MAX_LOGICAL_VIEWPORT_WIDTH = 2_560;
 const MAX_LOGICAL_VIEWPORT_HEIGHT = 1_440;
+/** The terminal's cell width at zoom 1 (`init`'s cellWidth). */
+const TERMINAL_CELL_WIDTH_PX = 8;
+/** Columns at which the dashboard's KPI strip shows values as well as labels. */
+const KPI_FULL_COLUMNS = 180;
+/**
+ * The columns a fitted box aims for: above KPI_FULL_COLUMNS because the renderer rounds the cell to
+ * whole device pixels, which can give back a few columns (a 7.5 px cell drawn at 8 px).
+ */
+const KPI_TARGET_COLUMNS = 190;
+/** The fit's bounds: never smaller than 0.75 of native (boxes from 1,140 px), never above 0.93. */
+const KPI_FIT_MIN_SCALE = 0.75;
+const KPI_FIT_MAX_SCALE = 0.93;
 const REPLAY_HOST_CADENCE_MS = 100;
 const RAF_WAKE_AHEAD_MS = 16;
 const SCREEN_READER_MIRROR_THROTTLE_MS = 1_000;
@@ -151,7 +163,17 @@ export function dashboardEffectiveZoom(
     width / MAX_LOGICAL_VIEWPORT_WIDTH,
     height / MAX_LOGICAL_VIEWPORT_HEIGHT,
   );
-  return normalizedZoom * largeViewportScale;
+  // At the default zoom, a box a little narrower than the dashboard's full KPI strip (180 columns)
+  // draws the strip with labels but no values. Shrink the cells just enough to clear it, when that
+  // costs no more than KPI_FIT_MIN_SCALE; narrower boxes keep native density and the dashboard's
+  // compact layout. A zoom the reader chose is left exactly as chosen.
+  const nativeColumns = width / (TERMINAL_CELL_WIDTH_PX * largeViewportScale);
+  const kpiFitScale =
+    normalizedZoom === DEFAULT_TERMINAL_ZOOM && nativeColumns < KPI_FULL_COLUMNS
+      && nativeColumns >= KPI_TARGET_COLUMNS * KPI_FIT_MIN_SCALE
+      ? Math.min(nativeColumns / KPI_TARGET_COLUMNS, KPI_FIT_MAX_SCALE)
+      : 1;
+  return normalizedZoom * largeViewportScale * kpiFitScale;
 }
 
 function releaseRunner(runner: DashboardRunnerInstance | null): void {

@@ -1,238 +1,244 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Copy, Check, ArrowRight, BookOpen, Shield, Blocks, Sparkles, Target } from "lucide-react";
-import { useState, useCallback, useRef, useEffect } from "react";
-import SectionShell from "@/components/section-shell";
-import RustCodeBlock from "@/components/rust-code-block";
-import RobotMascot from "@/components/robot-mascot";
-import GlitchText from "@/components/glitch-text";
-import { SyncContainer } from "@/components/sync-elements";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import { ArrowRight, Gauge, LifeBuoy, RotateCcw, Stethoscope } from "lucide-react";
+import { Section } from "@/components/home/parts";
+import InstallFigure from "@/components/figures/install";
+import QuickStart from "@/components/figures/quick-start";
+import Clients from "@/components/figures/clients";
+import CopyButton from "@/components/home/copy-button";
+import { JsonLd } from "@/components/json-ld";
 import {
-  gettingStartedInstallCommand,
-  gettingStartedQuickstartExample,
-  gettingStartedMcpConfigSnippet,
-  gettingStartedFaq,
-  gettingStartedPillars,
-  useCases,
+  chapters,
   getFaqPageJsonLd,
   getHowToJsonLd,
+  gettingStartedFaq,
+  gettingStartedMcpConfigSnippet,
 } from "@/lib/content";
-import { JsonLd } from "@/components/json-ld";
+import { facts } from "@/lib/facts";
+
+const title = "Get started";
+const description =
+  "Install the signed am binary on Linux, macOS or Windows, start the server and console, connect Claude Code, Codex, Gemini and eight more coding agents, and run a first coordinated session.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/getting-started" },
+  openGraph: { title: `${title} · MCP Agent Mail`, description, url: "/getting-started" },
+  twitter: { title: `${title} · MCP Agent Mail`, description },
+};
+
+const codexConfig = `[mcp_servers.mcp_agent_mail]
+url = "http://127.0.0.1:8765/mcp/"
+# With HTTP bearer auth enabled:
+# http_headers = { Authorization = "Bearer <HTTP_BEARER_TOKEN>" }`;
 
 export default function GettingStartedPage() {
-  const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  const handleCopy = useCallback(async () => {
-    const text = gettingStartedInstallCommand;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-    setCopied(true);
-    if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    timeoutRef.current = window.setTimeout(() => setCopied(false), 2000);
-  }, []);
-
+  const c = facts.counts;
+  const care = [
+    {
+      icon: Stethoscope,
+      title: "am doctor check",
+      body: `Diagnoses ${c.failureModes} known failure modes across the database, the Git archive, the server process, client configs and the guard.`,
+    },
+    {
+      icon: LifeBuoy,
+      title: "am doctor fix",
+      body: `Repairs ${c.autoFixable} of them by itself. Run it with --dry-run first to see every change it would make.`,
+    },
+    {
+      icon: RotateCcw,
+      title: "am doctor undo",
+      body: "Every fix backs up what it touches, byte for byte, so any run can be put back exactly.",
+    },
+    {
+      icon: Gauge,
+      title: "am robot health",
+      body: "One compact report on the server, its locks, its queues and the host, with the next command to run.",
+    },
+  ];
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" tabIndex={-1} style={{ "--chapter": "var(--k-rose)" } as CSSProperties}>
       <JsonLd data={getFaqPageJsonLd(gettingStartedFaq)} />
       <JsonLd data={getHowToJsonLd()} />
-      {/* Cinematic Header */}
-      <section
-        id="getting-started-hero"
-        data-scaffold-slot="hero"
-        className="relative pt-32 pb-20 overflow-hidden"
-      >
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px]" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-28">
-              <RobotMascot />
-            </div>
-          </div>
-
-          <GlitchText trigger="hover" intensity="medium">
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-6">
-              Get Started
-            </h1>
-          </GlitchText>
-          <p className="text-xl text-slate-400 font-medium max-w-2xl mx-auto">
-            Install MCP Agent Mail, start the server, and launch your first reservation-aware multi-agent workflow.
+      <header className="page-head">
+        <div className="wrap">
+          <p className="kick">
+            <span className="num">v{facts.version}</span>
+            <i aria-hidden="true" />
+            Get started
+          </p>
+          <h1 className="d2">
+            From zero to <em className="g">a coordinated swarm.</em>
+          </h1>
+          <p className="lede">
+            Install one signed binary, start it, and point your coding agents at it. A first session takes a few
+            minutes, and <b>am setup</b> does the configuration for you.
           </p>
         </div>
-      </section>
+      </header>
 
-      {/* Installation */}
-      <SectionShell
-        id="install"
-        icon="rocket"
-        eyebrow="Step 1"
-        title="Install"
-        kicker="Install the binary with the recommended one-liner."
+      <Section
+        split
+        eyebrow="1 · Install"
+        title={
+          <>
+            One line, <em className="g">verified.</em>
+          </>
+        }
+        kicker="The installer downloads the release for your platform, checks its SHA-256 sums against the minisign signature, installs am, and configures the coding agents it finds."
       >
-        <SyncContainer className="p-6 md:p-8">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 font-mono text-lg">
-              <span className="text-blue-500 font-bold select-none">$</span>
-              <code className="text-white font-bold">{gettingStartedInstallCommand}</code>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-slate-400 hover:bg-white/10 hover:text-white transition-all"
-            >
-              {copied ? <Check className="h-4 w-4 text-blue-400" /> : <Copy className="h-4 w-4" />}
-              {copied ? "Copied" : "Copy"}
-            </button>
+        <InstallFigure />
+      </Section>
+
+      <Section
+        split
+        eyebrow="2 · Run it"
+        title={
+          <>
+            Start the server <em className="g">and the console.</em>
+          </>
+        }
+        kicker="Bare am starts the MCP server on 127.0.0.1:8765 and opens the console in your terminal. If a server is already running, it offers to attach instead."
+        points={[
+          <>
+            <b>Agents connect</b> to <code className="c">http://127.0.0.1:8765/mcp/</code> over Streamable HTTP.
+          </>,
+          <>
+            <b>People browse</b> the mail at <code className="c">http://127.0.0.1:8765/mail</code> and can write
+            to agents as the Human Overseer.
+          </>,
+          <>
+            <b>Keep it running</b> with <code className="c">am service install</code>: a systemd or launchd service
+            that starts with your session.
+          </>,
+        ]}
+      >
+        <div className="well">
+          <div className="well-head">
+            <span>terminal</span>
+            <CopyButton text="am" />
           </div>
-        </SyncContainer>
-      </SectionShell>
-
-      {/* Quick Example */}
-      <SectionShell
-        id="example"
-        icon="terminal"
-        eyebrow="Step 2"
-        title="Run Your First Coordination Flow"
-        kicker="Start `am`, register an agent, reserve files, and coordinate through threaded messages."
-      >
-        <SyncContainer withPulse={true} accentColor="#3B82F6" className="p-1 md:p-2 bg-black/40">
-          <RustCodeBlock code={gettingStartedQuickstartExample} title="quickstart.md" />
-        </SyncContainer>
-      </SectionShell>
-
-      <SectionShell
-        id="config"
-        icon="cpu"
-        eyebrow="Step 3"
-        title="Configure MCP Client"
-        kicker="Add the MCP server entry once; then your agent CLI can call Agent Mail tools directly."
-      >
-        <SyncContainer withPulse={true} accentColor="#3B82F6" className="p-1 md:p-2 bg-black/40">
-          <RustCodeBlock code={gettingStartedMcpConfigSnippet} title=".mcp.json / .codex/config.json" />
-        </SyncContainer>
-      </SectionShell>
-
-      {/* Three Pillars */}
-      <SectionShell
-        id="pillars"
-        icon="shield"
-        eyebrow="Core Patterns"
-        title="Three Pillars"
-        kicker="The foundations of safe multi-agent execution at scale."
-      >
-        <div className="grid gap-6 md:grid-cols-3">
-          {gettingStartedPillars.map((pillar) => {
-            const Icon = pillar.icon === "blocks" ? Blocks : pillar.icon === "shield" ? Shield : Sparkles;
-            return (
-            <motion.div
-              key={pillar.title}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-white/5 bg-white/[0.02] p-8 hover:border-blue-500/20 transition-all"
-            >
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-xl mb-6"
-                style={{ backgroundColor: `${pillar.color}15`, color: pillar.color }}
-              >
-                <Icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-xl font-black text-white mb-3">{pillar.title}</h3>
-              <p className="text-slate-400 leading-relaxed">{pillar.description}</p>
-            </motion.div>
-          );
-          })}
+          <pre>
+            <span className="p">$ </span>
+            <span className="k">am</span>
+            {"\n"}
+            <span className="m">Agent Mail v{facts.version} · MCP on http://127.0.0.1:8765/mcp/ · web UI on /mail</span>
+            {"\n"}
+            <span className="m">Opening the console… press ? for help, 1–9 to switch screens, q to quit.</span>
+          </pre>
         </div>
-      </SectionShell>
+      </Section>
 
-      {/* Real-World Use Cases */}
-      <SectionShell
-        id="use-cases"
-        icon="sparkles"
-        eyebrow="Real-World Workflows"
-        title="Use Cases"
-        kicker="Concrete scenarios where Agent Mail coordination makes the difference between chaos and velocity."
+      <Section
+        eyebrow="3 · Connect your agents"
+        title={
+          <>
+            {c.clients} coding agents, <em className="g">one command.</em>
+          </>
+        }
+        kicker="am setup run writes each agent's MCP configuration; am setup status lists anything that has drifted. To wire one up by hand, these are the entries it writes."
       >
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {useCases.map((uc) => (
-            <div
-              key={uc.id}
-              className="group rounded-2xl border border-white/5 bg-white/[0.02] p-6 hover:border-blue-500/20 transition-colors"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
-                  <Target className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-black text-white">{uc.title}</h3>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed mb-4">{uc.description}</p>
-              <div className="flex items-center gap-2 text-xs font-bold text-blue-400">
-                <ArrowRight className="h-3 w-3" />
-                {uc.outcome}
-              </div>
+        <Clients />
+        <div className="cards" style={{ marginTop: "1.6rem" }}>
+          <div className="well">
+            <div className="well-head">
+              <span>Claude Code · .mcp.json</span>
+              <CopyButton text={gettingStartedMcpConfigSnippet} />
             </div>
-          ))}
+            <pre>{gettingStartedMcpConfigSnippet}</pre>
+          </div>
+          <div className="well">
+            <div className="well-head">
+              <span>Codex CLI · ~/.codex/config.toml</span>
+              <CopyButton text={codexConfig} />
+            </div>
+            <pre>{codexConfig}</pre>
+          </div>
         </div>
-      </SectionShell>
+      </Section>
 
-      {/* FAQ */}
-      <SectionShell
-        id="faq"
-        icon="fileText"
-        eyebrow="FAQ"
-        title="Common Questions"
-        kicker="Answers to common setup and operations questions for MCP Agent Mail."
+      <Section
+        split
+        eyebrow="4 · First session"
+        title={
+          <>
+            What your agents <em className="g">will call.</em>
+          </>
+        }
+        kicker="You don't type these; your agents do, once Agent Mail is in their MCP config. Add the ready-made AGENTS.md blurb to a project with am docs insert-blurbs and they'll know how."
       >
-        <div className="space-y-4">
-          {gettingStartedFaq.map((item) => (
-            <details key={item.question} className="group rounded-2xl border border-white/5 bg-white/[0.02] overflow-hidden">
-              <summary className="flex items-center justify-between px-8 py-6 cursor-pointer text-white font-bold hover:text-blue-400 transition-colors">
-                {item.question}
-                <ArrowRight className="h-4 w-4 text-slate-600 group-open:rotate-90 transition-transform" />
-              </summary>
-              <div className="px-8 pb-6 text-slate-400 leading-relaxed">
-                {item.answer}
+        <QuickStart />
+      </Section>
+
+      <Section
+        eyebrow="If something looks off"
+        title={
+          <>
+            A doctor <em className="g">on call.</em>
+          </>
+        }
+      >
+        <ul className="cards">
+          {care.map((r) => (
+            <li key={r.title} className="card reveal">
+              <span className="glyph" aria-hidden="true">
+                <r.icon />
+              </span>
+              <h3>
+                <code>{r.title}</code>
+              </h3>
+              <p>{r.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        eyebrow="Questions"
+        title={
+          <>
+            Before you <em className="g">ask.</em>
+          </>
+        }
+      >
+        <div style={{ maxWidth: "52rem" }}>
+          {gettingStartedFaq.map((q) => (
+            <details key={q.question} className="deep">
+              <summary>{q.question}</summary>
+              <div className="deep-body">
+                <p>{q.answer}</p>
               </div>
             </details>
           ))}
         </div>
-      </SectionShell>
+      </Section>
 
-      {/* Navigation */}
-      <section
-        id="getting-started-next-steps"
-        data-scaffold-slot="next-steps"
-        className="mx-auto max-w-7xl px-6 py-20 flex flex-col sm:flex-row gap-4 justify-center"
+      <Section
+        eyebrow="Next"
+        title={
+          <>
+            See how it <em className="g">works.</em>
+          </>
+        }
       >
-        <Link href="/architecture" className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-bold text-slate-300 hover:border-blue-500/30 hover:text-white transition-all">
-          <BookOpen className="h-4 w-4" />
-          Read the System Architecture
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-        <Link href="/showcase" className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-bold text-slate-300 hover:border-blue-500/30 hover:text-white transition-all">
-          Explore Interactive Demos
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-      </section>
+        <ul className="cards">
+          {chapters.slice(0, 7).map((ch) => (
+            <li key={ch.id} className="card reveal" style={{ "--chapter": ch.colour } as CSSProperties}>
+              <a href={`/${ch.id}`} style={{ display: "block" }}>
+                <p className="micro" style={{ color: "var(--chapter)" }}>
+                  {ch.label}
+                </p>
+                <h3 style={{ marginTop: "0.5rem" }}>{ch.title}</h3>
+                <p className="more" style={{ marginTop: "0.6rem" }}>
+                  Read the chapter
+                  <ArrowRight aria-hidden="true" />
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </main>
   );
 }

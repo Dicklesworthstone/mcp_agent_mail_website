@@ -1,0 +1,591 @@
+/* ATC watches five agents: rhythm lanes scrolling past a fixed "now", and the priced decision. */
+
+.root {
+  container-type: inline-size;
+  --row: 2.45rem;
+  --who: 8.4rem;
+  --stat: 5.6rem;
+  --now: 75%;
+  --rose: var(--refuse);
+}
+
+/* ---- Toolbar ---- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+}
+.modeSeg button {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.play {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.78rem;
+  background: rgb(255 255 255 / 0.03);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--soft);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.btn:hover {
+  color: #fff;
+  border-color: var(--line-3);
+}
+.btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.clock {
+  min-width: 6.6rem;
+  padding-left: 0.4rem;
+  font: 500 0.8rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+.clock b {
+  color: var(--soft);
+  font-weight: 500;
+}
+.modeNote {
+  min-height: 2.6em;
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.modeNote b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+
+/* ---- Lanes ---- */
+.lanes {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--who) minmax(0, 1fr) var(--stat);
+  grid-template-rows: repeat(5, var(--row)) auto;
+  column-gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.2;
+}
+.who b {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: #fff;
+  white-space: nowrap;
+}
+.who b::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--a) 70%, transparent);
+}
+.who span {
+  padding-left: 0.95rem;
+  font: 400 0.7rem/1.3 var(--mono);
+  color: var(--faint);
+  white-space: nowrap;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  font: 500 0.78rem/1.25 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.stat small {
+  font-size: 0.68rem;
+  color: var(--faint);
+}
+.stat.over > span {
+  color: var(--rose);
+}
+.stat.dead > span {
+  color: var(--faint);
+}
+
+.tracks {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  border-radius: 0.6rem;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.018) 0 var(--row),
+      transparent var(--row) calc(2 * var(--row))
+    ),
+    rgb(0 0 0 / 0.25);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+/* The future, right of "now": a slightly lighter field. */
+.tracks::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--now);
+  background: rgb(255 255 255 / 0.025);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.past {
+  clip-path: inset(0 calc(100% - var(--now)) 0 0);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+}
+.move {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.pulse {
+  position: absolute;
+  width: 2px;
+  height: 1rem;
+  margin: -0.5rem 0 0 -1px;
+  border-radius: 1px;
+  background: var(--a);
+  opacity: 0.85;
+}
+.pulse.latest {
+  opacity: 1;
+  box-shadow: 0 0 9px var(--a);
+}
+.quiet,
+.over {
+  position: absolute;
+  height: 0.95rem;
+  margin-top: -0.475rem;
+}
+.quiet {
+  background: color-mix(in srgb, var(--a) 13%, transparent);
+  border-radius: 1px 0 0 1px;
+}
+.over {
+  width: 400%;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--rose) 50%, transparent) 0 2px,
+    color-mix(in srgb, var(--rose) 12%, transparent) 2px 6px
+  );
+}
+.expect,
+.limit {
+  position: absolute;
+  height: 1.5rem;
+  margin-top: -0.75rem;
+}
+.expect {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--a) 70%, transparent);
+}
+.limit {
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--a) 75%, transparent);
+}
+.limit em {
+  position: absolute;
+  top: -0.05rem;
+  left: 0.25rem;
+  font: 500 0.625rem/1 var(--mono);
+  font-style: normal;
+  color: color-mix(in srgb, var(--a) 80%, #fff);
+  white-space: nowrap;
+}
+.mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: -0.525rem 0 0 -0.525rem;
+  border-radius: 0.3rem;
+  background: var(--chapter);
+  color: #1a1203;
+}
+.mark svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.mark.held {
+  background: #0b0f17;
+  color: var(--chapter);
+  box-shadow: inset 0 0 0 1px var(--chapter);
+  outline: 1px dashed color-mix(in srgb, var(--chapter) 60%, transparent);
+  outline-offset: 1px;
+}
+.review {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: 0.55rem 0 0 -2.5px;
+  transform: rotate(45deg);
+  background: color-mix(in srgb, var(--chapter) 75%, transparent);
+}
+.nowLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--now);
+  width: 1px;
+  background: color-mix(in srgb, var(--chapter) 70%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--chapter) 60%, transparent);
+}
+.axis {
+  position: relative;
+  grid-column: 2;
+  grid-row: 6;
+  height: 1.5rem;
+  font: 400 0.68rem/1 var(--mono);
+  color: var(--faint);
+}
+.axis span {
+  position: absolute;
+  top: 0.45rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.axis span.nowTick {
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+
+/* ---- Decision card and ledger ---- */
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.3);
+  padding: 0.95rem 1rem 1rem;
+}
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+}
+.panelHead h4 {
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.state {
+  font: 500 0.7rem/1 var(--mono);
+  padding: 0.28rem 0.5rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--line-2);
+  color: var(--soft);
+}
+.state[data-s="Flaky"] {
+  border-color: color-mix(in srgb, var(--chapter) 45%, transparent);
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.state[data-s="Dead"] {
+  border-color: color-mix(in srgb, var(--rose) 45%, transparent);
+  color: #ffb3bf;
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.facts dt {
+  color: var(--faint);
+}
+.facts dd {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.facts dd b {
+  font-weight: 500;
+  color: #fff;
+}
+.sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  font: 500 0.66rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.sub span:last-child {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.post {
+  position: relative;
+  height: 0.7rem;
+  margin-top: 0.45rem;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.05);
+}
+.post i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.pAlive {
+  background: var(--ok);
+}
+.pFlaky {
+  background: var(--chapter);
+}
+.pDead {
+  background: var(--rose);
+}
+.postKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.4rem;
+  font: 400 0.72rem/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.postKey span::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--k);
+}
+.losses {
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 0.45rem;
+}
+.loss {
+  display: grid;
+  grid-template-columns: 9.6rem minmax(0, 1fr) 3.1rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.55rem;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.loss.best {
+  background: color-mix(in srgb, var(--chapter) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 38%, transparent);
+}
+.loss b {
+  display: block;
+  font: 500 0.74rem/1.2 var(--mono);
+  color: var(--soft);
+}
+.loss.best b {
+  color: #fff;
+}
+.loss small {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--faint);
+}
+.lossTrack {
+  height: 0.45rem;
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.05);
+  overflow: hidden;
+}
+.lossTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--soft) 45%, transparent);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.loss.best .lossTrack i {
+  background: var(--chapter);
+}
+.lossVal {
+  font: 500 0.78rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--soft);
+}
+.loss.best .lossVal {
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ledger {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 19.5rem;
+  margin-top: 0.75rem;
+  align-content: start;
+}
+.entry {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 0.015);
+}
+.entry.fresh {
+  border-color: color-mix(in srgb, var(--chapter) 35%, transparent);
+}
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+  font: 500 0.74rem/1.3 var(--mono);
+  color: var(--soft);
+}
+.entryHead b {
+  font-weight: 500;
+  color: #fff;
+}
+.entry pre {
+  margin-top: 0.45rem;
+  font: 400 0.7rem/1.55 var(--mono);
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: 500 0.68rem/1.2 var(--mono);
+  color: var(--muted);
+}
+.status::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  border: 1px dashed var(--faint);
+}
+.status[data-k="executed"] {
+  color: color-mix(in srgb, var(--chapter) 75%, #fff);
+}
+.status[data-k="executed"]::before {
+  border: 0;
+  background: var(--chapter);
+  box-shadow: 0 0 6px var(--chapter);
+}
+.status[data-k="suppressed"]::before {
+  border-color: color-mix(in srgb, var(--chapter) 70%, transparent);
+}
+.empty {
+  padding: 0.8rem 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+@container (max-width: 760px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .ledger {
+    min-height: 0;
+  }
+}
+@container (max-width: 520px) {
+  .root {
+    --who: 5.6rem;
+    --stat: 3.4rem;
+    --row: 2.6rem;
+  }
+  .lanes {
+    column-gap: 0.55rem;
+  }
+  .who span,
+  .stat small {
+    display: none;
+  }
+  .who b {
+    font-size: 0.8rem;
+  }
+  .limit em {
+    display: none;
+  }
+  .loss {
+    grid-template-columns: 8.4rem minmax(0, 1fr) 2.8rem;
+  }
+  .clock {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post i,
+  .lossTrack i,
+  .loss {
+    transition: none;
+  }
+}

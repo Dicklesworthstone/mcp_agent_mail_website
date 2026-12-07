@@ -1,20 +1,51 @@
-import { Cpu } from "lucide-react";
-import Link from "next/link";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { chapters } from "@/lib/content";
 
+export const metadata: Metadata = {
+  title: "Not found",
+  robots: { index: false, follow: true },
+};
+
+/** A 404 that still points somewhere useful: home, and each chapter. */
 export default function NotFound() {
   return (
-    <main className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/5">
-        <Cpu className="h-8 w-8 text-blue-400" />
-      </div>
-      <h1 className="text-gradient-sync text-8xl font-black tracking-tighter">404</h1>
-      <p className="text-lg text-slate-400 font-medium">Path not found. The requested route does not exist in the site map.</p>
-      <Link
-        href="/"
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-bold text-white transition-all hover:bg-blue-400 active:scale-95"
-      >
-        Return Home
-      </Link>
+    <main id="main-content" tabIndex={-1} style={{ "--chapter": "var(--k-amber)" } as CSSProperties}>
+      <header className="page-head" style={{ minHeight: "70svh" }}>
+        <div className="wrap">
+          <p className="kick">
+            <span className="num">404</span>
+            <i aria-hidden="true" />
+            Undeliverable
+          </p>
+          <h1 className="d2">
+            No mailbox <em className="g">at this address.</em>
+          </h1>
+          <p className="lede">
+            The page you asked for isn&apos;t here. The whole tour starts on the home page, or jump straight to a
+            chapter.
+          </p>
+          <div className="cta">
+            <a className="btn go" href="/">
+              Back to the home page
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+          <ul className="cards" style={{ marginTop: "2.4rem" }}>
+            {chapters.map((c) => (
+              <li key={c.id} style={{ "--chapter": c.colour } as CSSProperties}>
+                <a className="card" href={`/${c.id}`} style={{ display: "block" }}>
+                  <p className="micro" style={{ color: "var(--chapter)" }}>
+                    {c.label}
+                  </p>
+                  <h3 style={{ marginTop: "0.5rem" }}>{c.title}</h3>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </header>
     </main>
   );
 }

@@ -1,0 +1,425 @@
+/* Ten months of Agent Mail in Rust: aligned panels on one time axis, then the milestones. */
+
+.root {
+  container-type: inline-size;
+}
+.chart {
+  --ylab: 2.9rem;
+  --end: 6.4rem;
+  --t: 1.6rem;
+  --g: 0.6rem;
+  --hA: 150px;
+  --hB: 96px;
+  --hC: 56px;
+  --hD: 50px;
+  --axis: 1.5rem;
+  --strip: 1.9rem;
+  /* From a milestone mark up to the top of the first panel's plot. */
+  --guide: calc(var(--hA) + var(--hB) + var(--hC) + var(--hD) + 4 * var(--t) + 4 * var(--g) + var(--axis));
+}
+
+/* ---- One panel: a title row, then y labels | plot | the latest value ---- */
+.panel {
+  --c: var(--chapter);
+  display: grid;
+  grid-template-columns: var(--ylab) minmax(0, 1fr) var(--end);
+  grid-template-rows: var(--t) var(--h);
+  margin-bottom: var(--g);
+}
+.panel[data-tone="b"] {
+  --c: var(--k-amber);
+}
+.hA {
+  --h: var(--hA);
+}
+.hB {
+  --h: var(--hB);
+}
+.hC {
+  --h: var(--hC);
+}
+.hD {
+  --h: var(--hD);
+}
+.ptitle {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 0.35rem;
+  font: 600 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--c) 70%, #fff);
+}
+.ptitle code {
+  font-size: 1em;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+.ylab {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+}
+.ylab span {
+  position: absolute;
+  right: 0.6rem;
+  top: calc(var(--y) * 1%);
+  transform: translateY(-50%);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--faint);
+}
+.plot {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grid,
+.hgrid {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.hgrid:first-child {
+  stroke: var(--line-2);
+}
+.stopTop {
+  stop-color: var(--c);
+  stop-opacity: 0.34;
+}
+.stopBottom {
+  stop-color: var(--c);
+  stop-opacity: 0.02;
+}
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.dot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+  background: #0a0f18;
+  transform: translate(-50%, -50%);
+}
+.end {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: start;
+  display: grid;
+  padding-left: 0.8rem;
+  margin-top: calc(var(--h) * var(--y) / 100);
+  transform: translateY(-50%);
+  line-height: 1.1;
+}
+.end b {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--c);
+}
+.end span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---- Tools: a step line with its values ---- */
+.step {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.stepLabel,
+.tagLabel {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  font-size: 0.68rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--soft);
+}
+.stepLabel {
+  transform: translate(0.2rem, calc(-100% - 0.3rem));
+}
+.tagLabel {
+  transform: translate(-50%, calc(-100% - 0.25rem));
+}
+
+/* ---- Tags: one bar per month ---- */
+.tagBar {
+  fill: var(--c);
+  fill-opacity: 0.75;
+}
+
+/* ---- Months ---- */
+.months {
+  position: relative;
+  height: var(--axis);
+  margin-inline: var(--ylab) var(--end);
+  border-top: 1px solid var(--line-2);
+}
+.months span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * 1%);
+  height: 100%;
+  padding: 0.3rem 0 0 0.3rem;
+  border-left: 1px solid var(--line-2);
+  font: 500 0.7rem/1 var(--mono);
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ---- Milestones: marks on a strip, a card for the one in hand ---- */
+.ms {
+  position: relative;
+  display: grid;
+  padding-top: calc(var(--t) + var(--strip) + 0.6rem);
+}
+.msTitle {
+  position: absolute;
+  top: 0;
+  left: var(--ylab);
+  right: var(--end);
+  height: var(--t);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  padding-bottom: 0.3rem;
+  font: 600 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.msTitle span {
+  font: 400 0.76rem/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--faint);
+}
+.mark {
+  position: absolute;
+  top: var(--t);
+  left: calc(var(--ylab) + (100% - var(--ylab) - var(--end)) * var(--x) / 100);
+  width: 10px;
+  height: var(--strip);
+  margin-left: -5px;
+  cursor: pointer;
+}
+.mark::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line-3);
+  transition: background-color 0.2s;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  bottom: calc(100% - 0.45rem);
+  width: 1px;
+  height: var(--guide);
+  background: linear-gradient(to top, color-mix(in srgb, var(--chapter) 75%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.mark:hover::before {
+  background: #fff;
+}
+.ms input:checked + .mark::before {
+  top: 0.2rem;
+  bottom: 0.2rem;
+  background: var(--chapter);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--chapter) 70%, transparent);
+}
+.ms input:focus-visible + .mark {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 0;
+  border-radius: 3px;
+}
+.card {
+  grid-area: 1 / 1;
+  margin-inline: var(--ylab) var(--end);
+  padding: 0.15rem 0 0.2rem 0.95rem;
+  border-left: 2px solid var(--chapter);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+.cardHead time {
+  font-size: 0.76rem;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.cardHead b {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.cardHead span {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.cardBody {
+  max-width: 46rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.cardEvidence {
+  margin-top: 0.35rem;
+  font: 400 0.72rem/1.4 var(--mono);
+  color: var(--faint);
+}
+
+/* The checked mark shows its card and guide, unless another mark is under the pointer. */
+.ms input:checked + .mark + .card {
+  visibility: visible;
+  opacity: 1;
+}
+.ms input:checked + .mark::after {
+  opacity: 1;
+}
+.ms:has(.mark:hover) input:checked + .mark + .card {
+  visibility: hidden;
+  opacity: 0;
+}
+.ms:has(.mark:hover) input:checked + .mark::after {
+  opacity: 0;
+}
+.ms:has(.mark:hover) label.mark:hover + .card {
+  visibility: visible;
+  opacity: 1;
+}
+.ms:has(.mark:hover) label.mark:hover::after {
+  opacity: 1;
+}
+
+/* ---- The full list ---- */
+.list {
+  margin-top: 1.3rem;
+}
+.list ol {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+.list li p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  align-items: baseline;
+}
+.list time {
+  font-size: 0.76rem;
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+}
+.list b {
+  color: #fff;
+  font-weight: 650;
+}
+.list li p + p {
+  color: var(--muted);
+}
+
+.path {
+  font-size: 0.92em;
+  color: var(--soft);
+}
+
+/* ---- The curves fade in once the figure comes into view ---- */
+.plot > * {
+  transition: opacity 0.9s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) :global(.reveal):not(:global(.seen)) .plot > * {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plot > *,
+  .card,
+  .mark::before,
+  .mark::after {
+    transition: none;
+  }
+}
+
+/* ---- Narrow ---- */
+@container (max-width: 44rem) {
+  .chart {
+    --ylab: 2.3rem;
+    --end: 3.7rem;
+    --hA: 112px;
+    --hB: 72px;
+    --hC: 48px;
+    --hD: 44px;
+    --strip: 2.2rem;
+  }
+  .ylab span {
+    right: 0.4rem;
+    font-size: 0.625rem;
+  }
+  .end {
+    padding-left: 0.5rem;
+  }
+  .end b {
+    font-size: 0.86rem;
+  }
+  .end span {
+    font-size: 0.625rem;
+  }
+  .months span {
+    font-size: 0.625rem;
+    padding-left: 0.2rem;
+  }
+  .months small {
+    display: none;
+  }
+  .stepLabel,
+  .tagLabel {
+    font-size: 0.625rem;
+  }
+  .msTitle span {
+    display: none;
+  }
+  .card {
+    margin-inline: 0;
+  }
+}

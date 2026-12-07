@@ -1,0 +1,623 @@
+/* GreenCastle, BlueLake and RedStone share a repository: a stepped sequence diagram. */
+
+.root {
+  container: seq / inline-size;
+}
+
+/* ---------- Controls and caption ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--line-3);
+}
+.btn:disabled {
+  opacity: 0.38;
+}
+.play {
+  min-width: 6.4rem;
+}
+.play[aria-pressed="true"] {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--chapter) 50%, transparent);
+  background: color-mix(in srgb, var(--chapter) 14%, transparent);
+}
+.count {
+  margin-left: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+.count b {
+  font-weight: 600;
+  color: #fff;
+}
+.clock {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.captions {
+  display: grid;
+  margin-top: 1rem;
+}
+.caption {
+  grid-area: 1 / 1;
+  max-width: 62rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--soft);
+  text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
+}
+.caption[data-on] {
+  opacity: 1;
+  visibility: visible;
+}
+.caption b {
+  font-weight: 650;
+  color: #fff;
+}
+
+/* ---------- Stage: lanes beside the request and reply ---------- */
+.stage {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.3rem;
+}
+@container seq (min-width: 62rem) {
+  .stage {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.8rem;
+    align-items: start;
+  }
+}
+
+.lanes {
+  --head: 5.6rem;
+  --row: 3.55rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem repeat(5, minmax(0, 1fr));
+  grid-template-rows: var(--head) repeat(10, var(--row));
+  isolation: isolate;
+}
+
+/* The current step's row, sliding from step to step. */
+.band {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-radius: 0.6rem;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--chapter) 15%, transparent),
+    color-mix(in srgb, var(--chapter) 4%, transparent) 85%
+  );
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--chapter) 80%, transparent);
+  transform: translateY(calc((var(--step) - 1) * 100%));
+  transition: transform 0.55s var(--ease);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.head {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  padding: 0 0.2rem 0.7rem;
+  min-width: 0;
+  text-align: center;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: #fff;
+}
+.name i {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.sub {
+  font: 500 0.68rem/1.3 var(--mono);
+  color: var(--faint);
+  white-space: nowrap;
+}
+.state {
+  display: grid;
+  place-items: center;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  font: 500 0.68rem/1 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.state > * {
+  grid-area: 1 / 1;
+}
+.leaseTag {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: color-mix(in srgb, var(--c) 65%, #fff);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.leaseTag[data-on] {
+  opacity: 1;
+}
+.leaseTag[data-gone] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* Lifelines: the server's is the bright one, Git's is dashed. */
+.life {
+  grid-row: 2 / -1;
+  justify-self: center;
+  width: 1px;
+  background: linear-gradient(var(--line-3), var(--line) 92%, transparent);
+  z-index: -1;
+}
+.life[data-lane="am"] {
+  width: 2px;
+  background: linear-gradient(rgb(233 238 246 / 0.55), rgb(233 238 246 / 0.16) 92%, transparent);
+}
+.life[data-lane="git"] {
+  background: repeating-linear-gradient(180deg, var(--line-3) 0 4px, transparent 4px 9px);
+}
+
+/* A lease is a bar along its holder's lifeline, growing as the session goes on. */
+.lease {
+  position: relative;
+  justify-self: center;
+  width: 0.62rem;
+  margin-block: 0.45rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--c) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 62%, transparent);
+  transform-origin: top;
+  transform: scaleY(var(--f));
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.4s;
+  z-index: -1;
+}
+.lease::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 0.45rem;
+  box-shadow:
+    0 0 0 1.5px var(--refuse),
+    0 0 18px color-mix(in srgb, var(--refuse) 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.lease[data-hit]::after {
+  opacity: 1;
+}
+.lease[data-done] {
+  opacity: 0.4;
+}
+
+/* ---------- One row per step ---------- */
+.num {
+  grid-column: 1;
+  align-self: center;
+  justify-self: start;
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+  font-size: 0.74rem;
+  color: var(--faint);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.num:hover {
+  color: #fff;
+  border-color: var(--line-2);
+}
+.num[data-when="past"] {
+  color: var(--muted);
+}
+.num[data-when="now"] {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--chapter) 55%, transparent);
+  background: color-mix(in srgb, var(--chapter) 20%, transparent);
+}
+
+.call {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+  transition: opacity 0.35s;
+}
+.call[data-when="next"] {
+  opacity: 0.17;
+}
+.call[data-when="past"] {
+  opacity: 0.5;
+}
+.call[data-when="past"]:hover,
+.call[data-when="next"]:hover {
+  opacity: 0.8;
+}
+
+.callLabel,
+.replyLabel {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% / var(--span) + 0.5rem);
+  display: inline-flex;
+  align-items: center;
+  max-width: none;
+  padding: 0 0.3rem;
+  border-radius: 0.3rem;
+  background: rgb(7 11 20 / 0.82);
+  white-space: nowrap;
+}
+.callLabel {
+  top: 0.15rem;
+  font: 500 0.75rem/1.45 var(--mono);
+  color: #e6edf7;
+}
+.replyLabel {
+  bottom: 0.12rem;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.45;
+  color: #a6ecc2;
+}
+.replyLabel[data-ok="false"] {
+  color: #ffb3bf;
+}
+.hint {
+  color: var(--faint);
+  font-weight: 400;
+}
+.callLabel .hint {
+  margin-left: 0.15rem;
+}
+.glyph {
+  flex: none;
+  width: 0.78rem;
+  height: 0.78rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The request is a solid arrow in the caller's colour; the reply a dashed one back. */
+.req,
+.rep {
+  position: absolute;
+  left: calc(50% / var(--span));
+  right: calc(50% / var(--span));
+}
+.req {
+  top: 46%;
+  height: 1.5px;
+  background: var(--c);
+  transform-origin: left;
+}
+.req::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  border-block: 4px solid transparent;
+  border-left: 7px solid var(--c);
+  transform: translateY(-50%);
+}
+.rep {
+  --tone: var(--ok);
+  top: 63%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--tone) 0 5px, transparent 5px 9px);
+  transform-origin: right;
+}
+.rep[data-ok="false"] {
+  --tone: var(--refuse);
+}
+.rep::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  border-block: 4px solid transparent;
+  border-right: 7px solid var(--tone);
+  transform: translateY(-50%);
+}
+
+/* Tokens ride the arrows of the current step: an envelope for mail, a dot for everything else. */
+.track {
+  position: absolute;
+  left: calc(50% / var(--span));
+  right: calc(50% / var(--span));
+  height: 0;
+  pointer-events: none;
+}
+.track.q {
+  top: 46%;
+}
+.track.r {
+  top: 63%;
+}
+.run {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% - 1rem);
+  height: 0;
+}
+.run > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-50%);
+}
+.dot {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.25rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent),
+    0 0 14px var(--c);
+}
+.track.r .dot {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--ok) 40%, transparent),
+    0 0 14px var(--ok);
+}
+.env {
+  width: 1rem;
+  height: 0.7rem;
+  fill: #0b111c;
+  stroke: var(--c);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 70%, transparent));
+}
+.track.r .env {
+  stroke: var(--a-green);
+}
+
+.call[data-when="now"] .req {
+  animation: draw 0.6s var(--ease) both;
+}
+.call[data-when="now"] .rep {
+  animation: draw 0.6s 0.65s var(--ease) both;
+}
+.call[data-when="now"] .replyLabel {
+  animation: fade 0.4s 0.95s both;
+}
+.track.q .run {
+  animation: ride 0.6s var(--ease) both;
+}
+.track.r .run {
+  animation: rideBack 0.6s 0.65s var(--ease) both;
+}
+.track .run[data-keep] {
+  animation-name: rideKeep;
+}
+.track.r .run[data-keep] {
+  animation-name: rideBackKeep;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ride {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+@keyframes rideBack {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  12%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+@keyframes rideKeep {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+}
+@keyframes rideBackKeep {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- Request and reply ---------- */
+.wells {
+  display: grid;
+  min-width: 0;
+}
+.well {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.well[data-on] {
+  opacity: 1;
+  visibility: visible;
+}
+.well pre {
+  font-size: 0.76rem;
+  line-height: 1.62;
+}
+.mid {
+  border-top: 1px solid var(--line);
+}
+.tool {
+  color: #e6edf7;
+  letter-spacing: 0;
+}
+
+/* ---------- Phones: narrower lanes, two-line names, no hints ---------- */
+@container seq (max-width: 36rem) {
+  .lanes {
+    --head: 3.2rem;
+    --row: 3.4rem;
+    grid-template-columns: 1.65rem repeat(5, minmax(0, 1fr));
+  }
+  .head {
+    padding-bottom: 0.55rem;
+  }
+  .name {
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    line-height: 1.12;
+  }
+  .sub,
+  .state,
+  .hint {
+    display: none;
+  }
+  .num {
+    width: 1.45rem;
+    height: 1.6rem;
+    font-size: 0.66rem;
+  }
+  .callLabel,
+  .replyLabel {
+    left: calc(50% / var(--span) + 0.3rem);
+    font-size: 0.69rem;
+    padding: 0 0.2rem;
+  }
+  .btn {
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+  .caption {
+    font-size: 0.9rem;
+  }
+  .well pre {
+    font-size: 0.68rem;
+    padding: 0.8rem 0.85rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .lease,
+  .call,
+  .caption,
+  .well {
+    transition: none;
+  }
+  .call[data-when="now"] .req,
+  .call[data-when="now"] .rep,
+  .call[data-when="now"] .replyLabel {
+    animation: none;
+  }
+  .track {
+    display: none;
+  }
+}

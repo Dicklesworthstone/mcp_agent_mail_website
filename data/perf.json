@@ -1,0 +1,1204 @@
+{
+  "archiveBaseline": {
+    "context": {
+      "bead": "br-8qdh0.12",
+      "commit": "99bc2663ece83e05a846638c69abc6c32228f7bb",
+      "runner": "reference-linux-nvme",
+      "tolerancePct": 10
+    },
+    "date": "2026-04-18",
+    "rows": [
+      {
+        "batchSize": 1,
+        "budgetP95": 250000,
+        "budgetP99": 300000,
+        "display": "p95 12.4 ms (budget 250 ms)",
+        "p50": 11732,
+        "p95": 12352,
+        "p99": 13517,
+        "scenario": "batch_no_attachments_1",
+        "source": "benches/archive_perf_baseline.json:18"
+      },
+      {
+        "batchSize": 10,
+        "budgetP95": 250000,
+        "budgetP99": 300000,
+        "display": "p95 31.8 ms (budget 250 ms)",
+        "p50": 28817,
+        "p95": 31751,
+        "p99": 32664,
+        "scenario": "batch_no_attachments_10",
+        "source": "benches/archive_perf_baseline.json:31"
+      },
+      {
+        "batchSize": 100,
+        "budgetP95": 250000,
+        "budgetP99": 300000,
+        "display": "p95 238 ms (budget 250 ms)",
+        "p50": 213468,
+        "p95": 238053,
+        "p99": 241759,
+        "scenario": "batch_no_attachments_100",
+        "source": "benches/archive_perf_baseline.json:44"
+      }
+    ],
+    "source": "benches/archive_perf_baseline.json",
+    "title": "Warm CI-gate archive write baseline",
+    "unit": "µs"
+  },
+  "archiveWrite": {
+    "context": {
+      "bead": "br-q8yaa",
+      "cpu": "AMD Ryzen Threadripper PRO 5995WX 64-Cores",
+      "postBaseline": "tests/artifacts/perf/baseline_post_fix_20260509.json",
+      "preBaseline": "tests/artifacts/perf/baseline_pre_fix_20260509.json",
+      "profile": "release"
+    },
+    "date": "2026-05-09",
+    "note": "Rows with remeasured=false carry the same artifact in both phases and are not a before/after measurement.",
+    "rows": [
+      {
+        "display": "p95 27.1 ms → 5.7 ms",
+        "improvementPct": {
+          "p50": 76.29,
+          "p95": 78.99,
+          "p99": 62.35
+        },
+        "point": "batch-1",
+        "post": {
+          "p50": 5527,
+          "p95": 5695,
+          "p99": 10788
+        },
+        "pre": {
+          "p50": 23307,
+          "p95": 27101,
+          "p99": 28650
+        },
+        "remeasured": true,
+        "source": "tests/artifacts/perf/fix_delta.json:12"
+      },
+      {
+        "display": "p95 154 ms → 18.8 ms",
+        "improvementPct": {
+          "p50": 87.7,
+          "p95": 87.8,
+          "p99": 88.13
+        },
+        "point": "batch-10",
+        "post": {
+          "p50": 17515,
+          "p95": 18844,
+          "p99": 18957
+        },
+        "pre": {
+          "p50": 142453,
+          "p95": 154429,
+          "p99": 159740
+        },
+        "remeasured": true,
+        "source": "tests/artifacts/perf/fix_delta.json:31"
+      },
+      {
+        "display": "p95 3.49 s → 97.6 ms",
+        "improvementPct": {
+          "p50": 93.14,
+          "p95": 97.2,
+          "p99": 98.63
+        },
+        "point": "batch-100",
+        "post": {
+          "p50": 91010,
+          "p95": 97604,
+          "p99": 104435
+        },
+        "pre": {
+          "p50": 1327095,
+          "p95": 3491133,
+          "p99": 7640550
+        },
+        "remeasured": true,
+        "source": "tests/artifacts/perf/fix_delta.json:50"
+      },
+      {
+        "display": "p95 14.5 s → 774 ms",
+        "improvementPct": {
+          "p50": 94.27,
+          "p95": 94.65,
+          "p99": 94.65
+        },
+        "point": "batch-1000",
+        "post": {
+          "p50": 750625,
+          "p95": 774037,
+          "p99": 774037
+        },
+        "pre": {
+          "p50": 13091095,
+          "p95": 14461498,
+          "p99": 14461498
+        },
+        "remeasured": true,
+        "source": "tests/artifacts/perf/fix_delta.json:69"
+      },
+      {
+        "display": "p95 24.5 ms → 12.2 ms",
+        "improvementPct": {
+          "p50": 41.14,
+          "p95": 50.23,
+          "p99": 50.53
+        },
+        "point": "single-attachment",
+        "post": {
+          "p50": 11883,
+          "p95": 12203,
+          "p99": 12644
+        },
+        "pre": {
+          "p50": 20188,
+          "p95": 24521,
+          "p99": 25558
+        },
+        "remeasured": true,
+        "source": "tests/artifacts/perf/fix_delta.json:88"
+      },
+      {
+        "display": "p95 1.5 s → 1.5 s",
+        "improvementPct": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "point": "30-agent-stress",
+        "post": {
+          "p50": 13000,
+          "p95": 1496000,
+          "p99": 2240000
+        },
+        "pre": {
+          "p50": 13000,
+          "p95": 1496000,
+          "p99": 2240000
+        },
+        "remeasured": false,
+        "source": "tests/artifacts/perf/fix_delta.json:107"
+      }
+    ],
+    "source": "tests/artifacts/perf/fix_delta.json",
+    "title": "Archive write path before and after the batch-write fix",
+    "unit": "µs"
+  },
+  "canonicalIdCache": {
+    "context": {
+      "bead": "br-dgut7",
+      "candidate": "e814927f (binary built before the non-unix dead_code allow; identical on Linux)",
+      "control": "c6fd0541",
+      "host": "thinkstation1 (64 cores, shared with other agents)",
+      "seed": "one project, 3,209 messages, archive converged, copied fresh for every run"
+    },
+    "date": "2026-09-27",
+    "note": "The same file's 16x30 storm shows no p50 gain (stormMedianP50S); cite the sequential-send result only.",
+    "rounds": [
+      {
+        "archiveP50Ms": 211.1,
+        "archiveP95Ms": 286.5,
+        "arm": "control",
+        "converged": true,
+        "cpuMsPerSend": 407.2,
+        "round": 0
+      },
+      {
+        "archiveP50Ms": 49,
+        "archiveP95Ms": 49.8,
+        "arm": "candidate",
+        "converged": true,
+        "cpuMsPerSend": 246,
+        "round": 0
+      },
+      {
+        "archiveP50Ms": 49,
+        "archiveP95Ms": 50.4,
+        "arm": "candidate",
+        "converged": true,
+        "cpuMsPerSend": 250.8,
+        "round": 1
+      },
+      {
+        "archiveP50Ms": 209.3,
+        "archiveP95Ms": 270,
+        "arm": "control",
+        "converged": true,
+        "cpuMsPerSend": 403.2,
+        "round": 1
+      },
+      {
+        "archiveP50Ms": 227.7,
+        "archiveP95Ms": 459.4,
+        "arm": "control",
+        "converged": true,
+        "cpuMsPerSend": 441.7,
+        "round": 2
+      },
+      {
+        "archiveP50Ms": 49.1,
+        "archiveP95Ms": 94.5,
+        "arm": "candidate",
+        "converged": true,
+        "cpuMsPerSend": 247,
+        "round": 2
+      },
+      {
+        "archiveP50Ms": 48.7,
+        "archiveP95Ms": 50.5,
+        "arm": "candidate",
+        "converged": true,
+        "cpuMsPerSend": 253.3,
+        "round": 3
+      },
+      {
+        "archiveP50Ms": 210.2,
+        "archiveP95Ms": 277.5,
+        "arm": "control",
+        "converged": true,
+        "cpuMsPerSend": 398.7,
+        "round": 3
+      }
+    ],
+    "source": "docs/evidence/release_smoke/2026-09-27_canonical-id-cache-ab_e814927f_vs_c6fd0541.json:14",
+    "stormMedianP50S": {
+      "candidate": 0.813,
+      "control": 0.7725
+    },
+    "summary": {
+      "candidateMedianCpuMsPerSend": 248.9,
+      "candidateMedianP50Ms": 49,
+      "computed": "medians across rounds, computed by record-facts",
+      "controlMedianCpuMsPerSend": 405.2,
+      "controlMedianP50Ms": 210.65,
+      "display": "archive p50 211 ms → 49 ms",
+      "speedup": 4.3
+    },
+    "title": "Canonical-ID cache A/B, 60 sequential sends",
+    "unit": "ms"
+  },
+  "coldStart": {
+    "date": "2026-04-18",
+    "peakRss": {
+      "allowedKb": 92160,
+      "budgetKb": 131072,
+      "display": "71.6 MiB",
+      "kb": 73356,
+      "probe": "am serve-http cold-start peak RSS from /proc/<pid>/status",
+      "source": "benches/archive_perf_baseline.json:73"
+    },
+    "startup": {
+      "allowedP95Ms": 285,
+      "budgetP95Ms": 500,
+      "display": "114 ms p95",
+      "p95Ms": 114,
+      "probe": "am serve-http --host 127.0.0.1 --port <ephemeral> --path mcp --no-auth --no-tui",
+      "samples": 5,
+      "source": "benches/archive_perf_baseline.json:66"
+    },
+    "title": "Server cold start and peak RSS"
+  },
+  "crashDurability": {
+    "note": "60 agents; the server is SIGKILLed mid-run and restarted. Integrity is a full PRAGMA integrity_check by C SQLite with the server stopped. The swarm phases' overall verdicts are FAIL on the latency budget (see swarmReservations); durability is the passing check.",
+    "runs": [
+      {
+        "ackedSends": 2613,
+        "agents": 60,
+        "date": "2026-10-08",
+        "display": "2,613 acknowledged sends, 0 lost",
+        "integrityOk": true,
+        "label": "v0.3.38",
+        "lostAfterRestart": 0,
+        "release": "v0.3.38",
+        "restartS": 2.0146541595458984,
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_swarm60-sigkill.json:9"
+      },
+      {
+        "ackedSends": 8090,
+        "agents": 60,
+        "date": "2026-10-26",
+        "display": "8,090 acknowledged sends, 0 lost",
+        "integrityOk": true,
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "lostAfterRestart": 0,
+        "release": "main@62740a64",
+        "restartS": 9.25,
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:348",
+        "swarmVerdict": "FAIL"
+      },
+      {
+        "ackedSends": 7679,
+        "agents": 60,
+        "date": "2026-10-26",
+        "display": "7,679 acknowledged sends, 0 lost",
+        "integrityOk": true,
+        "label": "v0.3.39",
+        "lostAfterRestart": 0,
+        "release": "v0.3.39",
+        "restartS": 6.23,
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:778",
+        "swarmVerdict": "FAIL"
+      },
+      {
+        "ackedSends": 7587,
+        "agents": 60,
+        "date": "2026-10-26",
+        "display": "7,587 acknowledged sends, 0 lost",
+        "integrityOk": true,
+        "label": "v0.3.39",
+        "lostAfterRestart": 0,
+        "release": "v0.3.39",
+        "restartS": 6.19,
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:348",
+        "swarmVerdict": "FAIL"
+      },
+      {
+        "ackedSends": 8699,
+        "agents": 60,
+        "date": "2026-10-26",
+        "display": "8,699 acknowledged sends, 0 lost",
+        "integrityOk": true,
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "lostAfterRestart": 0,
+        "release": "main@62740a64",
+        "restartS": 8.25,
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:780",
+        "swarmVerdict": "FAIL"
+      }
+    ],
+    "title": "Acknowledged sends survive SIGKILL mid-swarm",
+    "unit": "messages"
+  },
+  "excluded": [
+    {
+      "reason": "No packaged before/after exists, and a v0.3.41 readiness run measured 0.776 cores against a 0.25-core threshold.",
+      "source": "docs/IDLE_CPU_REGRESSION.md; docs/GH407_READINESS_QUALIFICATION.md",
+      "topic": "idle CPU"
+    },
+    {
+      "reason": "Its values appear in no checked-in artifact other than the README; the stress tests assert looser thresholds.",
+      "source": "README.md (Rust vs. Python stress results); crates/mcp-agent-mail-storage/tests/stress_pipeline.rs",
+      "topic": "README 10-test Rust-vs-Python stress gauntlet"
+    }
+  ],
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "queryPath": {
+    "date": "2026-11-05",
+    "engine": "fsqlite 0.4.13",
+    "note": "Measured with the FrankenSQLite CLI on a synthetic mailbox: lower cost per lookup, not fewer lookups in the running server.",
+    "rows": [
+      {
+        "candidateCpuMs": 2.692,
+        "candidateWallMs": 3,
+        "display": "144 ms → 2.69 ms CPU (53.31×)",
+        "legacyCpuMs": 143.501,
+        "legacyWallMs": 146,
+        "query": "reservation lookup",
+        "ratio": 53.31,
+        "source": "docs/evidence/gh354-query-path/results.json:105"
+      },
+      {
+        "candidateCpuMs": 9.075,
+        "candidateWallMs": 31.5,
+        "display": "277 ms → 9.07 ms CPU (30.51×)",
+        "legacyCpuMs": 276.8685,
+        "legacyWallMs": 822,
+        "query": "message lookup",
+        "ratio": 30.51,
+        "source": "docs/evidence/gh354-query-path/results.json:146"
+      }
+    ],
+    "source": "docs/evidence/gh354-query-path/results.json",
+    "title": "Source-query CPU per lookup, legacy vs narrowed projection (GH#354)",
+    "unit": "ms"
+  },
+  "searchLexical": {
+    "date": "2026-02-18",
+    "indexBuild": {
+      "rows": [
+        {
+          "corpus": 1000,
+          "docsPerSec": 7500
+        },
+        {
+          "corpus": 5000,
+          "docsPerSec": 36000
+        },
+        {
+          "corpus": 15000,
+          "docsPerSec": 90000
+        }
+      ],
+      "source": "benches/BUDGETS.md:396"
+    },
+    "note": "Bench harness: TantivyBridge::search() for one fixed query, limit 20 (crates/mcp-agent-mail-db/benches/search_v3_bench.rs). Its summary.json artifacts are not checked in; BUDGETS.md is the recorded source.",
+    "rows": [
+      {
+        "approx": true,
+        "budgetP95Us": 1500,
+        "display": "p95 ~531 µs",
+        "messages": 1000,
+        "p50Us": 382,
+        "p95Us": 531,
+        "p99Us": 706,
+        "scenario": "small",
+        "source": "benches/BUDGETS.md:392"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 5000,
+        "display": "p95 ~800 µs",
+        "messages": 5000,
+        "p50Us": 622,
+        "p95Us": 800,
+        "p99Us": 1100,
+        "scenario": "medium",
+        "source": "benches/BUDGETS.md:393"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 15000,
+        "display": "p95 ~805 µs",
+        "messages": 15000,
+        "p50Us": 679,
+        "p95Us": 805,
+        "p99Us": 1000,
+        "scenario": "large",
+        "source": "benches/BUDGETS.md:394"
+      }
+    ],
+    "source": "benches/BUDGETS.md:364",
+    "title": "Search V3 lexical tier latency by corpus size",
+    "unit": "µs"
+  },
+  "soakFetchInbox": {
+    "budgetS": 2,
+    "note": "Each pair ran back to back on one host. The loop is closed: a faster server sends more mail in the same 300 s, which raises read cost (docs/evidence/release_smoke/2026-10-13_kp1in40-v0339-vs-v0338.json interpretation[0]). Compare arms within a pair, not across dates.",
+    "rows": [
+      {
+        "date": "2026-10-05",
+        "display": "230 ms",
+        "label": "main@35bd0a17 (v0.3.37 + 38 commits)",
+        "p99S": 0.23041415214538574,
+        "pair": "2026-10-05_35bd0a17-release_vs_v0.3.36.json",
+        "reads": 5074,
+        "release": "main@35bd0a17",
+        "samples": 5074,
+        "sends": 1673,
+        "source": "docs/evidence/release_smoke/2026-10-05_35bd0a17-release_vs_v0.3.36.json:252",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-05",
+        "display": "834 ms",
+        "label": "v0.3.36",
+        "p99S": 0.8343122005462646,
+        "pair": "2026-10-05_35bd0a17-release_vs_v0.3.36.json",
+        "reads": 1596,
+        "release": "v0.3.36",
+        "samples": 1596,
+        "sends": 1937,
+        "source": "docs/evidence/release_smoke/2026-10-05_35bd0a17-release_vs_v0.3.36.json:514",
+        "verdict": "FAIL"
+      },
+      {
+        "date": "2026-10-08",
+        "display": "23.5 ms",
+        "label": "v0.3.38",
+        "p99S": 0.023543596267700195,
+        "pair": "2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json",
+        "reads": 42943,
+        "release": "v0.3.38",
+        "samples": 42943,
+        "sends": 1748,
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json:252",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-08",
+        "display": "222 ms",
+        "label": "v0.3.37",
+        "p99S": 0.2217721939086914,
+        "pair": "2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json",
+        "reads": 5075,
+        "release": "v0.3.37",
+        "samples": 5075,
+        "sends": 1691,
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json:512",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "15.6 ms",
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "p99S": 0.015568256378173828,
+        "pair": "2026-10-26_main-62740a64_vs_v0.3.39_O1.json",
+        "reads": 81251,
+        "release": "main@62740a64",
+        "samples": 81251,
+        "sends": 12186,
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:269",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "289 ms",
+        "label": "v0.3.39",
+        "p99S": 0.28873753547668457,
+        "pair": "2026-10-26_main-62740a64_vs_v0.3.39_O1.json",
+        "reads": 12339,
+        "release": "v0.3.39",
+        "samples": 12339,
+        "sends": 7470,
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:699",
+        "verdict": "FAIL"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "198 ms",
+        "label": "v0.3.39",
+        "p99S": 0.19800543785095215,
+        "pair": "2026-10-26_v0.3.39_vs_main-62740a64_O2.json",
+        "reads": 13473,
+        "release": "v0.3.39",
+        "samples": 13473,
+        "sends": 8266,
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:269",
+        "verdict": "FAIL"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "17.2 ms",
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "p99S": 0.01721024513244629,
+        "pair": "2026-10-26_v0.3.39_vs_main-62740a64_O2.json",
+        "reads": 87422,
+        "release": "main@62740a64",
+        "samples": 87422,
+        "sends": 12187,
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:701",
+        "verdict": "PASS"
+      }
+    ],
+    "title": "fetch_inbox p99 under a 300 s write soak, paired release runs",
+    "unit": "s"
+  },
+  "storm": {
+    "note": "Only the v0.3.36 pair shows a large change; later pairs are within run-to-run noise. Do not chart storm p99 as a steady trend.",
+    "rows": [
+      {
+        "date": "2026-10-05",
+        "display": "p99 631 ms",
+        "errors": 0,
+        "label": "main@35bd0a17 (v0.3.37 + 38 commits)",
+        "offered": 240,
+        "p50S": 0.3253004550933838,
+        "p99S": 0.6311764717102051,
+        "pair": "2026-10-05_35bd0a17-release_vs_v0.3.36.json",
+        "release": "main@35bd0a17",
+        "source": "docs/evidence/release_smoke/2026-10-05_35bd0a17-release_vs_v0.3.36.json:161",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-05",
+        "display": "p99 1.56 s",
+        "errors": 1,
+        "label": "v0.3.36",
+        "offered": 240,
+        "p50S": 1.011143684387207,
+        "p99S": 1.5575182437896729,
+        "pair": "2026-10-05_35bd0a17-release_vs_v0.3.36.json",
+        "release": "v0.3.36",
+        "source": "docs/evidence/release_smoke/2026-10-05_35bd0a17-release_vs_v0.3.36.json:421",
+        "verdict": "FAIL"
+      },
+      {
+        "date": "2026-10-08",
+        "display": "p99 774 ms",
+        "errors": 0,
+        "label": "v0.3.38",
+        "offered": 240,
+        "p50S": 0.34430742263793945,
+        "p99S": 0.7740626335144043,
+        "pair": "2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json",
+        "release": "v0.3.38",
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json:161",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-08",
+        "display": "p99 807 ms",
+        "errors": 0,
+        "label": "v0.3.37",
+        "offered": 240,
+        "p50S": 0.31671690940856934,
+        "p99S": 0.8072953224182129,
+        "pair": "2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json",
+        "release": "v0.3.37",
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_vs_v0.3.37.json:421",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "p99 495 ms",
+        "errors": 0,
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "offered": 240,
+        "p50S": 0.28647756576538086,
+        "p99S": 0.49480295181274414,
+        "pair": "2026-10-26_main-62740a64_vs_v0.3.39_O1.json",
+        "release": "main@62740a64",
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:178",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "p99 596 ms",
+        "errors": 0,
+        "label": "v0.3.39",
+        "offered": 240,
+        "p50S": 0.34775352478027344,
+        "p99S": 0.5961947441101074,
+        "pair": "2026-10-26_main-62740a64_vs_v0.3.39_O1.json",
+        "release": "v0.3.39",
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:608",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "p99 852 ms",
+        "errors": 0,
+        "label": "v0.3.39",
+        "offered": 240,
+        "p50S": 0.3503148555755615,
+        "p99S": 0.8517377376556396,
+        "pair": "2026-10-26_v0.3.39_vs_main-62740a64_O2.json",
+        "release": "v0.3.39",
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:178",
+        "verdict": "PASS"
+      },
+      {
+        "date": "2026-10-26",
+        "display": "p99 1.81 s",
+        "errors": 0,
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "offered": 240,
+        "p50S": 0.27170705795288086,
+        "p99S": 1.812075138092041,
+        "pair": "2026-10-26_v0.3.39_vs_main-62740a64_O2.json",
+        "release": "main@62740a64",
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:610",
+        "verdict": "PASS"
+      }
+    ],
+    "title": "Send storm latency (240 concurrent sends), paired release runs",
+    "unit": "s"
+  },
+  "swarmReservations": {
+    "budgetP99S": 5,
+    "note": "Every run misses the 5 s p99 budget. Values at 30 s (p50AtTimeout, p99AtTimeout) are the request timeout, not a measured latency. The v0.3.38 → v0.3.39 comparison is paired on one idle host (2026-10-13); the 2026-10-26 runs pair v0.3.39 with main on another day.",
+    "runs": [
+      {
+        "ackedSends": 3365,
+        "calls": 971,
+        "date": "2026-10-09",
+        "display": "p50 13.5 s, p99 23.6 s",
+        "label": "v0.3.38",
+        "p50AtTimeout": false,
+        "p50S": 13.526117324829102,
+        "p99AtTimeout": false,
+        "p99S": 23.56763982772827,
+        "release": "v0.3.38",
+        "session": "2026-10-08_v0.3.38-171713fa_swarm-phase_FAIL",
+        "source": "docs/evidence/release_smoke/2026-10-08_v0.3.38-171713fa_swarm-phase_FAIL.json:388"
+      },
+      {
+        "ackedSends": 6489,
+        "calls": 1903,
+        "date": "2026-10-13",
+        "display": "p50 4.24 s, p99 19.9 s",
+        "label": "v0.3.39",
+        "p50AtTimeout": false,
+        "p50S": 4.242321968078613,
+        "p99AtTimeout": false,
+        "p99S": 19.85881233215332,
+        "release": "v0.3.39",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:284"
+      },
+      {
+        "ackedSends": 3217,
+        "calls": 924,
+        "date": "2026-10-13",
+        "display": "p50 14.2 s, p99 30 s",
+        "label": "v0.3.38",
+        "p50AtTimeout": false,
+        "p50S": 14.181040525436401,
+        "p99AtTimeout": true,
+        "p99S": 30.001299619674683,
+        "release": "v0.3.38",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:622"
+      },
+      {
+        "ackedSends": 3252,
+        "calls": 937,
+        "date": "2026-10-13",
+        "display": "p50 14 s, p99 30 s",
+        "label": "v0.3.38",
+        "p50AtTimeout": false,
+        "p50S": 14.004260063171387,
+        "p99AtTimeout": true,
+        "p99S": 30.001001358032227,
+        "release": "v0.3.38",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:963"
+      },
+      {
+        "ackedSends": 7322,
+        "calls": 2167,
+        "date": "2026-10-13",
+        "display": "p50 3.88 s, p99 14.2 s",
+        "label": "v0.3.39",
+        "p50AtTimeout": false,
+        "p50S": 3.8828213214874268,
+        "p99AtTimeout": false,
+        "p99S": 14.169948101043701,
+        "release": "v0.3.39",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:1322"
+      },
+      {
+        "ackedSends": 6413,
+        "calls": 1875,
+        "date": "2026-10-13",
+        "display": "p50 4.86 s, p99 18.3 s",
+        "label": "v0.3.39",
+        "p50AtTimeout": false,
+        "p50S": 4.855876207351685,
+        "p99AtTimeout": false,
+        "p99S": 18.31684947013855,
+        "release": "v0.3.39",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:1661"
+      },
+      {
+        "ackedSends": 686,
+        "calls": 305,
+        "date": "2026-10-13",
+        "display": "p50 30 s, p99 30.1 s",
+        "label": "v0.3.38",
+        "p50AtTimeout": true,
+        "p50S": 30.00119161605835,
+        "p99AtTimeout": true,
+        "p99S": 30.118354320526123,
+        "release": "v0.3.38",
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host",
+        "source": "docs/evidence/release_smoke/2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host.json:1990"
+      },
+      {
+        "ackedSends": 8090,
+        "calls": 2369,
+        "date": "2026-10-26",
+        "display": "p50 2.19 s, p99 10.1 s",
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "p50AtTimeout": false,
+        "p50S": 2.19319224357605,
+        "p99AtTimeout": false,
+        "p99S": 10.104264497756958,
+        "release": "main@62740a64",
+        "session": "2026-10-26_main-62740a64_vs_v0.3.39_O1",
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:382"
+      },
+      {
+        "ackedSends": 7679,
+        "calls": 2261,
+        "date": "2026-10-26",
+        "display": "p50 2.61 s, p99 11.6 s",
+        "label": "v0.3.39",
+        "p50AtTimeout": false,
+        "p50S": 2.6077325344085693,
+        "p99AtTimeout": false,
+        "p99S": 11.581089973449707,
+        "release": "v0.3.39",
+        "session": "2026-10-26_main-62740a64_vs_v0.3.39_O1",
+        "source": "docs/evidence/release_smoke/2026-10-26_main-62740a64_vs_v0.3.39_O1.json:824"
+      },
+      {
+        "ackedSends": 7587,
+        "calls": 2237,
+        "date": "2026-10-26",
+        "display": "p50 3.16 s, p99 10.4 s",
+        "label": "v0.3.39",
+        "p50AtTimeout": false,
+        "p50S": 3.1614270210266113,
+        "p99AtTimeout": false,
+        "p99S": 10.377390384674072,
+        "release": "v0.3.39",
+        "session": "2026-10-26_v0.3.39_vs_main-62740a64_O2",
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:404"
+      },
+      {
+        "ackedSends": 8699,
+        "calls": 2546,
+        "date": "2026-10-26",
+        "display": "p50 3.03 s, p99 11.3 s",
+        "label": "main@62740a64 (v0.3.39 + 361 commits)",
+        "p50AtTimeout": false,
+        "p50S": 3.028778076171875,
+        "p99AtTimeout": false,
+        "p99S": 11.317930459976196,
+        "release": "main@62740a64",
+        "session": "2026-10-26_v0.3.39_vs_main-62740a64_O2",
+        "source": "docs/evidence/release_smoke/2026-10-26_v0.3.39_vs_main-62740a64_O2.json:816"
+      }
+    ],
+    "sessions": [
+      {
+        "computed": "medians across the runs in this session, computed by record-facts",
+        "date": "2026-10-09",
+        "paired": false,
+        "releases": [
+          {
+            "display": "p50 13.5 s",
+            "label": "v0.3.38",
+            "medianP50S": 13.526,
+            "medianP99S": 23.568,
+            "release": "v0.3.38",
+            "runs": 1
+          }
+        ],
+        "session": "2026-10-08_v0.3.38-171713fa_swarm-phase_FAIL"
+      },
+      {
+        "computed": "medians across the runs in this session, computed by record-facts",
+        "date": "2026-10-13",
+        "paired": true,
+        "releases": [
+          {
+            "display": "p50 4.24 s",
+            "label": "v0.3.39",
+            "medianP50S": 4.242,
+            "medianP99S": 18.317,
+            "release": "v0.3.39",
+            "runs": 3
+          },
+          {
+            "display": "p50 14.2 s",
+            "label": "v0.3.38",
+            "medianP50S": 14.181,
+            "medianP99S": 30.001,
+            "release": "v0.3.38",
+            "runs": 3
+          }
+        ],
+        "session": "2026-10-13_a4ec56bc-release_vs_v0.3.38_swarm-only_idle-host"
+      },
+      {
+        "computed": "medians across the runs in this session, computed by record-facts",
+        "date": "2026-10-26",
+        "paired": true,
+        "releases": [
+          {
+            "display": "p50 2.19 s",
+            "label": "main@62740a64 (v0.3.39 + 361 commits)",
+            "medianP50S": 2.193,
+            "medianP99S": 10.104,
+            "release": "main@62740a64",
+            "runs": 1
+          },
+          {
+            "display": "p50 2.61 s",
+            "label": "v0.3.39",
+            "medianP50S": 2.608,
+            "medianP99S": 11.581,
+            "release": "v0.3.39",
+            "runs": 1
+          }
+        ],
+        "session": "2026-10-26_main-62740a64_vs_v0.3.39_O1"
+      },
+      {
+        "computed": "medians across the runs in this session, computed by record-facts",
+        "date": "2026-10-26",
+        "paired": true,
+        "releases": [
+          {
+            "display": "p50 3.16 s",
+            "label": "v0.3.39",
+            "medianP50S": 3.161,
+            "medianP99S": 10.377,
+            "release": "v0.3.39",
+            "runs": 1
+          },
+          {
+            "display": "p50 3.03 s",
+            "label": "main@62740a64 (v0.3.39 + 361 commits)",
+            "medianP50S": 3.029,
+            "medianP99S": 11.318,
+            "release": "main@62740a64",
+            "runs": 1
+          }
+        ],
+        "session": "2026-10-26_v0.3.39_vs_main-62740a64_O2"
+      }
+    ],
+    "timeoutS": 30,
+    "title": "file_reservation_paths latency with 60 agents (480 s swarm)",
+    "unit": "s"
+  },
+  "toolMedians": {
+    "date": "2026-02-08",
+    "note": "February 2026 baseline, before Search V3: the search_messages row measured the retired FTS5 path. Treat as historical.",
+    "rows": [
+      {
+        "change": "stable",
+        "median": "76.5 µs",
+        "medianUs": 76.5,
+        "note": "Read-only, cache-backed",
+        "source": "benches/BUDGETS.md:329",
+        "throughput": "13.1K elem/s",
+        "tool": "health_check"
+      },
+      {
+        "change": "stable",
+        "median": "85.5 µs",
+        "medianUs": 85.5,
+        "note": "Idempotent upsert",
+        "source": "benches/BUDGETS.md:330",
+        "throughput": "11.7K elem/s",
+        "tool": "ensure_project"
+      },
+      {
+        "change": "+25% regressed",
+        "median": "492.3 µs",
+        "medianUs": 492.3,
+        "note": "Investigate name validation overhead",
+        "source": "benches/BUDGETS.md:331",
+        "throughput": "2.0K elem/s",
+        "tool": "register_agent"
+      },
+      {
+        "change": "stable",
+        "median": "143.1 µs",
+        "medianUs": 143.1,
+        "note": "Cache-backed read",
+        "source": "benches/BUDGETS.md:332",
+        "throughput": "7.0K elem/s",
+        "tool": "fetch_inbox"
+      },
+      {
+        "change": "stable",
+        "median": "158.4 µs",
+        "medianUs": 158.4,
+        "note": "FTS5 query",
+        "source": "benches/BUDGETS.md:333",
+        "throughput": "6.3K elem/s",
+        "tool": "search_messages"
+      },
+      {
+        "change": "stable",
+        "median": "138.9 µs",
+        "medianUs": 138.9,
+        "note": "Thread summary",
+        "source": "benches/BUDGETS.md:334",
+        "throughput": "7.2K elem/s",
+        "tool": "summarize_thread"
+      },
+      {
+        "change": "stable",
+        "median": "5.98 ms",
+        "medianUs": 5980,
+        "note": "36x slower than fetch_inbox — overlap check hot",
+        "source": "benches/BUDGETS.md:335",
+        "throughput": "167 elem/s",
+        "tool": "file_reservation_paths"
+      },
+      {
+        "change": "stable",
+        "median": "488.1 µs",
+        "medianUs": 488.1,
+        "note": "Composite: ensure+register+inbox",
+        "source": "benches/BUDGETS.md:336",
+        "throughput": "2.0K elem/s",
+        "tool": "macro_start_session"
+      }
+    ],
+    "source": "benches/BUDGETS.md:325",
+    "title": "MCP tool handler medians (Criterion)",
+    "unit": "µs"
+  },
+  "tuiRender": {
+    "date": "2026-02-10",
+    "fullApp": [
+      {
+        "approx": true,
+        "budgetP95Us": 15000,
+        "display": "p95 ~57 µs",
+        "p50Us": 30,
+        "p95Us": 57,
+        "source": "benches/BUDGETS.md:581",
+        "surface": "Full app render (120×40)"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 2000,
+        "display": "p95 ~47 µs",
+        "p50Us": 29,
+        "p95Us": 47,
+        "source": "benches/BUDGETS.md:582",
+        "surface": "Screen switch + re-render"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 20000,
+        "display": "p95 ~40 µs",
+        "p50Us": 30,
+        "p95Us": 40,
+        "source": "benches/BUDGETS.md:583",
+        "surface": "Tick cycle (update + view)"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 2000,
+        "display": "p95 ~20 µs",
+        "p50Us": 14,
+        "p95Us": 20,
+        "source": "benches/BUDGETS.md:584",
+        "surface": "Palette open/type/close"
+      }
+    ],
+    "note": "Headless ftui-harness frames with no terminal I/O, measured when the TUI had 13 screens.",
+    "perScreen": [
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~28 µs",
+        "p50Us": 15,
+        "p95Us": 28,
+        "source": "benches/BUDGETS.md:563",
+        "surface": "Dashboard"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~6 µs",
+        "p50Us": 5,
+        "p95Us": 6,
+        "source": "benches/BUDGETS.md:564",
+        "surface": "Messages"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~7 µs",
+        "p50Us": 6,
+        "p95Us": 7,
+        "source": "benches/BUDGETS.md:565",
+        "surface": "Threads"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~61 µs",
+        "p50Us": 44,
+        "p95Us": 61,
+        "source": "benches/BUDGETS.md:566",
+        "surface": "Agents"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~41 µs",
+        "p50Us": 21,
+        "p95Us": 41,
+        "source": "benches/BUDGETS.md:567",
+        "surface": "Search"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~59 µs",
+        "p50Us": 45,
+        "p95Us": 59,
+        "source": "benches/BUDGETS.md:568",
+        "surface": "Reservations"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~49 µs",
+        "p50Us": 44,
+        "p95Us": 49,
+        "source": "benches/BUDGETS.md:569",
+        "surface": "ToolMetrics"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~15 µs",
+        "p50Us": 10,
+        "p95Us": 15,
+        "source": "benches/BUDGETS.md:570",
+        "surface": "SystemHealth"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~3 µs",
+        "p50Us": 2,
+        "p95Us": 3,
+        "source": "benches/BUDGETS.md:571",
+        "surface": "Timeline"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~42 µs",
+        "p50Us": 30,
+        "p95Us": 42,
+        "source": "benches/BUDGETS.md:572",
+        "surface": "Projects"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~35 µs",
+        "p50Us": 32,
+        "p95Us": 35,
+        "source": "benches/BUDGETS.md:573",
+        "surface": "Contacts"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~12 µs",
+        "p50Us": 12,
+        "p95Us": 12,
+        "source": "benches/BUDGETS.md:574",
+        "surface": "Explorer"
+      },
+      {
+        "approx": true,
+        "budgetP95Us": 10000,
+        "display": "p95 ~9 µs",
+        "p50Us": 9,
+        "p95Us": 9,
+        "source": "benches/BUDGETS.md:575",
+        "surface": "Analytics"
+      }
+    ],
+    "source": "benches/BUDGETS.md:542",
+    "title": "TUI render time, headless 120×40",
+    "unit": "µs"
+  }
+}

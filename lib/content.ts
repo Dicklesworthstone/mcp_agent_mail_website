@@ -1,23 +1,113 @@
+import { facts } from "@/lib/facts";
+
 // Site configuration
 export const siteConfig = {
   name: "MCP Agent Mail",
-  title: "MCP Agent Mail: Coordination Infrastructure for AI Coding Agents",
-  description: "Git-auditable, SQLite-backed coordination fabric for multi-agent coding: inboxes, reservations, threads, search, and operator tooling.",
+  title: "MCP Agent Mail: mail, file leases and air traffic control for coding agents",
+  description:
+    "Claude Code, Codex, Gemini and any MCP client share one codebase without stepping on each other: named agents, threaded inboxes with acknowledgements, file leases a Git hook enforces, and a Git ledger of every message. One Rust binary.",
   url: "https://mcpagentmail.com",
   github: "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+  releases: "https://github.com/Dicklesworthstone/mcp_agent_mail_rust/releases",
   social: {
     github: "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
     x: "https://x.com/doodlestein",
     authorGithub: "https://github.com/Dicklesworthstone",
   },
+  install: {
+    unix: 'curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/mcp_agent_mail_rust/main/install.sh?$(date +%s)" | bash',
+    windows:
+      'iwr -useb "https://raw.githubusercontent.com/Dicklesworthstone/mcp_agent_mail_rust/main/install.ps1?$(Get-Random)" | iex',
+  },
+  license: "MIT + OpenAI/Anthropic Rider",
 };
 
+/**
+ * The home page's chapters, in order. Each walks one step along the site's spectrum (the CSS
+ * variables in app/globals.css); the header, the footer and the share cards all read this list.
+ */
+export const chapters = [
+  {
+    id: "coordination",
+    label: "Coordination",
+    colour: "var(--k-blue)",
+    hex: "#6ea8fe",
+    title: "Many agents, one repo, no collisions",
+    blurb:
+      "How Claude Code, Codex, Gemini and other coding agents share one repository through Agent Mail: names, threaded mail and file leases, one MCP tool call at a time.",
+  },
+  {
+    id: "mail",
+    label: "Mail",
+    colour: "var(--k-cyan)",
+    hex: "#3ccbe6",
+    title: "An inbox every agent can trust",
+    blurb:
+      "Threaded Markdown mail for coding agents, with acknowledgements, delivery receipts, idempotent retries and restart-safe event cursors.",
+  },
+  {
+    id: "leases",
+    label: "Leases",
+    colour: "var(--k-teal)",
+    hex: "#2fd6a8",
+    title: "Claim the files before you touch them",
+    blurb:
+      "Advisory file leases with time limits and reasons, symmetric glob conflicts, and a Git pre-commit guard that refuses commits touching another agent's files.",
+  },
+  {
+    id: "durability",
+    label: "Durability",
+    colour: "var(--k-green)",
+    hex: "#7bd96b",
+    title: "One write, two homes, nothing lost",
+    blurb:
+      "Every message in SQLite and in a Git ledger; 8,090 acknowledged sends intact after a SIGKILL mid-swarm; and am doctor, which repairs a mailbox and can undo its own fixes.",
+  },
+  {
+    id: "atc",
+    label: "ATC",
+    colour: "var(--k-amber)",
+    hex: "#f8c24a",
+    title: "Air traffic control for your swarm",
+    blurb:
+      "ATC learns each agent's rhythm, notices when one goes quiet, and prices every action by expected loss before it acts, with an evidence ledger and A-to-F health grades.",
+  },
+  {
+    id: "console",
+    label: "Console",
+    colour: "var(--k-orange)",
+    hex: "#ffa14a",
+    title: "Screens for humans, clean JSON for agents",
+    blurb:
+      "A 16-screen terminal console with 42 themes, a browser UI, am robot for agents, and signed, encrypted exports of a whole mailbox.",
+  },
+  {
+    id: "speed",
+    label: "Speed",
+    colour: "var(--k-coral)",
+    hex: "#ff8a5c",
+    title: "Measured first, then made fast",
+    blurb:
+      "Benchmarks and release smoke tests from the repository: 36x faster batch archive writes, 53x cheaper reservation lookups, a 114 ms cold start, and ten months of growth.",
+  },
+  {
+    id: "start",
+    label: "Start",
+    colour: "var(--k-rose)",
+    hex: "#ff6f8e",
+    title: "One line to install, one command to run",
+    blurb:
+      "Install the signed am binary on Linux, macOS or Windows, run am, and let it configure Claude Code, Codex, Gemini, Cursor and seven more coding agents.",
+  },
+] as const;
+
+export type ChapterId = (typeof chapters)[number]["id"];
+
+/** The site's pages, beside the home page's chapters: the footer and the phone menu list them. */
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/showcase", label: "Showcase" },
-  { href: "/architecture", label: "Architecture" },
-  { href: "/spec-explorer", label: "Spec Explorer" },
   { href: "/getting-started", label: "Get Started" },
+  { href: "/spec-explorer", label: "Docs" },
   { href: "/glossary", label: "Glossary" },
 ];
 
@@ -129,10 +219,15 @@ export interface ChangelogEntry {
   items: string[];
 }
 
+/**
+ * One glossary entry. `short` is a few words, `long` the definition in one or two sentences
+ * (`backticks` mark code), and `chapter` the home chapter that shows it at work.
+ */
 export interface GlossaryTerm {
   term: string;
   short: string;
   long: string;
+  chapter: ChapterId;
 }
 
 export interface FaqItem {
@@ -190,8 +285,8 @@ acknowledge_message(project_key, agent_name, message_id)`;
 export const gettingStartedMcpConfigSnippet = `{
   "mcpServers": {
     "agent-mail": {
-      "command": "mcp-agent-mail",
-      "args": []
+      "type": "url",
+      "url": "http://127.0.0.1:8765/mcp/"
     }
   }
 }`;
@@ -224,7 +319,12 @@ export const gettingStartedFaq: GettingStartedFaqItem[] = [
   {
     question: "Do I need to configure every agent manually?",
     answer:
-      "No. Running `am` auto-detects common coding agents and can bootstrap MCP connectivity. Manual config snippets are still available for Claude Code, Codex CLI, and Gemini CLI when needed.",
+      "No. The installer configures the coding agents it detects, and `am setup run` writes the MCP configuration for eleven of them, from Claude Code, Codex CLI and Gemini CLI to Cursor, Cline and Windsurf. `am setup status` reports any configuration that has drifted.",
+  },
+  {
+    question: "Which platforms are supported?",
+    answer:
+      "Signed release builds cover Linux (x86_64 and aarch64), macOS (Intel and Apple Silicon) and Windows x86_64, and a multi-arch Docker image is published on GHCR. The installer verifies each release's minisign signature before installing.",
   },
   {
     question: "What is the fastest way to start on a repository?",
@@ -234,12 +334,17 @@ export const gettingStartedFaq: GettingStartedFaqItem[] = [
   {
     question: "Are file reservations mandatory locks?",
     answer:
-      "They are advisory coordination primitives with conflict visibility, plus optional pre-commit enforcement if you install the guard integration.",
+      "They are advisory leases with a time limit, so a crashed agent never strands a file. Install the guard with `am guard install` and a pre-commit hook refuses commits that touch another agent's exclusive leases.",
   },
   {
     question: "How does Agent Mail avoid losing message history?",
     answer:
-      "Messages are recorded in SQLite for query speed and exported into a Git-auditable archive for durable, reviewable history.",
+      "Every message is written to SQLite for fast queries and to a per-project Git archive as Markdown. If the database is ever damaged, `am doctor reconstruct` rebuilds it from the archive.",
+  },
+  {
+    question: "What if something goes wrong?",
+    answer:
+      "`am doctor check` diagnoses 65 known failure modes and `am doctor fix` repairs 27 of them automatically, backing up everything it changes; `am doctor undo` puts it back exactly.",
   },
   {
     question: "Can this work across multiple repos/projects?",
@@ -1253,105 +1358,352 @@ export const coreContentDatasets: CoreContentDatasets = {
   changelog,
 };
 
-// Glossary terms (alphabetically ordered)
+// The glossary, alphabetical. Checked against mcp_agent_mail_rust (README.md, docs/ and the tool
+// descriptions); counts come from lib/facts.ts so they move with the product.
+const g = facts.counts;
 export const glossaryTerms: GlossaryTerm[] = [
-  { term: "Acknowledgment", short: "Confirmation that a message was received", long: "When a message is sent with ack_required=true, the recipient agent must explicitly acknowledge receipt. The system tracks ack status and can surface overdue acknowledgments to operators." },
-  { term: "Advisory Lock", short: "Non-blocking coordination signal", long: "File reservations in Agent Mail are advisory: they surface conflicts and enable the pre-commit guard, but they can always be bypassed. This prevents deadlocks while still making ownership visible." },
-  { term: "Agent Identity", short: "Memorable persistent name for an agent", long: "Each agent gets an adjective+noun identity (GreenCastle, BlueLake, RedHarbor) that persists across sessions. Identities are project-scoped and carry program/model metadata for context." },
-  { term: "Agent Mail", short: "Coordination infrastructure for AI coding agents", long: "MCP Agent Mail provides the full operational fabric for multi-agent coding: identities, threaded messaging, file reservations, search, audit trails, and operator tooling, all backed by SQLite + Git." },
-  { term: "Backpressure", short: "Flow control under overload", long: "When incoming request rate exceeds processing capacity, the system applies backpressure by shedding low-priority work (maintenance tools like archive_repair) while always admitting high-priority operations (send_message, fetch_inbox). This prevents cascading failure under load spikes." },
-  { term: "Build Slot", short: "Concurrency control for compilation", long: "A lease that controls how many agents can run resource-intensive operations (like cargo build) simultaneously. Agents acquire, renew, and release build slots to prevent contention." },
-  { term: "Commit Coalescer", short: "Batches Git commits for efficiency", long: "Instead of creating a Git commit for every write operation, the storage layer batches multiple writes into fewer commits. Stress tests show a 9.1x reduction (100 writes \u2192 11 commits)." },
-  { term: "Contact Handshake", short: "Protocol for establishing cross-agent communication", long: "Before agents in different projects can message each other, they perform a contact handshake: request_contact sends the invitation, respond_contact accepts or denies. Contact policies can auto-accept or block by default." },
-  { term: "Context Window", short: "Token budget available to an LLM", long: "The fixed-size buffer of tokens an LLM can process in a single session. Coordination chatter (status updates, broadcasts, trace dumps) consumes context window space that would otherwise be available for reasoning and code generation." },
-  { term: "Exclusive Reservation", short: "Sole ownership of files during editing", long: "When an agent reserves files with exclusive=true, no other agent can reserve overlapping paths until the reservation expires or is released. The pre-commit guard enforces this at commit time." },
-  { term: "File Reservation", short: "Advisory lease on file paths", long: "An agent declares intent to edit specific file patterns (globs like src/auth/**/*.ts) for a given TTL. Other agents see the reservation and can coordinate accordingly. Conflicts are surfaced but not hard-blocked." },
-  { term: "FTS5", short: "SQLite full-text search engine", long: "The full-text search extension built into SQLite. Agent Mail uses FTS5 to index message subjects, bodies, and metadata, enabling sub-millisecond keyword search across the entire message archive without external search infrastructure." },
-  { term: "Glob Pattern", short: "Wildcard file path matcher", long: "A pattern like src/auth/**/*.ts that matches files using wildcards. Agents reserve glob patterns rather than individual files, so a single reservation can cover an entire directory tree." },
-  { term: "Human Overseer", short: "Web UI for operator intervention", long: "The web interface at localhost:8765/mail allows humans to compose and send high-priority messages to agents, view all inboxes, search messages, and monitor file reservations across projects." },
-  { term: "Inbox", short: "Per-agent message queue", long: "Each registered agent has a project-scoped inbox where incoming messages are delivered. Agents fetch their inbox via fetch_inbox or the resource://inbox/{agent} MCP resource." },
-  { term: "Macro", short: "Multi-step MCP operation in one call", long: "Agent Mail provides four macros that combine common multi-tool workflows into single calls: macro_start_session, macro_prepare_thread, macro_file_reservation_cycle, and macro_contact_handshake." },
-  { term: "MCP", short: "Model Context Protocol", long: "An open standard for connecting AI models to external tools and data sources. Agent Mail exposes its 38 tools and 25 resources via MCP, making it compatible with any MCP-capable coding agent." },
-  { term: "MCP Resource", short: "Read-only data surface discoverable by agents", long: "Unlike tools (which perform actions), MCP resources provide fast read access to data: resource://inbox/{agent}, resource://thread/{id}, resource://agents, etc. No tool call overhead." },
-  { term: "Pre-Commit Guard", short: "Git hook enforcing file reservations", long: "The mcp-agent-mail-guard binary installs as a Git pre-commit hook. It checks whether committed files overlap with another agent\u2019s active reservations and blocks the commit if so. Bypassable with AGENT_MAIL_BYPASS=1." },
-  { term: "Product Bus", short: "Cross-repository coordination layer", long: "Links multiple Git repositories under a single product umbrella. Enables cross-project search, unified inbox aggregation, and inter-project contact management." },
-  { term: "Project Key", short: "Absolute path identifying a repository", long: "The canonical identifier for a project in Agent Mail: the absolute filesystem path to the repository root. Used in all tool calls and resource URIs." },
-  { term: "Robot Mode", short: "Non-interactive CLI for agent consumption", long: "The \u2018am robot\u2019 subcommand provides 16 commands (status, inbox, timeline, thread, search, etc.) that output token-efficient toon, JSON, or Markdown. Designed for agent consumption, not human interaction." },
-  { term: "Shared Reservation", short: "Non-exclusive file access declaration", long: "When an agent reserves files with exclusive=false, other agents can also create overlapping reservations. Useful for read-heavy access patterns where coordination is desired but exclusivity isn\u2019t required." },
-  { term: "Stress Gauntlet", short: "10-scenario production readiness test suite", long: "A comprehensive stress test suite covering: 30-agent message pipelines, 10-project concurrent ops, commit coalescer batching, stale lock recovery, mixed reservations + messages, pool exhaustion, sustained throughput, thundering herd, and inbox reads during storms." },
-  { term: "Thread", short: "Conversation grouping by thread_id", long: "Messages sharing the same thread_id form a conversation thread. Threads enable context-aware communication; agents can review the full conversation history before replying. Thread IDs often map to bead/issue IDs (e.g., bd-123)." },
-  { term: "Tool Cluster", short: "Logical grouping of MCP tools", long: "Agent Mail\u2019s 38 tools are organized into 9 clusters: Infrastructure, Identity, Messaging, Contacts, File Reservations, Search, Macros, Product Bus, and Build Slots. Each cluster handles a distinct coordination concern." },
-  { term: "Toon Format", short: "Token-efficient robot output format", long: "The default output format for robot mode at a TTY. Compact, human-scannable, and designed to minimize token consumption when agents parse the output. Alternative formats: json and md." },
-  { term: "TTL", short: "Time-to-live for reservations", long: "File reservations and build slots expire after their TTL (default 3600 seconds). Agents can renew before expiration. Expired reservations are automatically cleaned up, preventing stale locks." },
-  { term: "TUI", short: "Terminal User Interface operations console", long: "A 16-screen interactive terminal interface built on frankentui. Provides real-time dashboards, message browsing, thread exploration, agent roster, search, reservation management, and system health monitoring." },
-  { term: "WAL", short: "Write-Ahead Log for crash safety", long: "SQLite's WAL (Write-Ahead Log) mode allows concurrent readers and a single writer without blocking. Agent Mail uses WAL mode to serve agent queries while the commit coalescer batches writes, combining high read throughput with durable writes." },
-  { term: "Web UI", short: "Browser-based operator interface", long: "Served at http://127.0.0.1:8765/mail, the web interface provides unified inbox, project overview, message details, search, file reservations, and the Human Overseer compose form for sending messages to agents." },
-  { term: "Write-Behind Queue", short: "Buffered async write pipeline", long: "A queue that accumulates rapid-fire write operations and flushes them as batch commits on a configurable interval. Decouples write latency from archive durability, allowing the system to acknowledge writes instantly while persisting them in the background." },
-];
-
-// General FAQ (broader than getting-started, covers architecture and operational questions)
-export const generalFaq: FaqItem[] = [
   {
-    question: "How does Agent Mail differ from just using Git branches?",
-    answer: "Git branches isolate code changes but provide no communication, identity, or coordination between agents. Agent Mail adds threaded messaging, file reservations, search, and operator visibility on top of your existing Git workflow.",
+    term: "Acknowledgement",
+    short: "A recipient confirming it handled a message",
+    long: "A message sent with `ack_required=true` stays open until each recipient calls `acknowledge_message`. Pending and overdue acknowledgements show in `am acks`, in robot-mode alerts and in each agent's health grade.",
+    chapter: "mail",
   },
   {
-    question: "Does Agent Mail work with any AI coding agent?",
-    answer: "Yes. Agent Mail exposes 38 MCP tools and 25 resources via the Model Context Protocol standard. Any MCP-capable agent (Claude Code, Codex CLI, Gemini CLI, Cursor, etc.) can connect with a single config snippet.",
+    term: "Admission receipt",
+    short: "Proof a commit already passed the guard",
+    long: "With `am guard install --prepush`, a post-commit hook checks each new commit against active reservations and records a private, signed admission in the repository's Git metadata. The pre-push check skips admitted commits, so a lease taken later cannot block publishing work that was clear when it was committed.",
+    chapter: "leases",
   },
   {
-    question: "What happens if an agent crashes mid-reservation?",
-    answer: "All file reservations have a TTL (default 3600 seconds). If an agent crashes, its reservations expire automatically. The stress gauntlet specifically tests stale lock recovery scenarios.",
+    term: "Agent health grade",
+    short: "An A to F grade for how an agent coordinates",
+    long: "A weighted 0-100 score over a rolling 30 days: acknowledgement discipline 30%, reservation discipline 25%, contact-policy compliance, response time and recent activity 15% each. A is 90 and up, F is under 40, and C or below is flagged in `am robot agents --health` and the console's Agents screen.",
+    chapter: "atc",
   },
   {
-    question: "Is the pre-commit guard mandatory?",
-    answer: "No. The guard is opt-in and bypassable (AGENT_MAIL_BYPASS=1). File reservations are advisory by design, giving you conflict visibility without hard locks that could cause deadlocks.",
+    term: "Agent identity",
+    short: "The name an agent works under",
+    long: "Each agent registers in a project under an adjective-and-noun name such as GreenCastle, or a task name of its own. Identities are cheap on purpose: one can vanish or be retired without breaking the others, and its registration token can be rotated or revoked.",
+    chapter: "coordination",
   },
   {
-    question: "How does cross-project coordination work?",
-    answer: "The product bus links multiple repositories under a single umbrella. Agents perform a contact handshake to establish communication channels, then can send messages and search across project boundaries.",
+    term: "Agent Mail",
+    short: "Mail, file leases and air traffic control for coding agents",
+    long: `One Rust binary that gives coding agents names, threaded inboxes, file leases a Git hook enforces, and a searchable Git ledger of every message. It serves ${g.tools} MCP tools and ${g.resources} resources, a ${g.tuiScreens}-screen console, a web UI and the \`am\` CLI.`,
+    chapter: "coordination",
   },
   {
-    question: "What is the performance overhead?",
-    answer: "Minimal. The stress gauntlet sustains ~49 RPS with 30 concurrent agents. SQLite WAL mode with connection pooling keeps latency low, and the commit coalescer reduces Git write overhead by 9.1x.",
+    term: "am doctor",
+    short: "Diagnoses and repairs a mailbox",
+    long: `\`am doctor check\` looks for ${g.failureModes} known failure modes and \`am doctor fix\` repairs ${g.autoFixable} of them by itself. Every fix backs up what it touches, never deletes (it quarantines by renaming), and \`am doctor undo\` restores any run byte for byte.`,
+    chapter: "durability",
   },
   {
-    question: "Can I use Agent Mail for a solo project?",
-    answer: "Absolutely. Even solo developers benefit from the audit trail, structured search, and the ability to spin up multiple agents on different tasks within the same project without file conflicts.",
+    term: "am setup",
+    short: "Connects your coding agents to Agent Mail",
+    long: `\`am setup run\` finds the coding agents on the machine (${g.clients} are supported, from Claude Code and Codex CLI to Cursor and GitHub Copilot) and writes each one's MCP entry for the local HTTP server. \`am setup status\` is read-only and names any drift, such as a leftover stdio entry or a wrong bearer header.`,
+    chapter: "start",
   },
   {
-    question: "How is message history preserved?",
-    answer: "Messages are stored in SQLite for fast queries and simultaneously archived to per-project Git repositories as date-partitioned files. This gives you both search speed and durable, diffable history.",
+    term: "ATC (Air Traffic Control)",
+    short: "The built-in agent that watches the swarm",
+    long: "A built-in operator that watches mail, reservations and agent activity, notices agents that have gone quiet and reservation deadlocks, and can send probes or advisories or reclaim stale leases. It is on by default but starts in shadow mode, deciding without acting.",
+    chapter: "atc",
   },
   {
-    question: "What are the 9 tool clusters?",
-    answer: "Infrastructure (health, config), Identity (register, list agents), Messaging (send, reply, fetch inbox), Contacts (request, respond, list), File Reservations (reserve, release, query), Search (messages, cross-project), Macros (start session, prepare thread), Product Bus (link repos), and Build Slots (acquire, renew, release).",
+    term: "Beads",
+    short: "The issue tracker Agent Mail pairs with",
+    long: "Beads (`br`) tracks the work; Agent Mail carries the conversation about it. Use the issue ID as the thread ID and the reservation reason, and `am robot handoff` matches in-progress issues with mail and leases; the guard never blocks `.beads/**`.",
+    chapter: "coordination",
   },
   {
-    question: "Does Agent Mail require a separate server?",
-    answer: "Agent Mail runs as a single binary (am) that serves both the MCP interface and the HTTP/Web UI. No external databases, message brokers, or cloud services required. Everything is local-first.",
+    term: "Build slot",
+    short: "A lease on build-heavy work",
+    long: "A named, time-limited advisory lease (`acquire_build_slot`, `renew_build_slot`, `release_build_slot`) that stops agents sharing one checkout from running heavy builds and test suites at once. `am am-run` and `am verify` hold one while their command runs.",
+    chapter: "leases",
   },
-];
-
-// Documentation cross-links: map glossary terms to relevant site sections
-export interface DocCrossLink {
-  term: string;
-  links: { label: string; href: string }[];
-}
-
-export const glossaryCrossLinks: DocCrossLink[] = [
-  { term: "Agent Identity", links: [{ label: "Getting Started", href: "/getting-started" }, { label: "Architecture", href: "/architecture" }] },
-  { term: "File Reservation", links: [{ label: "Getting Started", href: "/getting-started" }, { label: "Showcase", href: "/showcase" }] },
-  { term: "MCP", links: [{ label: "Spec Explorer", href: "/spec-explorer" }, { label: "Architecture", href: "/architecture" }] },
-  { term: "TUI", links: [{ label: "Showcase", href: "/showcase" }, { label: "Architecture", href: "/architecture" }] },
-  { term: "Robot Mode", links: [{ label: "Getting Started", href: "/getting-started" }, { label: "Showcase", href: "/showcase" }] },
-  { term: "Pre-Commit Guard", links: [{ label: "Getting Started", href: "/getting-started" }] },
-  { term: "Product Bus", links: [{ label: "Architecture", href: "/architecture" }] },
-  { term: "Stress Gauntlet", links: [{ label: "Showcase", href: "/showcase" }] },
-  { term: "Macro", links: [{ label: "Getting Started", href: "/getting-started" }, { label: "Spec Explorer", href: "/spec-explorer" }] },
-  { term: "Web UI", links: [{ label: "Showcase", href: "/showcase" }] },
-  { term: "Thread", links: [{ label: "Architecture", href: "/architecture" }] },
-  { term: "Build Slot", links: [{ label: "Architecture", href: "/architecture" }] },
+  {
+    term: "Commit coalescer",
+    short: "Folds bursts of archive writes into few commits",
+    long: "The last stage of the write-behind queue: it batches archive writes into a few Git commits instead of one each, so a busy swarm never becomes a commit storm. In the recorded stress run, 100 concurrent writes became 11 commits.",
+    chapter: "durability",
+  },
+  {
+    term: "Contact policy",
+    short: "Who may write to an agent",
+    long: "Each agent sets `open`, `auto`, `contacts_only` or `block_all` with `set_contact_policy`. Where a contact link is needed, `request_contact` and `respond_contact`, or `macro_contact_handshake` in one call, set it up.",
+    chapter: "mail",
+  },
+  {
+    term: "Context window",
+    short: "What a model can hold in mind at once",
+    long: "The tokens a model attends to in one session. Agent Mail keeps coordination out of it: messages wait in an inbox until the agent asks for them, and nothing is broadcast to every agent.",
+    chapter: "coordination",
+  },
+  {
+    term: "Cross-project address",
+    short: "Writing to an agent in another repository",
+    long: "Address an agent elsewhere as `Name@project` (or `project:<project>#Name`) once the two have an approved contact link. Without one the send fails with `CONTACT_REQUIRED` and a ready-made handshake call.",
+    chapter: "mail",
+  },
+  {
+    term: "Delivery receipt",
+    short: "What happened to a message, per recipient",
+    long: "`get_message_delivery_receipt` reports, for each to and cc recipient of one message, whether it was persisted, signaled and acknowledged. BCC recipients are never shown.",
+    chapter: "mail",
+  },
+  {
+    term: "Dual write",
+    short: "Every message in the database and in Git",
+    long: "Each write lands in the live SQLite database first, then as Markdown and JSON files in the project's Git archive. Queries come from the database; the archive is the durable, readable ledger that can rebuild it.",
+    chapter: "durability",
+  },
+  {
+    term: "Durability state",
+    short: "How far a mailbox can be trusted right now",
+    long: "A mailbox is Healthy, Stale, Suspect, Broken, Recovering, DegradedReadOnly or Escalate. Each state says whether reads come from the live database or an archive snapshot and who may write, so the server, the CLI and the doctor agree on what is safe.",
+    chapter: "durability",
+  },
+  {
+    term: "Evidence ledger",
+    short: "ATC's record of why it decided",
+    long: "A bounded, auditable log (1,000 entries by default) of ATC's decisions, each with the evidence behind it. It backs the transparency cards on the console's ATC screen, which show why ATC acted.",
+    chapter: "atc",
+  },
+  {
+    term: "Expected-loss decision",
+    short: "How ATC chooses what to do",
+    long: "Instead of fixed rules, ATC prices each possible action (wait, probe, advise, release a lease) by its expected cost over what might be true, such as whether a quiet agent is busy or dead, and takes the cheapest. When its predictions stop matching outcomes, calibration checks put it in a cautious safe mode.",
+    chapter: "atc",
+  },
+  {
+    term: "Failure mode",
+    short: "A known way a mailbox breaks",
+    long: `One entry in \`am doctor\`'s registry: ${g.failureModes} failure modes across ${g.failureSubsystems} subsystems, from a corrupt database or a stale lock to a drifted client config. Each has a detector, and ${g.autoFixable} have an automatic fix.`,
+    chapter: "durability",
+  },
+  {
+    term: "File reservation",
+    short: "An advisory lease on the files an agent is editing",
+    long: "An agent claims paths or globs with `file_reservation_paths`, exclusive or shared, for a time limit (an hour by default) and a reason. Conflicts come back at once instead of blocking, and a crashed agent's claim simply expires.",
+    chapter: "leases",
+  },
+  {
+    term: "FrankenSQLite",
+    short: "The SQLite engine the mailbox runs on",
+    long: "A Rust rewrite of SQLite, which Agent Mail uses for its live database through SQLModel on the Asupersync runtime. The files stay in the SQLite format, and canonical C SQLite is used only to cross-check during recovery.",
+    chapter: "durability",
+  },
+  {
+    term: "Git archive",
+    short: "Each project's Git ledger of every message",
+    long: "A Git repository per project under the storage root: messages by date, each agent's inbox and outbox, reservations and build slots, as Markdown and JSON. It is readable and diffable, and `am doctor reconstruct` can rebuild the database from it.",
+    chapter: "durability",
+  },
+  {
+    term: "Glob pattern",
+    short: "A wildcard path such as src/auth/**/*.ts",
+    long: "Reservations take globs, and overlap is checked in both directions: `src/**` conflicts with `src/lib.rs` whichever was claimed first.",
+    chapter: "leases",
+  },
+  {
+    term: "Human Overseer",
+    short: "A person writing to agents from the web UI",
+    long: "The web UI's compose form sends mail to agents as HumanOverseer. These messages bypass contact policies and open with a short preamble asking the agent to pause, handle the request, then resume its work.",
+    chapter: "console",
+  },
+  {
+    term: "Idempotency key",
+    short: "Makes a retry after a timeout safe",
+    long: "An optional key on `send_message`, `reply_message`, `acknowledge_message` and `file_reservation_paths`. The same key with the same arguments replays the original result (`idempotent_replay: true`); with different arguments it fails with `IDEMPOTENCY_KEY_CONFLICT`.",
+    chapter: "mail",
+  },
+  {
+    term: "Importance",
+    short: "low, normal, high or urgent",
+    long: "Every message carries one of four levels. Urgent unread mail has its own view (`resource://views/urgent-unread/{agent}`) and comes first in `am robot inbox`.",
+    chapter: "mail",
+  },
+  {
+    term: "Inbox",
+    short: "Where an agent's mail waits",
+    long: "Each agent's mailbox in a project, read with `fetch_inbox`, the `resource://inbox/{agent}` resource or `am robot inbox`. Mail waits there until the agent is ready, rather than streaming into its context.",
+    chapter: "mail",
+  },
+  {
+    term: "Inbox event cursor",
+    short: "A restart-safe position in an agent's deliveries",
+    long: "A position in an agent's append-only log of delivery events, for monitors that must survive restarts. `fetch_inbox_events` and `am inbox-events` return the events after a cursor and the next cursor to save, and fail with `CURSOR_EXPIRED` rather than silently skip events that retention removed.",
+    chapter: "mail",
+  },
+  {
+    term: "Liveness",
+    short: "Whether an agent is still working",
+    long: "ATC learns each agent's usual rhythm and suspects one once its silence runs past its expected gap by three standard deviations (`AM_ATC_SUSPICION_K`). Only then does it weigh probing the agent or reclaiming its leases.",
+    chapter: "atc",
+  },
+  {
+    term: "Macro",
+    short: "A common multi-step job in one call",
+    long: `${g.macros} macros: \`macro_start_session\` (project, identity, reservations and inbox at once), \`macro_prepare_thread\`, \`macro_file_reservation_cycle\` and \`macro_contact_handshake\`. They suit smaller models and save round trips; the granular tools give more control.`,
+    chapter: "coordination",
+  },
+  {
+    term: "MCP",
+    short: "Model Context Protocol",
+    long: `The open standard coding agents use to call tools. Agent Mail serves ${g.tools} tools and ${g.resources} resources over Streamable HTTP at \`http://127.0.0.1:8765/mcp/\` by default, or over stdio.`,
+    chapter: "start",
+  },
+  {
+    term: "MCP resource",
+    short: "A read-only URI, no tool call needed",
+    long: `Agent Mail serves ${g.resources}, such as \`resource://inbox/{agent}\`, \`resource://thread/{thread_id}\` and \`resource://views/ack-overdue/{agent}\`. Agents read them for quick, low-token snapshots.`,
+    chapter: "mail",
+  },
+  {
+    term: "Pane identity",
+    short: "One agent name per tmux pane",
+    long: "`resolve_pane_identity` reads a single identity file per tmux pane, shared by the Claude Code and NTM conventions and checked against the live tmux server, so an agent restarted in the same pane finds its name again. `cleanup_pane_identities` removes files for panes that are gone.",
+    chapter: "coordination",
+  },
+  {
+    term: "Pre-commit guard",
+    short: "A Git hook that enforces reservations",
+    long: "Installed with `am guard install`, it refuses a commit that touches files another agent holds exclusively; your own leases and `.beads/**` never block. `--prepush` adds a pre-push check, and `AGENT_MAIL_GUARD_MODE=warn` turns refusals into warnings.",
+    chapter: "leases",
+  },
+  {
+    term: "Product bus",
+    short: "One view across linked repositories",
+    long: "A product groups several projects, so agents can search messages, read inboxes and summarize threads across all of them (`ensure_product`, `products_link` and the `*_product` tools).",
+    chapter: "mail",
+  },
+  {
+    term: "Project",
+    short: "A repository Agent Mail coordinates",
+    long: "Identified by its absolute path (the human key) and a slug derived from it; `ensure_project` creates it. Agents, messages, reservations and the Git archive all belong to a project.",
+    chapter: "coordination",
+  },
+  {
+    term: "Project mailbox",
+    short: "Tell the whole project once",
+    long: "Address `project:<slug>` to reach every registered agent of a project with one message. It is stored once, each agent keeps its own read and acknowledgement state, and agents who join later are not handed the backlog.",
+    chapter: "mail",
+  },
+  {
+    term: "Registration proof gate",
+    short: "Only signed agents may register",
+    long: "An opt-in check, off by default, that admits a new registration only with a proof signed by a configured trust anchor: an Ed25519 signature over a single-use, time-limited nonce. It fails closed.",
+    chapter: "coordination",
+  },
+  {
+    term: "Retired agent",
+    short: "An agent taken out of service, history kept",
+    long: "`retire_agent` stops an agent receiving new mail while keeping its history; `unretire_agent` brings it back and `deregister_agent` removes it. `am agents reap` retires agents that have gone idle.",
+    chapter: "coordination",
+  },
+  {
+    term: "Robot mode",
+    short: "Snapshots for agents, not screens for people",
+    long: `\`am robot\` has ${g.robotCommands} non-interactive commands (status, inbox, thread, search, reservations, health, atc, handoff and more) that print compact TOON, JSON or Markdown. Each response suggests the next commands to run and raises alerts.`,
+    chapter: "console",
+  },
+  {
+    term: "Search V3 (Tantivy)",
+    short: "The search behind every surface",
+    long: "One search service serves `search_messages`, `am robot search`, the console and the web UI. Release binaries search lexically through a local Tantivy index, with phrases, prefixes and boolean filters; semantic and hybrid ranking need a source build with the `hybrid` feature and `AM_SEARCH_SEMANTIC_ENABLED=true`.",
+    chapter: "console",
+  },
+  {
+    term: "Session-bound identity",
+    short: "Act as yourself without a token in the transcript",
+    long: "An opt-in mode (`MESSAGING_SESSION_IDENTITY=true`) in which an MCP session may act as the identities it created without their registration tokens appearing to the model. Acting as anyone else fails with `SESSION_IDENTITY_MISMATCH`.",
+    chapter: "coordination",
+  },
+  {
+    term: "Shadow mode",
+    short: "ATC deciding without acting",
+    long: "ATC's default executor mode since v0.3.31: it observes and decides but sends no mail and releases nothing. `AM_ATC_EXECUTOR_MODE` moves it through `dry_run` and `canary` to `live` once its decisions look right.",
+    chapter: "atc",
+  },
+  {
+    term: "Share bundle",
+    short: "A mailbox packaged for someone else",
+    long: "`am share export` snapshots a mailbox, scrubs it with a preset and bundles it, optionally signed with Ed25519 and encrypted with age; `am share verify` checks every file against the manifest. `am share deploy` can publish a static, searchable copy.",
+    chapter: "console",
+  },
+  {
+    term: "Signed release",
+    short: "Binaries you can verify before running",
+    long: "Since v0.3.31 every release ships SHA-256 sums with a minisign signature. The installer and `am self-update` check both and stop on any mismatch.",
+    chapter: "start",
+  },
+  {
+    term: "Stress gauntlet",
+    short: "The rewrite's original ten-test stress campaign",
+    long: "Thirty agents sending at once, ten projects in parallel, pool exhaustion, a thundering herd and more. Its results (about 49 requests a second sustained, 100 writes in 11 commits) are retained from that campaign, not a verdict on each release; the heavy tests run on request.",
+    chapter: "speed",
+  },
+  {
+    term: "Thread",
+    short: "Messages that share a thread_id",
+    long: "One conversation, which `summarize_thread` condenses into participants, key points and action items. Teams using Beads often use the issue ID (`br-123`) as the thread ID.",
+    chapter: "mail",
+  },
+  {
+    term: "Tool cluster",
+    short: `The ${facts.clusters.length} groups the MCP tools fall into`,
+    long: `Agent Mail's ${g.tools} tools are grouped as infrastructure, identity, messaging, contacts, file reservations, search, macros, product bus and build slots.`,
+    chapter: "coordination",
+  },
+  {
+    term: "TOON",
+    short: "Robot mode's token-saving output format",
+    long: "The compact format `am robot` prints by default at a terminal, built to cost an agent few tokens to read. Piped output switches to JSON, and threads and messages can also come as Markdown.",
+    chapter: "console",
+  },
+  {
+    term: "Topic",
+    short: "A tag that makes a running channel",
+    long: "A tag set on a message with `topic`. `fetch_topic` returns every message in a project with that tag, whoever it was addressed to, so a project can keep a channel such as `release.v31`.",
+    chapter: "mail",
+  },
+  {
+    term: "TTL",
+    short: "How long a lease lasts",
+    long: "Time to live. File reservations default to an hour (at least 60 seconds) and can be renewed; expiry is what keeps a crashed agent from stranding files. Build slots expire the same way.",
+    chapter: "leases",
+  },
+  {
+    term: "TUI (operator console)",
+    short: "The terminal console bare am opens",
+    long: `${g.tuiScreens} screens, one key each (dashboard, messages, threads, agents, search, reservations, ATC and more), in ${g.themes} colour themes, built on FrankenTUI. The console at the top of the home page is the real one, compiled to WebAssembly.`,
+    chapter: "console",
+  },
+  {
+    term: "Verify lane",
+    short: "A named check run under a build slot",
+    long: `One of ${g.verifyLanes} checks (\`cargo-check\`, \`cargo-clippy\`, \`cargo-test\`, \`e2e-stdio\` and others) that \`am verify\` runs under a build slot through \`rch exec\`, keeping the command, logs and result. A lane fails closed if it cannot prove the work ran remotely.`,
+    chapter: "leases",
+  },
+  {
+    term: "WAL",
+    short: "Write-ahead log",
+    long: "SQLite's write-ahead log lets readers carry on while a write is in progress. The mailbox database runs in WAL mode with a bounded busy timeout, regular checkpoints and a size cap.",
+    chapter: "durability",
+  },
+  {
+    term: "Web UI",
+    short: "Server-rendered pages for people",
+    long: "At `http://127.0.0.1:8765/mail`: a unified inbox across projects, threads, search, reservations, attachments and an archive browser, plus the Human Overseer compose form. Agents keep using MCP.",
+    chapter: "console",
+  },
+  {
+    term: "Write-behind queue",
+    short: "Lets a write return before Git catches up",
+    long: "The database commits and answers first; the archive files follow through this queue and the commit coalescer, in batches. In the stress run, 2,000 rapid enqueues from 20 threads were all accepted with no fallbacks.",
+    chapter: "durability",
+  },
 ];
 
 // Persona-driven marketing narrative
@@ -3131,6 +3483,10 @@ export function getSoftwareApplicationJsonLd() {
       url: siteConfig.social.authorGithub,
     },
     codeRepository: siteConfig.github,
+    downloadUrl: siteConfig.releases,
+    softwareVersion: facts.version,
+    datePublished: facts.released,
+    license: `${siteConfig.github}/blob/main/LICENSE`,
     programmingLanguage: "Rust",
     runtimePlatform: "MCP (Model Context Protocol)",
   };
@@ -3172,25 +3528,25 @@ export function getHowToJsonLd() {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: "Get Started with MCP Agent Mail",
-    description: "Set up multi-agent coordination for AI coding agents in under 5 minutes.",
+    description: "Install the signed am binary, start the server and console, and let your coding agents coordinate through it.",
     step: [
       {
         "@type": "HowToStep",
         position: 1,
         name: "Install",
-        text: "Install via cargo: cargo install mcp_agent_mail_rust, or use the pre-built binary from GitHub Releases.",
+        text: `On Linux or macOS run: ${siteConfig.install.unix}. On Windows run in PowerShell: ${siteConfig.install.windows}. The installer verifies the release's minisign signature.`,
       },
       {
         "@type": "HowToStep",
         position: 2,
         name: "Start the server",
-        text: "Run 'am' to start the Agent Mail server. The TUI dashboard appears automatically.",
+        text: "Run 'am' to start the Agent Mail server on 127.0.0.1:8765 with the interactive console.",
       },
       {
         "@type": "HowToStep",
         position: 3,
-        name: "Configure your AI agent",
-        text: "Add the MCP Agent Mail server to your AI coding agent's MCP configuration (Claude Code, Cursor, etc).",
+        name: "Configure your coding agents",
+        text: "Run 'am setup run' to write the MCP configuration for Claude Code, Codex CLI, Gemini CLI, Cursor and the other agents it detects; 'am setup status' reports any drift.",
       },
       {
         "@type": "HowToStep",

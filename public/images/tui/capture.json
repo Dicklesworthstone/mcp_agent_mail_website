@@ -1,0 +1,175 @@
+{
+  "by": "scripts/capture-tui.ts",
+  "captured_at": "2026-12-07T05:09:17Z",
+  "from": "http://127.0.0.1:8783/",
+  "runner_built_at": "2026-12-07T04:38:11Z",
+  "runner_source_revision": "e6db86448f0a559e18df8dc35e3ef18eb4b6dee3",
+  "terminal": {
+    "cols": 120,
+    "rows": 30,
+    "viewport": 1032,
+    "dpr": 2
+  },
+  "screens": [
+    {
+      "id": "dashboard",
+      "key": "1",
+      "name": "Dashboard",
+      "file": "dashboard.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 59602,
+      "quality": 0.5
+    },
+    {
+      "id": "messages",
+      "key": "2",
+      "name": "Messages",
+      "file": "messages.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 67996,
+      "quality": 0.5
+    },
+    {
+      "id": "threads",
+      "key": "3",
+      "name": "Threads",
+      "file": "threads.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 57748,
+      "quality": 0.78
+    },
+    {
+      "id": "agents",
+      "key": "4",
+      "name": "Agents",
+      "file": "agents.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 58110,
+      "quality": 0.82
+    },
+    {
+      "id": "search",
+      "key": "5",
+      "name": "Search",
+      "file": "search.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 59730,
+      "quality": 0.6
+    },
+    {
+      "id": "reservations",
+      "key": "6",
+      "name": "Reservations",
+      "file": "reservations.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 49800,
+      "quality": 0.9
+    },
+    {
+      "id": "tool_metrics",
+      "key": "7",
+      "name": "Tool Metrics",
+      "file": "tool-metrics.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 57204,
+      "quality": 0.74
+    },
+    {
+      "id": "system_health",
+      "key": "8",
+      "name": "System Health",
+      "file": "system-health.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 35224,
+      "quality": 0.9
+    },
+    {
+      "id": "timeline",
+      "key": "9",
+      "name": "Timeline",
+      "file": "timeline.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 61120,
+      "quality": 0.6
+    },
+    {
+      "id": "projects",
+      "key": "0",
+      "name": "Projects",
+      "file": "projects.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 58700,
+      "quality": 0.78
+    },
+    {
+      "id": "contacts",
+      "key": "!",
+      "name": "Contacts",
+      "file": "contacts.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 59142,
+      "quality": 0.6
+    },
+    {
+      "id": "explorer",
+      "key": "@",
+      "name": "Explorer",
+      "file": "explorer.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 60586,
+      "quality": 0.6
+    },
+    {
+      "id": "analytics",
+      "key": "#",
+      "name": "Analytics",
+      "file": "analytics.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 34044,
+      "quality": 0.9
+    },
+    {
+      "id": "attachments",
+      "key": "$",
+      "name": "Attachments",
+      "file": "attachments.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 28530,
+      "quality": 0.9
+    },
+    {
+      "id": "archive_browser",
+      "key": "%",
+      "name": "Archive Browser",
+      "file": "archive-browser.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 28646,
+      "quality": 0.9
+    },
+    {
+      "id": "atc",
+      "key": "^",
+      "name": "ATC",
+      "file": "atc.webp",
+      "width": 960,
+      "height": 481,
+      "bytes": 59800,
+      "quality": 0.82
+    }
+  ]
+}

@@ -1,124 +1,282 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="title desc">
-  <title id="title">Agent Mail operations terminal</title>
-  <desc id="desc">Static synthetic loading preview of the shared sixteen-screen Agent Mail shell.</desc>
-  <rect width="1600" height="800" fill="#06171b"/>
-  <g font-family="Pragmasevka NF, ui-monospace, SFMono-Regular, Menlo, monospace">
-    <!-- Shared shell: all sixteen directly addressable screens, with no device chrome. -->
-    <rect width="1600" height="25" fill="#0a2228"/>
-    <text y="17" font-size="11.5" font-weight="600" fill="#54d8ef">
-      <tspan x="8" fill="#e6fbff">1› Dashboard</tspan><tspan x="105">2› Messages</tspan><tspan x="204">3› Threads</tspan><tspan x="294" fill="#d4dd58">4› Agents</tspan><tspan x="378">5› Search</tspan><tspan x="460" fill="#d4dd58">6› Reservations</tspan><tspan x="580">7› Tool Metrics</tspan><tspan x="696" fill="#43e6cf">8› System Health</tspan><tspan x="824">9› Timeline</tspan><tspan x="909">0› Projects</tspan><tspan x="995">!› Contacts</tspan><tspan x="1082">@› Explorer</tspan><tspan x="1170" fill="#34d399">#› Analytics</tspan><tspan x="1265">$› Attachments</tspan><tspan x="1374" fill="#d4dd58">%› Archive</tspan><tspan x="1470" fill="#43e6cf">^› ATC</tspan>
-    </text>
-
-    <rect y="25" width="1600" height="48" fill="#0c3032"/>
-    <g font-size="10.5" fill="#89c9d1">
-      <text x="8" y="39">Messages</text><text x="145" y="39">Ack Pend</text><text x="278" y="39">Locks</text><text x="406" y="39">Agents</text><text x="538" y="39">Contacts</text><text x="670" y="39">Projects</text><text x="805" y="39">Requests</text><text x="940" y="39">Avg Lat</text><text x="1073" y="39">Error %</text><text x="1205" y="39">Ring Fill</text><text x="1339" y="39">Drops</text><text x="1471" y="39">Uptime</text>
-    </g>
-    <g font-size="15" font-weight="600">
-      <text x="8" y="61" fill="#2dd4bf">8,059</text><text x="145" y="61" fill="#e879f9">28</text><text x="278" y="61" fill="#d4dd58">10</text><text x="406" y="61" fill="#ec4899">1,554</text><text x="538" y="61" fill="#57e7e1">537</text><text x="670" y="61" fill="#67e8f9">45</text><text x="805" y="61" fill="#2dd4bf">42,318</text><text x="940" y="61" fill="#d4dd58">82ms</text><text x="1073" y="61" fill="#f472b6">0.4%</text><text x="1205" y="61" fill="#67e8f9">19%</text><text x="1339" y="61" fill="#2dd4bf">0</text><text x="1471" y="61" fill="#43e6cf">0m 00s</text>
-    </g>
-    <rect x="5" y="77" width="1590" height="12" rx="2" fill="#13272c" stroke="#f97316" stroke-width="1"/>
-
-    <!-- Primary event stream: the native wide dashboard uses two dense log columns. -->
-    <rect x="5" y="95" width="820" height="405" fill="#0a292e" stroke="#31525a"/>
-    <text x="10" y="108" font-size="10.5" fill="#8eb4bb">Events (192/192) [FOLLOW] [Verbose] [filter: All]</text>
-    <text x="14" y="128" font-size="11.5" fill="#d7eff2">[A:All] [M:Msg] [O:Tools] [R:Resv]</text>
-    <g font-size="9.3" fill="#b9dfe3">
-      <text x="14" y="147">181 12:59:43.250 INF ✉ MsgRecv #8051 from TurquoiseTower: parity pass</text>
-      <text x="14" y="163">182 12:59:43.500 DBG ◆ Health  p=45 a=1554 m=8059 r=10 ack=28</text>
-      <text x="14" y="179">183 12:59:43.750 INF ✉ MsgRecv #8052 from IvoryMeadow: review notes</text>
-      <text x="14" y="195">184 12:59:44.000 DBG ◴ HTTP    POST /mcp 200 48ms</text>
-      <text x="14" y="211">185 12:59:44.250 INF ⚿ ResGrant AmberDeer crates/dashboard/**</text>
-      <text x="14" y="227">186 12:59:44.500 INF ✉ MsgSent #8053 RubyPrairie → AmberDeer</text>
-      <text x="14" y="243">187 12:59:44.750 DBG ◴ ToolEnd file_reservation_paths 74ms</text>
-      <text x="14" y="259">188 12:59:45.000 INF ✉ MsgRecv #8054 from GrayElk: trace summary</text>
-      <text x="14" y="275">189 12:59:45.250 DBG ◆ Health  p=45 a=1554 m=8060 r=10 ack=29</text>
-      <text x="14" y="291">190 12:59:45.500 INF ⚙ AgentReg SilverCove release-automation</text>
-      <text x="14" y="307">191 12:59:45.750 INF ✉ MsgRecv #8055 from CoralDog: findings</text>
-      <text x="14" y="323">192 12:59:46.000 DBG ◴ HTTP    POST /mcp 200 51ms</text>
-      <text x="14" y="339">193 12:59:46.250 INF ✉ MsgSent #8056 BlueMeadow → GoldenReef</text>
-      <text x="14" y="355">194 12:59:46.500 INF ⚿ ResGrant JadePine skills/agent-mail/**</text>
-      <text x="14" y="371">195 12:59:46.750 DBG ◆ Health  p=45 a=1554 m=8061 r=11 ack=29</text>
-      <text x="14" y="387">196 12:59:47.000 INF ✉ MsgRecv #8057 from RedHarbor: checkpoint</text>
-      <text x="14" y="403">197 12:59:47.250 DBG ◴ ToolEnd search_messages 61ms results=20</text>
-      <text x="14" y="419">198 12:59:47.500 INF ✉ MsgSent #8058 parity review complete</text>
-      <text x="14" y="435">199 12:59:47.750 DBG ◆ Health  p=45 a=1554 m=8062 r=11 ack=30</text>
-      <text x="14" y="451">200 12:59:48.000 INF ✉ MsgRecv #8059 native shell ready</text>
-
-      <text x="416" y="147">201 12:59:48.250 DBG ◆ Health  p=45 a=1554 m=8059 r=10 ack=28</text>
-      <text x="416" y="163">202 12:59:48.500 INF ◴ ToolEnd acknowledge_message 55ms</text>
-      <text x="416" y="179">203 12:59:48.750 INF ✉ MsgRecv #8060 from RubyPrairie: mouse parity</text>
-      <text x="416" y="195">204 12:59:49.000 DBG ◴ HTTP    POST /mcp 200 49ms</text>
-      <text x="416" y="211">205 12:59:49.250 INF ⚿ ResGrant IvoryMeadow AGENTS.md</text>
-      <text x="416" y="227">206 12:59:49.500 DBG ◆ Health  p=45 a=1554 m=8060 r=11 ack=28</text>
-      <text x="416" y="243">207 12:59:49.750 INF ✉ MsgSent #8061 coordination complete</text>
-      <text x="416" y="259">208 12:59:50.000 DBG ◴ ToolEnd fetch_inbox 22ms</text>
-      <text x="416" y="275">209 12:59:50.250 INF ✉ MsgRecv #8062 from TealFalcon: deploy ready</text>
-      <text x="416" y="291">210 12:59:50.500 DBG ◆ Health  p=45 a=1554 m=8062 r=11 ack=29</text>
-      <text x="416" y="307">211 12:59:50.750 INF ✉ MsgRecv #8063 from CopperField: tests pass</text>
-      <text x="416" y="323">212 12:59:51.000 DBG ◴ HTTP    GET /mail/ws-state 200 18ms</text>
-      <text x="416" y="339">213 12:59:51.250 INF ⚙ AgentReg CrimsonLake browser-runtime</text>
-      <text x="416" y="355">214 12:59:51.500 DBG ◆ Health  p=45 a=1554 m=8063 r=11 ack=29</text>
-      <text x="416" y="371">215 12:59:51.750 INF ✉ MsgSent #8064 fresh-eyes fixes landed</text>
-      <text x="416" y="387">216 12:59:52.000 DBG ◴ ToolEnd macro_start_session 162ms</text>
-      <text x="416" y="403">217 12:59:52.250 INF ✉ MsgRecv #8065 from AmberDeer: verified</text>
-      <text x="416" y="419">218 12:59:52.500 DBG ◆ Health  p=45 a=1554 m=8065 r=11 ack=30</text>
-      <text x="416" y="435">219 12:59:52.750 INF ⚿ ResRelease RubyPrairie ftui-web/**</text>
-      <text x="416" y="451">220 12:59:53.000 INF ✉ MsgSent #8066 deployment checkpoint</text>
-    </g>
-
-    <!-- Right rail: native charts, then the compact two-row operational matrix. -->
-    <rect x="831" y="95" width="764" height="74" fill="#172a29" stroke="#a3a944"/>
-    <text x="839" y="108" font-size="10.5" fill="#c9d45b">Latency P50/P95/P99</text>
-    <text x="839" y="128" font-size="9.5" fill="#ff7b72">99</text><rect x="858" y="120" width="692" height="10" fill="#ff5f5f"/>
-    <text x="839" y="143" font-size="9.5" fill="#facc15">95</text><rect x="858" y="135" width="618" height="9" fill="#eabf3c"/>
-    <text x="839" y="158" font-size="9.5" fill="#69d46d">50</text><rect x="858" y="150" width="390" height="6" fill="#4bbf63"/>
-
-    <rect x="831" y="174" width="764" height="70" fill="#0b2b30" stroke="#1593a7"/>
-    <text x="839" y="187" font-size="10.5" fill="#22d3ee">Throughput (req/interval)</text>
-    <polyline points="843,228 858,227 867,193 877,188 887,211 899,226 930,229 1045,229 1160,228 1275,229 1390,228 1510,229 1585,228" fill="none" stroke="#36d4df" stroke-width="2"/>
-    <rect x="1555" y="193" width="5" height="5" fill="#5ee7ed"/><text x="1565" y="199" font-size="8.5" fill="#c8e6e9">calls/sec</text>
-
-    <g font-size="9.3">
-      <rect x="831" y="250" width="184" height="116" fill="#0a292e" stroke="#31525a"/><text x="839" y="263" fill="#90aeb4">Agents · 500/1554</text><text x="839" y="282" fill="#d9eeee">active:8 idle:0 stale:492</text><text x="839" y="299" fill="#43e6cf">● AmberDeer  codex 0s</text><text x="839" y="315" fill="#b9dfe3">○ RubyPrairie claude 2s</text><text x="839" y="331" fill="#b9dfe3">○ GrayElk codex 5s</text><text x="839" y="347" fill="#718f95">sorted by activity</text>
-      <rect x="1024" y="250" width="184" height="116" fill="#0a292e" stroke="#31525a"/><text x="1032" y="263" fill="#90aeb4">Projects · 41</text><text x="1032" y="282" fill="#d9eeee">msg:8059 ag:1554</text><text x="1032" y="299" fill="#57e7e1">mcp-agent-mail  m:1906</text><text x="1032" y="315" fill="#57e7e1">frankentui      m:1440</text><text x="1032" y="331" fill="#57e7e1">frankensqlite   m:913</text><text x="1032" y="347" fill="#718f95">shown:41 · active:8</text>
-      <rect x="1217" y="250" width="184" height="116" fill="#0a292e" stroke="#31525a"/><text x="1225" y="263" fill="#90aeb4">Reservations · 10</text><text x="1225" y="283" fill="#d9eeee">active:10 expiring:0</text><text x="1225" y="301" fill="#d4dd58">AmberDeer dashboard/**</text><text x="1225" y="317" fill="#d4dd58">RubyPrairie ftui-web/**</text><text x="1225" y="333" fill="#d4dd58">GrayElk docs/**</text><text x="1225" y="349" fill="#718f95">exclusive:7 shared:3</text>
-      <rect x="1410" y="250" width="185" height="116" fill="#092b33" stroke="#0e7490"/><text x="1418" y="263" fill="#22d3ee">Signals · anomalies:1</text><text x="1418" y="282" fill="#c9e7ea">contacts pending:0</text><text x="1418" y="299" fill="#facc15">! 28 messages awaiting ack</text><text x="1418" y="315" fill="#facc15">! GET /mcp 405 0ms</text><text x="1418" y="331" fill="#67e8f9">› #8059 parity complete</text><text x="1418" y="347" fill="#718f95">priority: warn/error</text>
-
-      <rect x="831" y="373" width="184" height="127" fill="#0a292e" stroke="#31525a"/><text x="839" y="386" fill="#90aeb4">Contacts · 200/537</text><text x="839" y="406" fill="#d9eeee">pending:0 active:200</text><text x="839" y="423" fill="#b9dfe3">Amber→Ruby approved</text><text x="839" y="439" fill="#b9dfe3">Gray→Red approved</text><text x="839" y="455" fill="#b9dfe3">Coral→Brown approved</text><text x="839" y="471" fill="#b9dfe3">Windy→Jade approved</text><text x="839" y="487" fill="#718f95">no pending links</text>
-      <rect x="1024" y="373" width="184" height="127" fill="#0a292e" stroke="#31525a"/><text x="1032" y="386" fill="#90aeb4">Project Load · 41</text><text x="1032" y="406" fill="#d9eeee">score 10899 projects:41</text><rect x="1032" y="417" width="34" height="63" fill="#18d7db"/><rect x="1068" y="431" width="34" height="49" fill="#18d7db"/><rect x="1104" y="444" width="34" height="36" fill="#18d7db"/><rect x="1140" y="457" width="34" height="23" fill="#18d7db"/><text x="1032" y="493" fill="#718f95">L:msg + agents + resv</text>
-      <rect x="1217" y="373" width="184" height="127" fill="#0a292e" stroke="#31525a"/><text x="1225" y="386" fill="#90aeb4">Reservation TTL · 10</text><text x="1225" y="407" fill="#d9eeee">expiring &lt;5m 0/10</text><text x="1225" y="428" fill="#43e6cf">● 42m dashboard/**</text><text x="1225" y="446" fill="#43e6cf">● 51m ftui-web/**</text><text x="1225" y="464" fill="#43e6cf">● 58m docs/**</text><text x="1225" y="486" fill="#718f95">healthy lease horizon</text>
-      <rect x="1410" y="373" width="185" height="127" fill="#172a29" stroke="#a3a944"/><text x="1418" y="386" fill="#d4dd58">Tool Latency · 2</text><text x="1418" y="407" fill="#d9eeee">tools:2 calls:2</text><text x="1418" y="429" fill="#f472b6">fetch_inbox    p95:82ms</text><rect x="1512" y="420" width="57" height="10" fill="#ec4899"/><text x="1418" y="451" fill="#facc15">ack_message    p95:58ms</text><rect x="1512" y="442" width="39" height="10" fill="#eabf3c"/><text x="1418" y="486" fill="#718f95">ranked by p95</text>
-    </g>
-
-    <!-- Bottom analysis rail: five independent panes, as in the native mega layout. -->
-    <rect x="5" y="507" width="377" height="260" fill="#092b33" stroke="#0e7490"/>
-    <text x="12" y="521" font-size="10.5" fill="#22d3ee">Recent Message Preview</text>
-    <text x="12" y="545" font-size="11.5" fill="#f0abfc">Inbound Message · 00:12:53.058</text>
-    <g font-size="9.5"><text x="12" y="566" fill="#e6f4f5">Re: ownership and alignment guardrails</text><text x="12" y="584" fill="#67e8f9">• From: IvoryMeadow</text><text x="12" y="600" fill="#67e8f9">• To: TurquoiseTower</text><text x="12" y="616" fill="#67e8f9">• Thread: public-coordination-11</text><text x="12" y="642" fill="#a8c7cc">Concurrence + execution plan. Preserve invariants,</text><text x="12" y="658" fill="#a8c7cc">keep the replay privacy-safe, and verify all paths.</text><text x="12" y="681" fill="#d4dd58">1. Mouse regions follow rendered layout.</text><text x="12" y="697" fill="#d4dd58">2. Empty patches skip full-canvas paint.</text><text x="12" y="713" fill="#d4dd58">3. Fullscreen refits and restores focus.</text><text x="12" y="741" fill="#718f95">Reserved: dashboard, README, replay tests</text></g>
-
-    <rect x="389" y="507" width="278" height="260" fill="#0a292e" stroke="#31525a"/>
-    <text x="397" y="521" font-size="10.5" fill="#90aeb4">Live Search</text>
-    <g font-size="10"><text x="397" y="548" fill="#82aeb5">Hint: click Live Filter, then type</text><text x="397" y="566" fill="#82aeb5">Totals: events:192 agents:1554</text><text x="397" y="584" fill="#82aeb5">projects:45 reservations:10</text><text x="397" y="612" fill="#a8c7cc">Enter opens Search with the</text><text x="397" y="630" fill="#a8c7cc">same query. Filtering is</text><text x="397" y="648" fill="#a8c7cc">case-insensitive and live.</text><text x="397" y="742" fill="#718f95">Click Live Filter to edit in place</text></g>
-
-    <rect x="674" y="507" width="300" height="260" fill="#0a292e" stroke="#31525a"/>
-    <text x="682" y="521" font-size="10.5" fill="#90aeb4">Recent Activity · 192</text>
-    <g font-size="9.5" fill="#8ab4ba"><text x="682" y="546">12:59:53.000 ◆ Health p=45 a=1554</text><text x="682" y="562">12:59:52.750 ⚿ ResRelease ftui-web/**</text><text x="682" y="578">12:59:52.500 ◆ Health m=8065 ack=30</text><text x="682" y="594">12:59:52.250 ✉ MsgRecv #8065 verified</text><text x="682" y="610">12:59:52.000 ◴ ToolEnd macro 162ms</text><text x="682" y="626">12:59:51.750 ✉ MsgSent #8064 fixes</text><text x="682" y="642">12:59:51.500 ◆ Health m=8063</text><text x="682" y="658">12:59:51.250 ⚙ AgentReg CrimsonLake</text><text x="682" y="674">12:59:51.000 ◴ HTTP GET state 18ms</text><text x="682" y="690">12:59:50.750 ✉ MsgRecv tests pass</text><text x="682" y="706">12:59:50.500 ◆ Health ack=29</text><text x="682" y="722">12:59:50.250 ✉ MsgRecv deploy ready</text><text x="682" y="742" fill="#718f95">newest first · 192 retained</text></g>
-
-    <rect x="981" y="507" width="294" height="260" fill="#0a292e" stroke="#31525a"/>
-    <text x="989" y="521" font-size="10.5" fill="#90aeb4">Event Mix · 192</text>
-    <text x="989" y="548" font-size="10" fill="#f472b6">ERR:0</text><text x="1045" y="548" font-size="10" fill="#facc15">WRN:4</text><text x="1104" y="548" font-size="10" fill="#43e6cf">INF:162</text><text x="1174" y="548" font-size="10" fill="#67e8f9">DBG:26</text>
-    <rect x="989" y="559" width="0" height="8" fill="#ef4444"/><rect x="989" y="559" width="18" height="8" fill="#eabf3c"/><rect x="1009" y="559" width="188" height="8" fill="#2dd4bf"/><rect x="1199" y="559" width="54" height="8" fill="#38bdf8"/>
-    <g font-size="10" fill="#a8c7cc"><text x="989" y="594">• Health      66%</text><text x="989" y="612">• HTTP        17%</text><text x="989" y="630">• ToolEnd      7%</text><text x="989" y="648">• MsgRecv      6%</text><text x="989" y="666">• MsgSent      2%</text><text x="989" y="684">• ResGrant     1%</text><text x="989" y="702">• ResStart     1%</text><text x="989" y="742" fill="#718f95">severity + event-kind distribution</text></g>
-
-    <rect x="1282" y="507" width="313" height="260" fill="#0a292e" stroke="#31525a"/>
-    <text x="1290" y="521" font-size="10.5" fill="#90aeb4">Message Flow · 77</text>
-    <text x="1290" y="549" font-size="11" fill="#22d3ee">↑16 (21%)  ↓61 (79%)  Δ:-45</text>
-    <rect x="1290" y="558" width="54" height="11" fill="#0ea5e9"/><rect x="1347" y="558" width="204" height="11" fill="#22d3ee"/>
-    <g font-size="9.5" fill="#67e8f9"><text x="1290" y="592">↓ #8065 from AmberDeer: verified</text><text x="1290" y="608">↓ #8064 from RubyPrairie: parity ready</text><text x="1290" y="624">↑ #8063 to GrayElk: trace summary</text><text x="1290" y="640">↓ #8062 from RedHarbor: checkpoint</text><text x="1290" y="656">↓ #8061 from CoralDog: findings</text><text x="1290" y="672">↑ #8060 to BlueMeadow: focus restored</text><text x="1290" y="688">↓ #8059 from GoldenReef: tests pass</text><text x="1290" y="704">↓ #8058 from TealFalcon: deploy ready</text><text x="1290" y="720">↑ #8057 to CopperField: ack received</text><text x="1290" y="742" fill="#718f95">inbound/outbound relative shares</text></g>
-
-    <rect y="771" width="1600" height="13" fill="#0a2228"/>
-    <text x="8" y="781" font-size="8.8" fill="#9bb8bd">Req:42,318 Avg:82ms 2xx:42,112 4xx:190 5xx:16   Events:192/10,000 (2%) Drops:0</text>
-    <rect y="785" width="1600" height="15" fill="#0b252b"/>
-    <text x="8" y="796" font-size="9.5" fill="#39d5e0"><tspan fill="#e6fbff">Dashboard</tspan>  mcp  up:0m00s</text><text x="615" y="796" font-size="9.5" fill="#d4dd58">req:42,318 ok:42,112 err:206 avg:82ms</text><text x="925" y="796" font-size="9.5" fill="#22d3ee">Tab next · Enter inspect · / search · F1 help</text><text x="1485" y="796" font-size="9.5" fill="#43e6cf">STATIC PREVIEW</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1342 671" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t">
+<title id="t">Agent Mail dashboard: first frame of the replay (156 projects, 979 agents, 44825 messages)</title>
+<!-- Generated by scripts/dashboard-poster.ts from the runner's first frame at 167x41 in a 1342x671 box; runner e6db86448f0a, pack 5b542daa993c captured 2026-12-07T04:30:24Z. -->
+<rect width="100%" height="100%" fill="#020611"/>
+<path fill="#1d6688" d="M0 0h8v16h-8zM16 0h96v16h-96z"/>
+<path fill="#0f96cf" d="M8 0h8v16h-8z"/>
+<path fill="#1a1f29" d="M112 0h8v16h-8zM224 0h8v16h-8zM328 0h8v16h-8zM424 0h8v16h-8zM520 0h8v16h-8zM664 0h8v16h-8zM808 0h8v16h-8zM960 0h8v16h-8zM1072 0h8v16h-8zM1184 0h8v16h-8zM1296 0h40v16h-40z"/>
+<path fill="#173549" d="M120 0h8v16h-8zM136 0h88v16h-88zM232 0h8v16h-8zM248 0h80v16h-80zM432 0h8v16h-8zM448 0h72v16h-72zM968 0h8v16h-8zM984 0h88v16h-88zM1080 0h8v16h-8zM1096 0h88v16h-88zM1192 0h8v16h-8zM1208 0h88v16h-88z"/>
+<path fill="#135576" d="M128 0h8v16h-8zM240 0h8v16h-8zM440 0h8v16h-8zM976 0h8v16h-8zM1088 0h8v16h-8zM1200 0h8v16h-8z"/>
+<path fill="#3a3e2d" d="M336 0h8v16h-8zM352 0h72v16h-72zM528 0h8v16h-8zM544 0h120v16h-120z"/>
+<path fill="#686a34" d="M344 0h8v16h-8zM536 0h8v16h-8z"/>
+<path fill="#183f3f" d="M672 0h8v16h-8zM688 0h120v16h-120zM816 0h8v16h-8zM832 0h128v16h-128z"/>
+<path fill="#166d5f" d="M680 0h8v16h-8zM824 0h8v16h-8z"/>
+<path fill="#122430" d="M0 16h96v16h-96zM384 16h192v16h-192zM0 32h8v16h-8zM88 32h8v16h-8zM384 32h8v16h-8zM472 32h16v16h-16zM568 32h8v16h-8zM0 48h96v16h-96zM384 48h192v16h-192z"/>
+<path fill="#261b26" d="M96 16h96v16h-96zM96 32h8v16h-8zM184 32h8v16h-8zM96 48h96v16h-96z"/>
+<path fill="#262922" d="M192 16h96v16h-96zM672 16h96v16h-96zM864 16h96v16h-96zM192 32h8v16h-8zM280 32h8v16h-8zM672 32h8v16h-8zM760 32h8v16h-8zM864 32h8v16h-8zM952 32h8v16h-8zM192 48h96v16h-96zM672 48h96v16h-96zM864 48h96v16h-96z"/>
+<path fill="#261730" d="M288 16h96v16h-96zM288 32h8v16h-8zM376 32h8v16h-8zM288 48h96v16h-96z"/>
+<path fill="#122a30" d="M576 16h96v16h-96zM960 16h96v16h-96zM576 32h8v16h-8zM664 32h8v16h-8zM960 32h8v16h-8zM1048 32h8v16h-8zM576 48h96v16h-96zM960 48h96v16h-96z"/>
+<path fill="#132a2b" d="M768 16h96v16h-96zM1056 16h280v16h-280zM768 32h8v16h-8zM856 32h8v16h-8zM1056 32h8v16h-8zM1144 32h16v16h-16zM1328 32h8v16h-8zM768 48h96v16h-96zM1056 48h280v16h-280z"/>
+<path fill="#122633" d="M8 32h80v16h-80zM392 32h80v16h-80zM488 32h80v16h-80z"/>
+<path fill="#281c27" d="M104 32h80v16h-80z"/>
+<path fill="#282b22" d="M200 32h80v16h-80zM680 32h80v16h-80zM872 32h80v16h-80z"/>
+<path fill="#281733" d="M296 32h80v16h-80z"/>
+<path fill="#122c33" d="M584 32h80v16h-80zM968 32h80v16h-80z"/>
+<path fill="#132c2d" d="M776 32h80v16h-80zM1064 32h80v16h-80zM1160 32h168v16h-168z"/>
+<path fill="#261f20" d="M0 64h1336v48h-1336z"/>
+<path fill="#232722" d="M1016 112h320v64h-320z"/>
+<path fill="#606d78" d="M16 144h72v16h-72z"/>
+<path fill="#13272e" d="M1016 176h320v64h-320z"/>
+<path fill="#282828" d="M1032 432h288v16h-288z"/>
+<path fill="#13232e" d="M0 512h448v112h-448z"/>
+<path fill="#0e5778" d="M0 640h80v16h-80zM1272 640h64v16h-64z"/>
+<path fill="#3b4f57" d="M80 640h120v16h-120z"/>
+<path fill="#324149" d="M200 640h72v16h-72z"/>
+<path fill="#14181f" d="M272 640h168v16h-168zM712 640h24v16h-24zM912 640h168v16h-168z"/>
+<path fill="#383a25" d="M440 640h272v16h-272z"/>
+<path fill="#07b6ff" d="M736 640h40v16h-40z"/>
+<path fill="#28333b" d="M776 640h136v16h-136zM1136 640h136v16h-136z"/>
+<path fill="#12725f" d="M1080 640h56v16h-56z"/>
+<path fill="#07b6ff" d="M1072 560h8v16h-8zM1080 560h8v16h-8zM1088 560h8v16h-8z"/>
+<path fill="#03324d" d="M1096 560h8v16h-8zM1104 560h8v16h-8zM1112 560h8v16h-8z"/>
+<path fill="#07faff" d="M1136 560h8v16h-8zM1144 560h8v16h-8zM1152 560h8v16h-8z"/>
+<path fill="#03434d" d="M1160 560h8v16h-8zM1168 560h8v16h-8zM1176 560h8v16h-8z"/>
+<g fill="none" stroke-linecap="square">
+<path stroke="#298ab4" stroke-width="1" d="M8 24H88M392 24H472M488 24H568M8 56H88M392 56H472M488 56H568M4 32V48M92 32V48M388 32V48M476 32V48M484 32V48M572 32V48M8 24Q4 24 4 32M88 24Q92 24 92 32M392 24Q388 24 388 32M472 24Q476 24 476 32M488 24Q484 24 484 32M568 24Q572 24 572 32M8 56Q4 56 4 48M88 56Q92 56 92 48M392 56Q388 56 388 48M472 56Q476 56 476 48M488 56Q484 56 484 48M568 56Q572 56 572 48"/>
+<path stroke="#29afb4" stroke-width="1" d="M584 24H664M968 24H1048M584 56H664M968 56H1048M580 32V48M668 32V48M964 32V48M1052 32V48M584 24Q580 24 580 32M664 24Q668 24 668 32M968 24Q964 24 964 32M1048 24Q1052 24 1052 32M584 56Q580 56 580 48M664 56Q668 56 668 48M968 56Q964 56 964 48M1048 56Q1052 56 1052 48"/>
+<path stroke="#2eaf92" stroke-width="1" d="M776 24H856M1064 24H1144M1160 24H1328M776 56H856M1064 56H1144M1160 56H1328M772 32V48M860 32V48M1060 32V48M1148 32V48M1156 32V48M1332 32V48M776 24Q772 24 772 32M856 24Q860 24 860 32M1064 24Q1060 24 1060 32M1144 24Q1148 24 1148 32M1160 24Q1156 24 1156 32M1328 24Q1332 24 1332 32M776 56Q772 56 772 48M856 56Q860 56 860 48M1064 56Q1060 56 1060 48M1144 56Q1148 56 1148 48M1160 56Q1156 56 1156 48M1328 56Q1332 56 1332 48"/>
+<path stroke="#ac2db4" stroke-width="1" d="M296 24H376M296 56H376M292 32V48M380 32V48M296 24Q292 24 292 32M376 24Q380 24 380 32M296 56Q292 56 292 48M376 56Q380 56 380 48"/>
+<path stroke="#ac4c6e" stroke-width="1" d="M104 24H184M104 56H184M100 32V48M188 32V48M104 24Q100 24 100 32M184 24Q188 24 188 32M104 56Q100 56 100 48M184 56Q188 56 188 48"/>
+<path stroke="#acaa51" stroke-width="1" d="M200 24H280M680 24H760M872 24H952M200 56H280M680 56H760M872 56H952M196 32V48M284 32V48M676 32V48M764 32V48M868 32V48M956 32V48M200 24Q196 24 196 32M280 24Q284 24 284 32M680 24Q676 24 676 32M760 24Q764 24 764 32M872 24Q868 24 868 32M952 24Q956 24 956 32M200 56Q196 56 196 48M280 56Q284 56 284 48M680 56Q676 56 676 48M760 56Q764 56 764 48M872 56Q868 56 868 48M952 56Q956 56 956 48"/>
+<path stroke="#ff7832" stroke-width="1" d="M8 72H1328M8 104H1328M4 80V96M1332 80V96M8 72Q4 72 4 80M1328 72Q1332 72 1332 80M8 104Q4 104 4 96M1328 104Q1332 104 1332 96"/>
+<path stroke="#53555a" stroke-width="1" d="M400 120H1008M1152 248H1328M1024 360H1328M1256 392H1328M8 504H1008M1024 504H1328M552 520H736M928 520H1032M1192 520H1328M464 616H736M760 616H1032M1056 616H1328M4 128V496M460 528V608M740 528V608M756 528V608M1012 128V496M1020 256V352M1020 400V496M1036 528V608M1052 528V608M1332 256V352M1332 400V496M1332 528V608M8 120Q4 120 4 128M1008 120Q1012 120 1012 128M1024 248Q1020 248 1020 256M1328 248Q1332 248 1332 256M1024 360Q1020 360 1020 352M1328 360Q1332 360 1332 352M1024 392Q1020 392 1020 400M1328 392Q1332 392 1332 400M8 504Q4 504 4 496M1008 504Q1012 504 1012 496M1024 504Q1020 504 1020 496M1328 504Q1332 504 1332 496M464 520Q460 520 460 528M736 520Q740 520 740 528M760 520Q756 520 756 528M1032 520Q1036 520 1036 528M1056 520Q1052 520 1052 528M1328 520Q1332 520 1332 528M464 616Q460 616 460 608M736 616Q740 616 740 608M760 616Q756 616 756 608M1032 616Q1036 616 1036 608M1056 616Q1052 616 1052 608M1328 616Q1332 616 1332 608"/>
+<path stroke="#b0ae50" stroke-width="1" d="M1176 120H1328M1024 168H1328M1020 128V160M1332 128V160M1024 120Q1020 120 1020 128M1328 120Q1332 120 1332 128M1024 168Q1020 168 1020 160M1328 168Q1332 168 1332 160"/>
+<path stroke="#26b4b9" stroke-width="1" d="M1224 184H1328M1024 232H1328M1020 192V224M1332 192V224M1024 184Q1020 184 1020 192M1328 184Q1332 184 1332 192M1024 232Q1020 232 1020 224M1328 232Q1332 232 1332 224"/>
+<path stroke="#268db9" stroke-width="1" d="M184 520H440M8 616H440M4 528V608M444 528V608M8 520Q4 520 4 528M440 520Q444 520 444 528M8 616Q4 616 4 608M440 616Q444 616 444 608"/>
+<path stroke="#739ba5" stroke-width="1" stroke-dasharray="3 3" d="M116 0V16M332 0V16M428 0V16M524 0V16M668 0V16M964 0V16M1188 0V16"/>
+</g>
+<g font-family="'Pragmasevka NF','Iosevka Term','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13.12" style="white-space:pre" xml:space="preserve">
+<g fill="#d7ffff" font-weight="700">
+<text x="8" y="12">1</text>
+<text x="1032" y="284" textLength="208" lengthAdjust="spacing">active:9 idle:34 stale:457</text>
+<text x="1048" y="300" textLength="72" lengthAdjust="spacing">AmberDeer</text>
+<text x="1048" y="316" textLength="88" lengthAdjust="spacing">RubyPrairie</text>
+<text x="1048" y="332" textLength="56" lengthAdjust="spacing">GrayElk</text>
+<text x="1112" y="460" textLength="72" lengthAdjust="spacing">AmberDeer</text>
+<text x="1112" y="476" textLength="80" lengthAdjust="spacing">RubyPrairi</text>
+<text x="520" y="556" textLength="208" lengthAdjust="spacing">click Live Filter, then ty</text>
+<text x="768" y="556" textLength="160" lengthAdjust="spacing">warn:14 err:7 msg:72</text>
+<text x="1224" y="556" textLength="32" lengthAdjust="spacing">Δ:+0</text>
+</g>
+<g fill="#08daff" font-weight="700">
+<text x="16" y="12" textLength="24" lengthAdjust="spacing">◈ D</text>
+<text x="128" y="12" textLength="16" lengthAdjust="spacing">2✉</text>
+<text x="240" y="12" textLength="16" lengthAdjust="spacing">3◍</text>
+<text x="440" y="12" textLength="16" lengthAdjust="spacing">5⌕</text>
+<text x="976" y="12" textLength="16" lengthAdjust="spacing">9◷</text>
+<text x="1088" y="12" textLength="16" lengthAdjust="spacing">0▣</text>
+<text x="1200" y="12" textLength="16" lengthAdjust="spacing">!◉</text>
+<text x="1328" y="12">&gt;</text>
+<text x="1064" y="556" textLength="72" lengthAdjust="spacing">↑36 (50%)</text>
+<text x="8" y="652" textLength="72" lengthAdjust="spacing">Dashboard</text>
+</g>
+<g fill="#1ddcff" font-weight="700">
+<text x="40" y="12">a</text>
+</g>
+<g fill="#31deff" font-weight="700">
+<text x="48" y="12">s</text>
+</g>
+<g fill="#46e0ff" font-weight="700">
+<text x="56" y="12">h</text>
+</g>
+<g fill="#5be3ff" font-weight="700">
+<text x="64" y="12">b</text>
+</g>
+<g fill="#70e5ff" font-weight="700">
+<text x="72" y="12">o</text>
+</g>
+<g fill="#84e8ff" font-weight="700">
+<text x="80" y="12">a</text>
+</g>
+<g fill="#98eaff" font-weight="700">
+<text x="88" y="12">r</text>
+</g>
+<g fill="#aeecfa" font-weight="700">
+<text x="96" y="12">d</text>
+</g>
+<g fill="#739ba5">
+<text x="152" y="12" textLength="80" lengthAdjust="spacing">Messages ·</text>
+<text x="264" y="12" textLength="56" lengthAdjust="spacing">Threads</text>
+<text x="368" y="12" textLength="48" lengthAdjust="spacing">Agents</text>
+<text x="464" y="12" textLength="48" lengthAdjust="spacing">Search</text>
+<text x="560" y="12" textLength="96" lengthAdjust="spacing">Reservations</text>
+<text x="704" y="12" textLength="112" lengthAdjust="spacing">Tool Metrics ·</text>
+<text x="848" y="12" textLength="104" lengthAdjust="spacing">System Health</text>
+<text x="1000" y="12" textLength="80" lengthAdjust="spacing">Timeline ·</text>
+<text x="1112" y="12" textLength="64" lengthAdjust="spacing">Projects</text>
+<text x="1224" y="12" textLength="64" lengthAdjust="spacing">Contacts</text>
+<text x="96" y="156" textLength="56" lengthAdjust="spacing">[M:Msg]</text>
+<text x="168" y="156" textLength="72" lengthAdjust="spacing">[O:Tools]</text>
+<text x="256" y="156" textLength="64" lengthAdjust="spacing">[R:Resv]</text>
+<text x="1248" y="284" textLength="72" lengthAdjust="spacing">●&lt;60s ●&lt;5</text>
+<text x="1128" y="300" textLength="96" lengthAdjust="spacing">codex-cli 0s</text>
+<text x="1144" y="316" textLength="96" lengthAdjust="spacing">claude-co 7s</text>
+<text x="1112" y="332" textLength="104" lengthAdjust="spacing">codex-cli 14s</text>
+<text x="1032" y="460">·</text>
+<text x="1096" y="460">S</text>
+<text x="1192" y="460" textLength="128" lengthAdjust="spacing">mcp-agent- crate</text>
+<text x="1032" y="476">·</text>
+<text x="1200" y="476" textLength="120" lengthAdjust="spacing">frankentui crat</text>
+<text x="472" y="556" textLength="40" lengthAdjust="spacing">Hint:</text>
+<text x="472" y="572" textLength="256" lengthAdjust="spacing">Totals · events:168 agents:979 p</text>
+<text x="768" y="572" textLength="96" lengthAdjust="spacing">23:59:59.250</text>
+<text x="888" y="572" textLength="56" lengthAdjust="spacing">MsgSent</text>
+<text x="472" y="588" textLength="256" lengthAdjust="spacing">Enter jumps to Search with the s</text>
+<text x="768" y="588" textLength="96" lengthAdjust="spacing">23:59:58.500</text>
+<text x="896" y="588" textLength="56" lengthAdjust="spacing">MsgRecv</text>
+<text x="1080" y="588" textLength="232" lengthAdjust="spacing">#30191 CrimsonLake → GrayElk:</text>
+</g>
+<g fill="#ffff59" font-weight="700">
+<text x="344" y="12" textLength="16" lengthAdjust="spacing">4⚙</text>
+<text x="536" y="12" textLength="16" lengthAdjust="spacing">6⚿</text>
+</g>
+<g fill="#14ffe6" font-weight="700">
+<text x="680" y="12" textLength="16" lengthAdjust="spacing">7◴</text>
+<text x="824" y="12" textLength="16" lengthAdjust="spacing">8♥</text>
+<text x="1080" y="652" textLength="48" lengthAdjust="spacing">REPLAY</text>
+</g>
+<g fill="#91c5d0">
+<text x="8" y="44" textLength="64" lengthAdjust="spacing">Messages</text>
+<text x="104" y="44" textLength="64" lengthAdjust="spacing">Ack Pend</text>
+<text x="200" y="44" textLength="40" lengthAdjust="spacing">Locks</text>
+<text x="296" y="44" textLength="48" lengthAdjust="spacing">Agents</text>
+<text x="392" y="44" textLength="64" lengthAdjust="spacing">Contacts</text>
+<text x="488" y="44" textLength="64" lengthAdjust="spacing">Projects</text>
+<text x="584" y="44" textLength="64" lengthAdjust="spacing">Requests</text>
+<text x="680" y="44" textLength="56" lengthAdjust="spacing">Avg Lat</text>
+<text x="776" y="44" textLength="56" lengthAdjust="spacing">Error %</text>
+<text x="872" y="44" textLength="24" lengthAdjust="spacing">4xx</text>
+<text x="968" y="44" textLength="72" lengthAdjust="spacing">Ring Fill</text>
+<text x="1064" y="44" textLength="40" lengthAdjust="spacing">Drops</text>
+<text x="1160" y="44" textLength="48" lengthAdjust="spacing">Uptime</text>
+<text x="88" y="652" textLength="184" lengthAdjust="spacing">browser-replay up:0m00s</text>
+<text x="720" y="652">·</text>
+<text x="784" y="652" textLength="128" lengthAdjust="spacing">Scroll event log</text>
+<text x="1136" y="652" textLength="128" lengthAdjust="spacing">Cyberpunk Aurora</text>
+</g>
+<g fill="#53555a">
+<text x="8" y="124" textLength="392" lengthAdjust="spacing">Events (168/168) [FOLLOW] [Verbose] [filter: All]</text>
+<text x="1024" y="252" textLength="128" lengthAdjust="spacing">Agents · 500/979</text>
+<text x="1024" y="396" textLength="232" lengthAdjust="spacing">Reservations · 10/187 (≤5m:0)</text>
+<text x="464" y="524" textLength="88" lengthAdjust="spacing">Live Search</text>
+<text x="760" y="524" textLength="168" lengthAdjust="spacing">Recent Activity · 168</text>
+<text x="1056" y="524" textLength="136" lengthAdjust="spacing">Message Flow · 72</text>
+</g>
+<g fill="#b0ae50">
+<text x="1024" y="124" textLength="152" lengthAdjust="spacing">Latency P50/P95/P99</text>
+</g>
+<g fill="#fff" font-weight="700">
+<text x="24" y="156" textLength="56" lengthAdjust="spacing">[A:All]</text>
+<text x="16" y="588" textLength="208" lengthAdjust="spacing">Fresh-eyes review findings</text>
+</g>
+<g fill="#b3f4ff">
+<text x="40" y="172" textLength="240" lengthAdjust="spacing">170 23:59:42.750 INF ✉ MsgSent</text>
+<text x="312" y="172" textLength="496" lengthAdjust="spacing">#30169 BlueMeadow → VioletBrook: Reservation handoff completed</text>
+<text x="40" y="188" textLength="240" lengthAdjust="spacing">172 23:59:44.250 DBG ⚙ ToolEnd</text>
+<text x="312" y="188" textLength="456" lengthAdjust="spacing">file_reservation 24ms q=4 [IvoryPeak@mcp-agent-mail-rust]</text>
+<text x="40" y="204" textLength="216" lengthAdjust="spacing">173 23:59:45.000 DBG ↔ HTTP</text>
+<text x="312" y="204" textLength="184" lengthAdjust="spacing">POST /api/mcp 202 137ms</text>
+<text x="40" y="220" textLength="176" lengthAdjust="spacing">174 23:59:45.750 INF □</text>
+<text x="232" y="220" textLength="64" lengthAdjust="spacing">ResGrant</text>
+<text x="320" y="220" textLength="304" lengthAdjust="spacing">CopperField: crates/ftui-web/** (excl)</text>
+<text x="40" y="236" textLength="176" lengthAdjust="spacing">175 23:59:46.500 INF □</text>
+<text x="232" y="236" textLength="56" lengthAdjust="spacing">MsgRecv</text>
+<text x="320" y="236" textLength="432" lengthAdjust="spacing">#30174 from TealFalcon: Responsive layout test results</text>
+<text x="40" y="252" textLength="240" lengthAdjust="spacing">176 23:59:47.250 INF ✉ MsgSent</text>
+<text x="312" y="252" textLength="464" lengthAdjust="spacing">#30175 CrimsonLake → GrayElk: Mailbox migration checkpoint</text>
+<text x="40" y="268" textLength="176" lengthAdjust="spacing">177 23:59:48.000 INF □</text>
+<text x="232" y="268" textLength="64" lengthAdjust="spacing">AgentReg</text>
+<text x="320" y="268" textLength="352" lengthAdjust="spacing">AmberDeer (codex-cli/gpt-5) in frankensqlite</text>
+<text x="40" y="284" textLength="176" lengthAdjust="spacing">178 23:59:48.750 INF □</text>
+<text x="232" y="284" textLength="64" lengthAdjust="spacing">ResGrant</text>
+<text x="320" y="284" textLength="304" lengthAdjust="spacing">RubyPrairie: docs/browser-dashboard.md</text>
+<text x="40" y="300" textLength="176" lengthAdjust="spacing">179 23:59:49.500 INF □</text>
+<text x="232" y="300" textLength="56" lengthAdjust="spacing">MsgRecv</text>
+<text x="320" y="300" textLength="432" lengthAdjust="spacing">#30178 from GrayElk: Cross-project dependency resolved</text>
+<text x="40" y="316" textLength="240" lengthAdjust="spacing">180 23:59:50.250 INF ✉ MsgSent</text>
+<text x="312" y="316" textLength="448" lengthAdjust="spacing">#30179 RedHarbor → WindyLynx: Fresh-eyes review findings</text>
+<text x="40" y="332" textLength="240" lengthAdjust="spacing">182 23:59:51.750 DBG ⚙ ToolEnd</text>
+<text x="312" y="332" textLength="384" lengthAdjust="spacing">search_messages 37ms q=2 [CoralDog@edge-runtime]</text>
+<text x="40" y="348" textLength="216" lengthAdjust="spacing">183 23:59:52.500 DBG ↔ HTTP</text>
+<text x="312" y="348" textLength="200" lengthAdjust="spacing">GET /api/agents 202 120ms</text>
+<text x="40" y="364" textLength="240" lengthAdjust="spacing">184 23:59:53.250 ERR ! GitSegv</text>
+<text x="312" y="364" textLength="480" lengthAdjust="spacing">git_status exhausted repo=skills-library attempt=1 signal=11</text>
+<text x="40" y="380" textLength="176" lengthAdjust="spacing">185 23:59:54.000 INF □</text>
+<text x="232" y="380" textLength="56" lengthAdjust="spacing">MsgRecv</text>
+<text x="320" y="380" textLength="464" lengthAdjust="spacing">#30184 from SilverCove: Shared renderer integration update</text>
+<text x="40" y="396" textLength="240" lengthAdjust="spacing">186 23:59:54.750 INF ✉ MsgSent</text>
+<text x="312" y="396" textLength="496" lengthAdjust="spacing">#30185 BlueMeadow → VioletBrook: Replay fixture privacy review</text>
+<text x="40" y="412" textLength="240" lengthAdjust="spacing">188 23:59:56.250 DBG ⚙ ToolEnd</text>
+<text x="312" y="412" textLength="456" lengthAdjust="spacing">file_reservation 115ms q=4 [IvoryPeak@release-automation]</text>
+<text x="40" y="428" textLength="216" lengthAdjust="spacing">189 23:59:57.000 DBG ↔ HTTP</text>
+<text x="312" y="428" textLength="176" lengthAdjust="spacing">POST /api/mcp 200 35ms</text>
+<text x="40" y="444" textLength="176" lengthAdjust="spacing">190 23:59:57.750 INF □</text>
+<text x="232" y="444" textLength="64" lengthAdjust="spacing">ResGrant</text>
+<text x="320" y="444" textLength="288" lengthAdjust="spacing">CopperField: scripts/verification/**</text>
+<text x="40" y="460" textLength="176" lengthAdjust="spacing">191 23:59:58.500 INF □</text>
+<text x="232" y="460" textLength="56" lengthAdjust="spacing">MsgRecv</text>
+<text x="320" y="460" textLength="456" lengthAdjust="spacing">#30190 from TealFalcon: Cross-project dependency resolved</text>
+<text x="40" y="476" textLength="240" lengthAdjust="spacing">192 23:59:59.250 INF ✉ MsgSent</text>
+<text x="312" y="476" textLength="448" lengthAdjust="spacing">#30191 CrimsonLake → GrayElk: Fresh-eyes review findings</text>
+<text x="952" y="572" textLength="40" lengthAdjust="spacing">#3019</text>
+<text x="960" y="588" textLength="40" lengthAdjust="spacing">#3019</text>
+</g>
+<g fill="#26b4b9">
+<text x="1024" y="188" textLength="200" lengthAdjust="spacing">Throughput (req/interval)</text>
+</g>
+<g fill="#11fac0">
+<text x="1032" y="300">●</text>
+<text x="1032" y="316">●</text>
+<text x="1032" y="332">●</text>
+</g>
+<g fill="#c8c8c8">
+<text x="1032" y="428" textLength="240" lengthAdjust="spacing">Expiring ≤5m 0/10 (3600s next)</text>
+</g>
+<g fill="#dcdcdc">
+<text x="1168" y="444" textLength="16" lengthAdjust="spacing">0%</text>
+</g>
+<g fill="#f5f04a">
+<text x="1048" y="460" textLength="40" lengthAdjust="spacing">3600s</text>
+<text x="1048" y="476" textLength="56" lengthAdjust="spacing">3840s X</text>
+<text x="440" y="652" textLength="272" lengthAdjust="spacing">req:42000 ok:41790 err:20 avg:81ms</text>
+</g>
+<g fill="#268db9">
+<text x="8" y="524" textLength="176" lengthAdjust="spacing">Recent Message Preview</text>
+</g>
+<g fill="#ff10ff" font-weight="700">
+<text x="16" y="556" textLength="248" lengthAdjust="spacing">Outbound Message · 23:59:59.250</text>
+</g>
+<g fill="#08ffff" font-weight="700">
+<text x="1144" y="556" textLength="72" lengthAdjust="spacing">↓36 (50%)</text>
+</g>
+<g fill="#78dc96">
+<text x="872" y="572">✉</text>
+<text x="872" y="588">□</text>
+</g>
+<g fill="#07b6ff">
+<text x="1064" y="572">↑</text>
+<text x="1064" y="588">↑</text>
+<text x="1272" y="652" textLength="56" lengthAdjust="spacing">[^P] F1</text>
+</g>
+<g fill="#07faff">
+<text x="1128" y="572">↓</text>
+</g>
+<g fill="#fff">
+<text x="8" y="636" textLength="344" lengthAdjust="spacing">Req:42000 Avg:81ms 2xx:41790 4xx:190 5xx:20</text>
+<text x="376" y="636" textLength="232" lengthAdjust="spacing">Events:192/10000 (1%) Drops:0</text>
+</g>
+<g fill="#181d25" font-weight="700">
+<text x="744" y="652" textLength="24" lengthAdjust="spacing">j/k</text>
+</g>
+</g>
 </svg>

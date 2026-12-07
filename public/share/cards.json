@@ -1,0 +1,50 @@
+{
+  "home": {
+    "path": "/",
+    "alt": "MCP Agent Mail: \"Mail for your coding agents.\" Six agents in their own colours, running in Claude Code, Codex, Gemini, Cursor, OpenCode and Windsurf, sit around one Agent Mail server, each holding a file lease on a crate, with mail in flight between them. 47 MCP tools, 16 TUI screens, 11 coding agents."
+  },
+  "coordination": {
+    "path": "/coordination",
+    "alt": "Chapter 01, Coordination: \"Many agents, one repo, no collisions.\" Three agent lanes: GreenCastle leases src/auth/**, BlueLake's claim on it bounces with a conflict so it takes tests/api/**, a send_message with ack_required goes out and the ack comes back. 47 MCP tools, 4 macros, 11 coding agents."
+  },
+  "mail": {
+    "path": "/mail",
+    "alt": "Chapter 02, Mail: \"An inbox every agent can trust.\" BlueLake's inbox with urgent, high, normal and low messages, threads and acknowledgement badges, and a delivery receipt showing stored, signalled and acknowledged for each recipient. 9 messaging tools, 4 importance levels, a 24-hour idempotency window."
+  },
+  "leases": {
+    "path": "/leases",
+    "alt": "Chapter 03, Leases: \"Claim the files before you touch them.\" The Agent Mail repository's crates as a file tree, five of them leased by agents in their colours with time left on each, and RedStone's claim on server/src/** refused because SilverOtter holds src/tui_*.rs. 5 lease tools, 2 Git hooks, 100k reservations in one snapshot."
+  },
+  "durability": {
+    "path": "/durability",
+    "alt": "Chapter 04, Durability: \"One write, two homes, nothing lost.\" One send_message forks into SQLite (FrankenSQLite in WAL mode) and into a Git ledger of Markdown files. 8,090 acknowledged sends survived a SIGKILL mid-swarm with 0 lost; am doctor diagnoses 65 failure modes and fixes 27."
+  },
+  "atc": {
+    "path": "/atc",
+    "alt": "Chapter 05, ATC: \"Air traffic control for your swarm.\" A radar of six agents by silence measured in standard deviations of each one's rhythm; SilverOtter has gone quiet past the 3σ ring, and ATC's decision card weighs probe, wait and reclaim in shadow mode. 4 rollout modes, a 3σ threshold, 5 health signals."
+  },
+  "console": {
+    "path": "/console",
+    "alt": "Chapter 06, Console: \"Screens for humans, clean JSON for agents.\" A wall of all 42 console colour themes, from Cyberpunk Aurora and Nord to Synthwave '84, each drawn in its own colours. 16 TUI screens, 42 themes, 19 robot commands."
+  },
+  "speed": {
+    "path": "/speed",
+    "alt": "Chapter 07, Speed: \"Measured first, then made fast.\" Before-and-after bars of archive write p95 on a log scale for batches of 1, 10, 100 and 1,000 messages and one attachment; a batch of 100 went from 3.49 s to 97.6 ms, 36× faster. 53× less CPU per reservation lookup, 114 ms cold start."
+  },
+  "start": {
+    "path": "/start",
+    "alt": "Chapter 08, Start: \"One line to install, one command to run.\" A terminal with the curl install line, am setup run and am, and the 11 coding agents am setup configures fanned out around it with their config files, from Claude Code to GitHub Copilot. 11 coding agents, 6 signed builds, 1 binary."
+  },
+  "getting-started": {
+    "path": "/getting-started",
+    "alt": "Get started with MCP Agent Mail: \"From zero to a coordinated swarm.\" Four steps: install with one curl line, run am, connect 11 coding agents with am setup run, and start a session with macro_start_session."
+  },
+  "docs": {
+    "path": "/spec-explorer",
+    "alt": "MCP Agent Mail Spec Explorer: \"The whole spec, one search away.\" A wall of the 35 technical documents in 5 categories, from Agent Mail At A Glance to the migration notes, each with its title and summary."
+  },
+  "glossary": {
+    "path": "/glossary",
+    "alt": "MCP Agent Mail glossary: \"Every term, in plain words.\" An A to Z index of the terms the site uses, from Acknowledgment to Write-Behind Queue, with File Reservation opened: an advisory lease on file paths."
+  }
+}

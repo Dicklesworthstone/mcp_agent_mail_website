@@ -1,0 +1,284 @@
+/* Before and after: paired bars on one log time axis, 1 ms to 20 s. */
+
+.root {
+  container-type: inline-size;
+  --decades: 4.30103; /* log10(20 s / 1 ms) */
+  --cols: 8.4rem minmax(0, 1fr) 6.6rem 5.4rem;
+  --gap: 0.9rem;
+}
+
+/* ---- Toolbar: the percentile switch and the key ---- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.4rem;
+}
+.seg {
+  position: relative;
+}
+.seg label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 0.78rem;
+  font: 600 0.84rem/1 var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.seg label:hover {
+  color: #fff;
+}
+.seg input:checked + label {
+  background: color-mix(in srgb, var(--chapter) 17%, transparent);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 42%, transparent);
+}
+.seg input:focus-visible + label {
+  outline: 2px solid var(--k-amber);
+  outline-offset: 2px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.key i {
+  width: 1.3rem;
+  height: 0.5rem;
+  border-radius: 2px;
+}
+.kBefore {
+  background: rgb(195 204 217 / 0.3);
+}
+.kAfter {
+  background: var(--chapter);
+}
+
+/* ---- Groups and rows ---- */
+.groups {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.2rem;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  font: 600 0.7rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter) 72%, #fff);
+}
+.context {
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-areas: "label track vals ratio";
+  column-gap: var(--gap);
+  align-items: center;
+  padding-block: 0.35rem;
+}
+.label {
+  grid-area: label;
+  font-size: 0.88rem;
+  font-weight: 550;
+  line-height: 1.3;
+  color: var(--soft);
+}
+
+/* The track: decade gridlines, then the two bars, each a full-width block scaled from the left. */
+.track {
+  grid-area: track;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  align-self: stretch;
+  min-height: 2.2rem;
+  margin-block: -0.35rem;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px calc(100% / var(--decades)));
+  pointer-events: none;
+}
+.track i {
+  position: relative;
+  display: block;
+  height: 0.58rem;
+  border-radius: 0 2px 2px 0;
+  transform-origin: left center;
+  transform: scaleX(var(--v));
+  transition: transform 0.75s var(--ease);
+}
+.before {
+  --v: var(--b);
+  background: rgb(195 204 217 / 0.3);
+}
+.after {
+  --v: var(--b);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--chapter) 62%, transparent), var(--chapter));
+  transition-delay: 0.06s;
+}
+.root:has(input[value="p50"]:checked) .track i {
+  --v: var(--a);
+}
+
+/* Text that follows the switch. */
+.root:has(input[value="p50"]:checked) [data-stat="p95"],
+.root:has(input[value="p95"]:checked) [data-stat="p50"] {
+  display: none;
+}
+
+.vals {
+  grid-area: vals;
+  display: grid;
+  justify-items: end;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.vBefore {
+  color: var(--faint);
+}
+.vAfter {
+  color: #fff;
+}
+.arrow {
+  display: none;
+  color: var(--faint);
+}
+.ratio {
+  grid-area: ratio;
+  display: grid;
+  justify-items: end;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.ratio b {
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--chapter);
+}
+.ratio > span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.stat {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+.date {
+  white-space: nowrap;
+}
+
+/* ---- The shared axis ---- */
+.axis {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line-2);
+}
+.axisName {
+  font: 500 0.68rem/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ticks {
+  position: relative;
+  height: 1.1rem;
+}
+.ticks span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.path {
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  color: var(--soft);
+}
+
+/* ---- Bars grow in once the figure comes into view ---- */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) :global(.reveal):not(:global(.seen)) .track i {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track i {
+    transition: none;
+  }
+}
+
+/* ---- Narrow: label and ratio on one line, the bars full width under them ---- */
+@container (max-width: 33rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label ratio"
+      "track track"
+      "vals vals";
+    row-gap: 0.3rem;
+    padding-block: 0.55rem 0.4rem;
+  }
+  .track {
+    min-height: 1.5rem;
+    margin-block: 0;
+  }
+  .vals {
+    display: flex;
+    gap: 0.45rem;
+    justify-content: flex-start;
+  }
+  .arrow {
+    display: inline;
+  }
+  .ratio {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+  .ratio b {
+    font-size: 1rem;
+  }
+  .axis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axisName {
+    order: 2;
+    margin-top: 0.35rem;
+  }
+}

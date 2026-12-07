@@ -47,6 +47,7 @@ import { cn, isInternalHref, isTextInputLike, toSafeHref } from "@/lib/utils";
 import {
   specDocs,
   specCategories,
+  specHeadingId,
   type SpecDoc,
   type SpecCategory,
   resolveSpecDocFromHref,
@@ -58,17 +59,18 @@ import { Magnetic } from "@/components/motion-wrapper";
 import SpecSearch from "./spec-search";
 
 const categoryIcons: Record<SpecCategory, ComponentType<{ className?: string }>> = {
-  "Core Concepts": BookOpen,
-  "Coordination Flows": Network,
-  "Storage & Search": Search,
-  "Interface Surfaces": Shield,
-  "Reliability & Safety": AlertTriangle,
-  "Migration & Parity": RefreshCw,
+  README: BookOpen,
+  Operations: RefreshCw,
+  "ATC & Health": AlertTriangle,
+  Architecture: Network,
+  Development: Shield,
 };
 
+// The copies are the Rust repo's own Markdown, hard-wrapped at about 80 columns: a single
+// newline is a space, as on GitHub.
 marked.setOptions({
   gfm: true,
-  breaks: true,
+  breaks: false,
 });
 
 const CATEGORY_COUNTS: Record<SpecCategory, number> = Object.fromEntries(
@@ -76,7 +78,8 @@ const CATEGORY_COUNTS: Record<SpecCategory, number> = Object.fromEntries(
 ) as Record<SpecCategory, number>;
 
 const PANEL_TRANSITION = { duration: 0.24, ease: "easeOut" } as const;
-const SPEC_DOC_FILENAME_PATTERN = /^[A-Za-z0-9._-]+\.md$/;
+/** A registered file under public/spec-docs/, optionally in one sub-folder ("current/X.md"). */
+const SPEC_DOC_FILENAME_PATTERN = /^(?:[a-z0-9-]+\/)?[A-Za-z0-9._-]+\.md$/;
 const DOC_QUERY_PARAM = "doc";
 const CATEGORY_QUERY_PARAM = "category";
 const SEARCH_QUERY_PARAM = "q";
@@ -281,7 +284,7 @@ async function loadSpecDocSource(filename: string, signal?: AbortSignal): Promis
     throw new Error("Invalid spec document filename");
   }
 
-  const response = await fetch(`/spec-docs/${encodeURIComponent(filename)}`, { signal });
+  const response = await fetch(`/spec-docs/${filename.split("/").map(encodeURIComponent).join("/")}`, { signal });
   if (!response.ok) {
     throw new Error(`Failed to load ${filename}`);
   }
@@ -289,14 +292,7 @@ async function loadSpecDocSource(filename: string, signal?: AbortSignal): Promis
   return response.text();
 }
 
-function slugifyHeading(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/["']/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+const slugifyHeading = specHeadingId;
 
 function extractFragmentId(href: string): string | null {
   const hashIndex = href.indexOf("#");
@@ -447,7 +443,8 @@ function parseSpecDoc(markdown: string): ParsedSpecDoc {
   const tokens = marked.lexer(markdown).filter((token) => token.type !== "space") as MarkdownToken[];
   const workingTokens = [...tokens];
 
-  if (workingTokens[0]?.type === "heading") {
+  // The document's own title: the header above the reader already shows it.
+  if (workingTokens[0]?.type === "heading" && workingTokens[0].depth === 1) {
     workingTokens.shift();
   }
 

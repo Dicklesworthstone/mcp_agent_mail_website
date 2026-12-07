@@ -1,0 +1,194 @@
+{
+  "clients": [
+    {
+      "config": "~/.claude.json",
+      "files": [
+        {
+          "description": "Claude Code project-local MCP config (active profile; secrets)",
+          "path": "~/.claude.json",
+          "scope": "user"
+        },
+        {
+          "description": "Claude Code user-level MCP config (active profile mcpServers)",
+          "path": "~/.claude.json",
+          "scope": "user"
+        },
+        {
+          "description": "Claude Code hooks (git-tracked)",
+          "path": ".claude/settings.json",
+          "scope": "project"
+        }
+      ],
+      "id": "claude",
+      "name": "Claude Code",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2429"
+    },
+    {
+      "config": "~/.codex/config.toml",
+      "files": [
+        {
+          "description": "Codex CLI TOML config (~/.codex/config.toml)",
+          "path": "~/.codex/config.toml",
+          "scope": "user"
+        }
+      ],
+      "id": "codex",
+      "name": "Codex CLI",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2447"
+    },
+    {
+      "config": "cursor.mcp.json",
+      "files": [
+        {
+          "description": "Cursor project-local MCP config",
+          "path": "cursor.mcp.json",
+          "scope": "project"
+        },
+        {
+          "description": "Cursor user-level MCP config",
+          "path": "~/.cursor/mcp.json",
+          "scope": "user"
+        }
+      ],
+      "id": "cursor",
+      "name": "Cursor",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2430"
+    },
+    {
+      "config": "gemini.mcp.json",
+      "files": [
+        {
+          "description": "Gemini CLI project-local MCP config",
+          "path": "gemini.mcp.json",
+          "scope": "project"
+        },
+        {
+          "description": "Gemini CLI user-level MCP config",
+          "path": "~/.gemini/settings.json",
+          "scope": "user"
+        }
+      ],
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2473"
+    },
+    {
+      "config": ".omp/mcp.json",
+      "files": [
+        {
+          "description": "Oh My Pi (OMP) project-local MCP config",
+          "path": ".omp/mcp.json",
+          "scope": "project"
+        },
+        {
+          "description": "Oh My Pi (OMP) active-profile MCP config",
+          "path": "~/.omp/agent/mcp.json",
+          "scope": "user"
+        }
+      ],
+      "id": "omp",
+      "name": "Oh My Pi (OMP)",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2474"
+    },
+    {
+      "config": "agy.mcp.json",
+      "files": [
+        {
+          "description": "Antigravity (agy) project-local MCP config",
+          "path": "agy.mcp.json",
+          "scope": "project"
+        },
+        {
+          "description": "Antigravity (agy) user-level MCP config (~/.gemini/config/mcp_config.json)",
+          "path": "~/.gemini/config/mcp_config.json",
+          "scope": "user"
+        }
+      ],
+      "id": "antigravity",
+      "name": "Antigravity (agy)",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2475"
+    },
+    {
+      "config": "opencode.json",
+      "files": [
+        {
+          "description": "OpenCode project-local MCP config",
+          "path": "opencode.json",
+          "scope": "project"
+        }
+      ],
+      "id": "opencode",
+      "name": "OpenCode",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2476"
+    },
+    {
+      "config": "factory.mcp.json",
+      "files": [
+        {
+          "description": "Factory Droid project-local MCP config",
+          "path": "factory.mcp.json",
+          "scope": "project"
+        },
+        {
+          "description": "Factory Droid user-level MCP config",
+          "path": "~/.factory/mcp.json",
+          "scope": "user"
+        }
+      ],
+      "id": "factory",
+      "name": "Factory Droid",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2489"
+    },
+    {
+      "config": "cline.mcp.json",
+      "files": [
+        {
+          "description": "Cline project-local MCP config",
+          "path": "cline.mcp.json",
+          "scope": "project"
+        }
+      ],
+      "id": "cline",
+      "name": "Cline",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2431"
+    },
+    {
+      "config": "windsurf.mcp.json",
+      "files": [
+        {
+          "description": "Windsurf project-local MCP config",
+          "path": "windsurf.mcp.json",
+          "scope": "project"
+        }
+      ],
+      "id": "windsurf",
+      "name": "Windsurf",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2439"
+    },
+    {
+      "config": ".vscode/mcp.json",
+      "files": [
+        {
+          "description": "GitHub Copilot MCP config",
+          "path": ".vscode/mcp.json",
+          "scope": "project"
+        }
+      ],
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "source": "crates/mcp-agent-mail-core/src/setup.rs:2490"
+    }
+  ],
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "note": "scope=project paths are relative to the project checkout; user paths are under the home directory. User-level files are skipped with --skip-user-config.",
+  "sources": {
+    "clients": "crates/mcp-agent-mail-core/src/setup.rs:89",
+    "files": "crates/mcp-agent-mail-core/src/setup.rs:2409",
+    "names": "crates/mcp-agent-mail-core/src/setup.rs:142"
+  }
+}

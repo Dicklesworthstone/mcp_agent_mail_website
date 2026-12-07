@@ -1,0 +1,377 @@
+.root {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  gap: 1.4rem;
+}
+@container (min-width: 660px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* ---------- The tree ---------- */
+.treeBox {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: rgb(0 0 0 / 0.24);
+  overflow: hidden;
+}
+.treeHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  font: 500 0.68rem/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.treeHead span:first-child {
+  color: var(--soft);
+}
+.tree {
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  font: 400 0.72rem/1.2 var(--mono);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.65rem;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend i {
+  display: block;
+  width: 0.85rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+.kExcl {
+  background: color-mix(in srgb, var(--soft) 22%, transparent);
+  box-shadow: inset 3px 0 0 var(--soft);
+}
+.kShared {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--soft) 30%, transparent) 0 2px, transparent 2px 5px);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--soft) 70%, transparent);
+}
+.legend .kClaim {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline: 0.2rem;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--claimant);
+}
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.15rem;
+  min-height: 1.4rem;
+  padding: 0.14rem 0.7rem 0.14rem calc(1.45rem + var(--depth) * 0.95rem);
+  color: var(--muted);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+.path {
+  min-width: 0;
+  white-space: nowrap;
+}
+.dir .path {
+  color: var(--soft);
+  font-weight: 500;
+}
+
+/* A lease: a tint and a rule in the holder's colour; shared leases are hatched. */
+.held,
+.heldShared {
+  background: color-mix(in srgb, var(--holder) 9%, transparent);
+}
+.heldShared {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--holder) 14%, transparent) 0 3px,
+    transparent 3px 8px
+  );
+}
+.held::before,
+.heldShared::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--holder);
+}
+.heldShared::before {
+  background: repeating-linear-gradient(180deg, var(--holder) 0 4px, transparent 4px 7px);
+}
+
+/* The claim being tried: a diamond in the claimant's colour; a clash turns it red. */
+.mark {
+  position: absolute;
+  left: 0.62rem;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  transform: rotate(45deg) scale(0.4);
+  opacity: 0;
+  background: var(--claimant);
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease);
+}
+.claimed .mark {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+.claimed .path {
+  color: #fff;
+}
+.clash {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--refuse) 65%, transparent);
+  background: color-mix(in srgb, var(--refuse) 13%, transparent);
+}
+.clash .mark {
+  background: var(--refuse);
+  box-shadow: 0 0 8px var(--refuse);
+}
+
+.lease {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--soft);
+  transition: box-shadow 0.25s;
+}
+.lease b {
+  font-weight: 600;
+}
+.leaseHit {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--refuse) 75%, transparent);
+  background: rgb(5 8 13 / 0.6);
+}
+.ttl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.reason {
+  color: var(--faint);
+}
+.ring {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+}
+.ringTrack {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 2.2;
+}
+.ringFill {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.renewed {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #0b1a17;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chapter) 45%, transparent);
+  color: color-mix(in srgb, var(--chapter) 70%, #fff);
+  pointer-events: none;
+  animation: renewed 2.6s var(--ease) forwards;
+}
+@keyframes renewed {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  12%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .renewed {
+    display: none;
+  }
+  .ringFill,
+  .row,
+  .mark {
+    transition: none;
+  }
+}
+
+/* On a narrow tree the lease label takes its own line under the folder it covers. */
+@container (max-width: 520px) {
+  .lease {
+    margin-left: 0;
+    flex-basis: 100%;
+    padding-left: 0;
+  }
+}
+
+/* ---------- Controls ---------- */
+.side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.ctl {
+  display: grid;
+  gap: 0.45rem;
+}
+.label {
+  font: 500 0.66rem/1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.agents button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding-inline: 0.7rem;
+  font-size: 0.8rem;
+}
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.globs {
+  display: grid;
+  gap: 0.3rem;
+}
+.globs button {
+  display: block;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgb(0 0 0 / 0.22);
+  text-align: left;
+  color: var(--muted);
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+.globs button code {
+  font: 500 0.7rem/1.35 var(--mono);
+  overflow-wrap: anywhere;
+}
+.globs button:hover {
+  color: #fff;
+  border-color: var(--line-3);
+}
+.globs button[aria-pressed="true"] {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--chapter) 55%, transparent);
+  background: color-mix(in srgb, var(--chapter) 11%, transparent);
+}
+
+/* ---------- The answer ---------- */
+.verdict {
+  min-height: 9.5rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.9rem;
+  background: rgb(0 0 0 / 0.3);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--soft);
+  transition: border-color 0.25s;
+}
+.verdict.ok {
+  border-color: rgb(95 211 141 / 0.35);
+}
+.verdict.bad {
+  border-color: rgb(255 107 129 / 0.4);
+}
+.verdict code {
+  font-size: 0.76rem;
+  color: #e6edf7;
+  overflow-wrap: anywhere;
+}
+.vhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+.clock {
+  font: 500 0.66rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.holders {
+  display: grid;
+  gap: 0.55rem;
+}
+.why {
+  color: var(--muted);
+}
+
+.reply pre {
+  height: 12.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+.reply :global(.well-head) span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-width: 659px) {
+  .reply pre {
+    height: 15rem;
+  }
+}

@@ -1,0 +1,753 @@
+{
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "modes": [
+    {
+      "autoFixable": false,
+      "description": "Agent profile dirs are orphaned (parent project missing/unrecognized) OR have missing/unparseable `profile.json` (manual triage)",
+      "id": "fm-archive-state-files-agent-profile-anomalies",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:720",
+      "subsystem": "archive_state_files",
+      "title": "Agent profile anomalies"
+    },
+    {
+      "autoFixable": false,
+      "description": "Archive-vs-DB drift: archive project identities with no DB row, OR archive message-count diverges from DB count (manual: pick authoritative side; reconstruct DB from archive or restore/rebuild archive from backup/DB evidence)",
+      "id": "fm-archive-state-files-archive-db-drift-anomalies",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:729",
+      "subsystem": "archive_state_files",
+      "title": "Archive DB drift anomalies"
+    },
+    {
+      "autoFixable": false,
+      "description": "DB rows for agent profiles / file reservations reference archive artifacts that are missing or disagree with DB fields (pre-commit guard impact; manual: pick authoritative side; reconstruct DB from archive or restore/rebuild artifacts)",
+      "id": "fm-archive-state-files-archive-identity-artifact-mismatches",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:738",
+      "subsystem": "archive_state_files",
+      "title": "Archive identity artifact mismatches"
+    },
+    {
+      "autoFixable": false,
+      "description": "DB rows reference canonical message files / per-agent mailbox copies that are missing or out of sync on disk (data-loss signal; manual: pick authoritative side; reconstruct DB from archive or restore/rebuild archive artifacts)",
+      "id": "fm-archive-state-files-archive-message-artifact-anomalies",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:747",
+      "subsystem": "archive_state_files",
+      "title": "Archive message artifact anomalies"
+    },
+    {
+      "autoFixable": false,
+      "description": "Archive `messages/YYYY/MM/` tree has invalid date directories OR non-.md files (breaks FTS V3 + archive replay; manual: rename/quarantine)",
+      "id": "fm-archive-state-files-archive-message-dir-structure-anomalies",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:756",
+      "subsystem": "archive_state_files",
+      "title": "Archive message dir structure anomalies"
+    },
+    {
+      "autoFixable": false,
+      "description": "Two or more archive .md files resolve to the same positive message_id — breaks thread reconstruction + ack accounting (manual triage + quarantine)",
+      "id": "fm-archive-state-files-duplicate-canonical-message-ids",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:765",
+      "subsystem": "archive_state_files",
+      "title": "Duplicate canonical message IDs"
+    },
+    {
+      "autoFixable": false,
+      "description": "Per-project git archives have excessive loose objects or no pack files (performance/inode pressure; manual: run `am doctor pack-archive`)",
+      "id": "fm-archive-state-files-loose-object-bloat-no-pack",
+      "op": "detect-only",
+      "severity": "P3",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:774",
+      "subsystem": "archive_state_files",
+      "title": "Loose object bloat no pack"
+    },
+    {
+      "autoFixable": false,
+      "description": "Archive .md files with missing / unparseable / invalid-id / incomplete JSON frontmatter — breaks canonical-id mapping + FTS V3 indexing (manual: inspect, fix, reparse)",
+      "id": "fm-archive-state-files-malformed-message-frontmatter",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:783",
+      "subsystem": "archive_state_files",
+      "title": "Malformed message frontmatter"
+    },
+    {
+      "autoFixable": true,
+      "description": "Repo .gitignore missing `.doctor/` so per-run artifacts get committed",
+      "id": "fm-archive-state-files-missing-doctor-gitignore-entry",
+      "op": "Op::AppendFile",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:792",
+      "subsystem": "archive_state_files",
+      "title": "Missing doctor gitignore entry"
+    },
+    {
+      "autoFixable": false,
+      "description": "Shared or legacy project archive HEAD is missing / empty / symlinked / dangling — preserve the database and Git history, then restore an authoritative HEAD or repository backup",
+      "id": "fm-archive-state-files-missing-head-or-broken-git-shape",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:801",
+      "subsystem": "archive_state_files",
+      "title": "Missing HEAD or broken Git shape"
+    },
+    {
+      "autoFixable": true,
+      "description": "Mailbox archive contains projects whose `project.json` is missing OR has malformed JSON / missing required fields — partial auto-fix rewrites Invalid entries when DB-aware scan supplied `canonical_human_key`; Missing entries + Invalid-without-canonical stay manual (operator-supplied truth)",
+      "id": "fm-archive-state-files-missing-or-malformed-project-json",
+      "op": "Op::WriteFile",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:810",
+      "subsystem": "archive_state_files",
+      "title": "Missing or malformed project JSON"
+    },
+    {
+      "autoFixable": true,
+      "description": "Legacy id-N.json file-reservation archive artifacts are migrated to generation-stamped id-N-g<generation>.json keys only after live DB (project,id) verification; foreign-generation artifacts and redundant legacy duplicates are quarantined through mutate(), preserving bytes for am doctor undo.",
+      "id": "fm-archive-state-files-reservation-artifact-generation-normalize",
+      "op": "Op::WriteFile + Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:819",
+      "subsystem": "archive_state_files",
+      "title": "Reservation artifact generation normalize"
+    },
+    {
+      "autoFixable": true,
+      "description": "Stale .git/index.lock whose holder PID is dead",
+      "id": "fm-archive-state-files-stale-archive-lock-from-dead-pid",
+      "op": "Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:828",
+      "subsystem": "archive_state_files",
+      "title": "Stale archive lock from dead PID"
+    },
+    {
+      "autoFixable": true,
+      "description": "Stale .git/HEAD.lock / packed-refs.lock / refs/**/*.lock files",
+      "id": "fm-archive-state-files-stale-head-or-ref-update-lock",
+      "op": "Op::Rename",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:837",
+      "subsystem": "archive_state_files",
+      "title": "Stale HEAD or ref update lock"
+    },
+    {
+      "autoFixable": true,
+      "description": "Orphaned `.git/objects/pack/tmp_pack_*` files left by an interrupted gc/repack (hard reboot / OOM mid-pack) — wasted disk + inode pressure; auto-fix quarantines each stale temp pack via Op::Rename (reversible via `am doctor undo`)",
+      "id": "fm-archive-state-files-stale-tmp-pack-from-interrupted-gc",
+      "op": "Op::Rename",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:846",
+      "subsystem": "archive_state_files",
+      "title": "Stale tmp pack from interrupted GC"
+    },
+    {
+      "autoFixable": false,
+      "description": "Mailbox archive contains project entries rooted at ephemeral paths (/tmp, /var/tmp, tmp-XXXX) — leakage from test runs; manual review + archive-normalize",
+      "id": "fm-archive-state-files-suspicious-ephemeral-archive-root",
+      "op": "detect-only",
+      "severity": "P3",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:855",
+      "subsystem": "archive_state_files",
+      "title": "Suspicious ephemeral archive root"
+    },
+    {
+      "autoFixable": true,
+      "description": "Mailbox archive contains unexpected symlinks (possible filesystem tampering / migration artifact) — auto-fix quarantines each via symlink-aware Op::Rename (moved, never dereferenced; removes exfil vector, preserves link for forensics; reversible via `am doctor undo`)",
+      "id": "fm-archive-state-files-unexpected-symlink-in-archive",
+      "op": "Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:864",
+      "subsystem": "archive_state_files",
+      "title": "Unexpected symlink in archive"
+    },
+    {
+      "autoFixable": false,
+      "description": "storage.sqlite3 is empty / truncated / fails PRAGMA quick_check (manual reconstruct required)",
+      "id": "fm-db-state-files-empty-or-truncated-db",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:873",
+      "subsystem": "db_state_files",
+      "title": "Empty or truncated DB"
+    },
+    {
+      "autoFixable": true,
+      "description": "inbox_stats materialized aggregate drifts from ground-truth message_recipients counts (rebuild via Op::DbExec)",
+      "id": "fm-db-state-files-inbox-stats-divergence",
+      "op": "Op::DbExec",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:882",
+      "subsystem": "db_state_files",
+      "title": "Inbox stats divergence"
+    },
+    {
+      "autoFixable": false,
+      "description": "PRAGMA integrity_check reports malformed pages (slow check; opt-in via --only; recovery via `am doctor reconstruct`)",
+      "id": "fm-db-state-files-integrity-page-malformed",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:891",
+      "subsystem": "db_state_files",
+      "title": "Integrity page malformed"
+    },
+    {
+      "autoFixable": true,
+      "description": "storage.sqlite3 retains legacy FTS5 tables/triggers/views after Search V3 migration — auto-fix drops them via Op::DbExec in dependency order (TRIGGER → VIEW → TABLE); reversible via `am doctor undo` (whole-DB-file backup)",
+      "id": "fm-db-state-files-legacy-fts-residue",
+      "op": "Op::DbExec",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:900",
+      "subsystem": "db_state_files",
+      "title": "Legacy FTS residue"
+    },
+    {
+      "autoFixable": true,
+      "description": "PRAGMA foreign_key_check reports orphan child rows (stale file_reservations/file_reservation_releases auto-fix via DbExec quarantine; message history preserved)",
+      "id": "fm-db-state-files-orphan-foreign-key-rows",
+      "op": "Op::DbExec",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:909",
+      "subsystem": "db_state_files",
+      "title": "Orphan foreign key rows"
+    },
+    {
+      "autoFixable": false,
+      "description": "automatic recovery is circuit-broken after repeated same-content failures; operator intervention required",
+      "id": "fm-db-state-files-recovery-breaker-tripped",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:918",
+      "subsystem": "db_state_files",
+      "title": "Recovery breaker tripped"
+    },
+    {
+      "autoFixable": true,
+      "description": "File reservation SQLite rows and stable archive JSON artifacts disagree on holder, released_ts, active status, etc. Auto-fix reconciles the two #112 drift classes through the reversible mutate() chokepoint — release is monotonic (released wins, sync the lagging store) and the immutable acquire-time archive wins for the holder of a still-active reservation (when that agent is registered) — and quarantines cross-project global-id collisions; path/exclusive/thread/missing-archive/unresolved-holder drift stays detect-only for manual reconcile.",
+      "id": "fm-db-state-files-reservation-db-archive-parity",
+      "op": "Op::DbExec + Op::WriteFile + Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:927",
+      "subsystem": "db_state_files",
+      "title": "Reservation DB archive parity"
+    },
+    {
+      "autoFixable": false,
+      "description": "pool init SQL is missing `PRAGMA autocommit_retain = OFF` (durable visibility silently degraded; rebuild required)",
+      "id": "fm-db-state-files-retained-autocommit-leak",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:936",
+      "subsystem": "db_state_files",
+      "title": "Retained autocommit leak"
+    },
+    {
+      "autoFixable": false,
+      "description": "DB user_version != compiled SCHEMA_VERSION (forward migration via `am serve` restart; newer-on-disk requires binary upgrade)",
+      "id": "fm-db-state-files-schema-version-mismatch",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:945",
+      "subsystem": "db_state_files",
+      "title": "Schema version mismatch"
+    },
+    {
+      "autoFixable": false,
+      "description": "SQLite -wal/-shm sidecar is a symlink (WAL writes redirected; manual quarantine)",
+      "id": "fm-db-state-files-sqlite-sidecar-symlink",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:958",
+      "subsystem": "db_state_files",
+      "title": "SQLite sidecar symlink"
+    },
+    {
+      "autoFixable": false,
+      "description": "TEXT-typed timestamps from Python writer poison i64 columns (boot migration / reconstruct required)",
+      "id": "fm-db-state-files-text-timestamp-contamination",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:967",
+      "subsystem": "db_state_files",
+      "title": "Text timestamp contamination"
+    },
+    {
+      "autoFixable": true,
+      "description": "storage.sqlite3 has journal_mode != 'wal' (reader/writer lock contention)",
+      "id": "fm-db-state-files-wal-mode-disabled",
+      "op": "Op::DbExec",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:976",
+      "subsystem": "db_state_files",
+      "title": "WAL mode disabled"
+    },
+    {
+      "autoFixable": false,
+      "description": "WAL/SHM sidecars drift from main DB (asymmetric, header-only, stale, or boot-quarantine pile-up)",
+      "id": "fm-db-state-files-wal-shm-sidecar-drift",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:985",
+      "subsystem": "db_state_files",
+      "title": "WAL SHM sidecar drift"
+    },
+    {
+      "autoFixable": true,
+      "description": "storage.sqlite3 has world/group-readable mode (leaks all message bodies)",
+      "id": "fm-db-state-files-world-readable-storage-db",
+      "op": "Op::Chmod",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:994",
+      "subsystem": "db_state_files",
+      "title": "World readable storage DB"
+    },
+    {
+      "autoFixable": true,
+      "description": ".doctor/latest symlink points at a non-existent runs/<id> directory",
+      "id": "fm-doctor-state-files-dangling-latest-symlink",
+      "op": "Op::SymlinkAtomic",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1003",
+      "subsystem": "doctor_state_files",
+      "title": "Dangling latest symlink"
+    },
+    {
+      "autoFixable": true,
+      "description": "scaffold-time-death .doctor/runs/<id> dirs (no report.json, no recorded actions) wedge `am doctor health` at exit 1",
+      "id": "fm-doctor-state-files-orphan-run-dirs",
+      "op": "Op::Rename",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1012",
+      "subsystem": "doctor_state_files",
+      "title": "Orphan run dirs"
+    },
+    {
+      "autoFixable": false,
+      "description": "AM_GIT_BINARY override points at a missing / non-file / non-executable path",
+      "id": "fm-environment_toolchain-am-git-binary-points-at-missing-file",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1021",
+      "subsystem": "environment_toolchain",
+      "title": "am Git binary points at missing file"
+    },
+    {
+      "autoFixable": false,
+      "description": "git 2.51.0 (segfault under multi-process load) with no AM_GIT_BINARY override",
+      "id": "fm-environment_toolchain-known-bad-git-no-override",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1030",
+      "subsystem": "environment_toolchain",
+      "title": "Known bad Git no override"
+    },
+    {
+      "autoFixable": false,
+      "description": "$HOME/.local/bin missing from PATH in non-interactive / login shell contexts (am works in terminal but fails for cron, ssh, systemd; manual shell rc edit)",
+      "id": "fm-environment_toolchain-login-shell-path-leak",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1039",
+      "subsystem": "environment_toolchain",
+      "title": "Login shell path leak"
+    },
+    {
+      "autoFixable": false,
+      "description": "Multiple distinct `am` binaries on PATH (first-match wins; ensure ~/.local/bin precedes others)",
+      "id": "fm-environment_toolchain-path-order-shadows-am",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1048",
+      "subsystem": "environment_toolchain",
+      "title": "Path order shadows am"
+    },
+    {
+      "autoFixable": false,
+      "description": "Recovery-debris repo tree (`*_recovered_*`) in a common project root (path/version confusion; operator confirms canonical tree — never auto-deleted)",
+      "id": "fm-environment_toolchain-recovered-tree-shadow",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1057",
+      "subsystem": "environment_toolchain",
+      "title": "Recovered tree shadow"
+    },
+    {
+      "autoFixable": false,
+      "description": "Cached git binary path/SHA drifted from live disk state (binary swapped after cache validation; manual: restart serve or wait 24h TTL)",
+      "id": "fm-environment_toolchain-stale-am-git-binary-cache",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1066",
+      "subsystem": "environment_toolchain",
+      "title": "Stale am Git binary cache"
+    },
+    {
+      "autoFixable": false,
+      "description": "Agent-mail plugin is installed at `hooks.d/<hook>/` but the chain runner is missing OR lacks our sentinel — `git commit` silently bypasses the guard; manual: re-run `am install-precommit-guard` (auto-fix needs the installer's render fn pub'd)",
+      "id": "fm-guard_install-chain-runner-missing-or-stale",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1075",
+      "subsystem": "guard_install",
+      "title": "Chain runner missing or stale"
+    },
+    {
+      "autoFixable": false,
+      "description": "Foreign hook manager (husky / lefthook / pre-commit-framework) clobbered the agent-mail chain runner at the active pre-commit — guard is COMPLETELY absent from `git commit`; auto-fix via Op::Rename foreign-aside + re-install deferred",
+      "id": "fm-guard_install-foreign-runner-overwrite",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1084",
+      "subsystem": "guard_install",
+      "title": "Foreign runner overwrite"
+    },
+    {
+      "autoFixable": false,
+      "description": "Agent-mail chain-runner is installed at a hooks dir that is NOT the currently active dir (`core.hooksPath` changed after install) — `git commit` silently bypasses the guard; auto-fix via Op::Rename to quarantine deferred",
+      "id": "fm-guard_install-hooks-path-divergence",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1093",
+      "subsystem": "guard_install",
+      "title": "Hooks path divergence"
+    },
+    {
+      "autoFixable": true,
+      "description": "Pre-commit / pre-push guard hook(s) lack user-exec bit (POSIX): `git commit` silently bypasses the agent-mail guard. Auto-fix chmods each entry to 0o755 via the chokepoint; reversible via `am doctor undo`",
+      "id": "fm-guard_install-plugin-not-executable",
+      "op": "Op::Chmod",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1102",
+      "subsystem": "guard_install",
+      "title": "Plugin not executable"
+    },
+    {
+      "autoFixable": false,
+      "description": "Agent-mail guard path(s) under the hooks dir are symlinks (installer always writes regular files) — possible filesystem tampering / attacker aliasing; auto-fix via Op::Rename symlink-aside + reinstall deferred",
+      "id": "fm-guard_install-plugin-symlink-replacement",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1111",
+      "subsystem": "guard_install",
+      "title": "Plugin symlink replacement"
+    },
+    {
+      "autoFixable": true,
+      "description": "Build-slot lease JSON files are expired but unreleased, leaving ghost occupied slots — auto-fix rewrites `released_ts` to `now_iso` via Op::WriteFile through the chokepoint (UPDATE-only — never deletes; reversible via `am doctor undo`)",
+      "id": "fm-identity_contacts_state-build-slot-lease-expired",
+      "op": "Op::WriteFile",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1120",
+      "subsystem": "identity_contacts_state",
+      "title": "Build slot lease expired"
+    },
+    {
+      "autoFixable": true,
+      "description": "Codex config.toml missing or too-short startup_timeout_sec (boot races mcp-agent-mail cold start) — auto-fix sets startup_timeout_sec on the existing mcp_agent_mail entry via format-preserving toml_edit; entry-absent stays manual (am setup)",
+      "id": "fm-mcp-config-files-codex-startup-timeout-too-short",
+      "op": "Op::WriteFile",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1129",
+      "subsystem": "mcp_config_files",
+      "title": "Codex startup timeout too short"
+    },
+    {
+      "autoFixable": true,
+      "description": "JSON/JSONC MCP config files contain more than one agent-mail server entry across supported container/alias keys — partial auto-fix rewrites strict `.json` configs when canonical `(mcpServers, mcp-agent-mail)` is present; `.jsonc`/`.json5` configs and canonical-missing configs stay manual",
+      "id": "fm-mcp-config-files-duplicate-aliased-server-entries",
+      "op": "Op::WriteFile",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1138",
+      "subsystem": "mcp_config_files",
+      "title": "Duplicate aliased server entries"
+    },
+    {
+      "autoFixable": true,
+      "description": "Timestamped MCP config backups (`*.<YYYYMMDD>_<HHMMSS>.bak`) with token-shape content + world/group-readable mode — auto-fix chmods each to 0o600 via the chokepoint (defense-in-depth; reversible via `am doctor undo`)",
+      "id": "fm-mcp-config-files-quarantined-bak-files-with-tokens",
+      "op": "Op::Chmod",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1147",
+      "subsystem": "mcp_config_files",
+      "title": "Quarantined .bak files with tokens"
+    },
+    {
+      "autoFixable": true,
+      "description": "MCP client JSON config has stale bearer token (rotated since config write)",
+      "id": "fm-mcp-config-files-stale-bearer-token-skew",
+      "op": "Op::WriteFile",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1156",
+      "subsystem": "mcp_config_files",
+      "title": "Stale bearer token skew"
+    },
+    {
+      "autoFixable": true,
+      "description": "MCP client config still uses Python launcher for mcp_agent_mail — auto-fix swaps the launcher command to the canonical Rust binary (stdio preserved) in `.json`/`.toml` configs; `.jsonc`/`.json5` stay manual",
+      "id": "fm-mcp-config-files-stale-python-launcher-entry",
+      "op": "Op::WriteFile",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1165",
+      "subsystem": "mcp_config_files",
+      "title": "Stale Python launcher entry"
+    },
+    {
+      "autoFixable": true,
+      "description": "MCP client JSON config has wrong mcp-agent-mail URL (port/host/scheme/path)",
+      "id": "fm-mcp-config-files-wrong-http-url-or-scheme",
+      "op": "Op::WriteFile",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1174",
+      "subsystem": "mcp_config_files",
+      "title": "Wrong HTTP URL or scheme"
+    },
+    {
+      "autoFixable": false,
+      "description": "a live foreign process (legacy Python mcp_agent_mail server) is holding storage.sqlite3 open or its advisory lock — an uncoordinated co-resident writer that corrupts the DB (detect-only; doctor never kills foreign processes)",
+      "id": "fm-runtime-processes-coresident-db-writer",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1183",
+      "subsystem": "runtime_processes",
+      "title": "Coresident DB writer"
+    },
+    {
+      "autoFixable": false,
+      "description": "listener.pid or its parent directory shape exposes symlink/permission TOCTOU signals (manual security triage)",
+      "id": "fm-runtime-processes-pid-hint-symlink-toctou",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1192",
+      "subsystem": "runtime_processes",
+      "title": "PID hint symlink TOCTOU"
+    },
+    {
+      "autoFixable": false,
+      "description": "Configured HTTP_HOST:HTTP_PORT cannot be bound because it is occupied or invalid (am serve-http would fail to bind)",
+      "id": "fm-runtime-processes-port-bound-by-foreign-process",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1201",
+      "subsystem": "runtime_processes",
+      "title": "Port bound by foreign process"
+    },
+    {
+      "autoFixable": false,
+      "description": "service-manager view diverges from runtime reality (active-but-no-server, MainPID-not-owner, unmanaged server, bind mismatch, or Python shadow) — surfaces the unified process-owner model (detect-only)",
+      "id": "fm-runtime-processes-service-manager-divergence",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1210",
+      "subsystem": "runtime_processes",
+      "title": "Service manager divergence"
+    },
+    {
+      "autoFixable": true,
+      "description": "Stale listener.pid hint file (dead PID or old mtime)",
+      "id": "fm-runtime-processes-stale-listener-pid-hint",
+      "op": "Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1219",
+      "subsystem": "runtime_processes",
+      "title": "Stale listener PID hint"
+    },
+    {
+      "autoFixable": false,
+      "description": "listener.pid PID is a live Python interpreter (detect-only — auto-fixing the lock would cause the race it prevents; manual `kill <pid>` required)",
+      "id": "fm-runtime-processes-stale-python-server-shadow",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1228",
+      "subsystem": "runtime_processes",
+      "title": "Stale Python server shadow"
+    },
+    {
+      "autoFixable": false,
+      "description": "systemd keeps respawning agent-mail (NRestarts over threshold while churning) — a recurring crash hidden behind auto-restart (detect-only; doctor never restarts/kills the service)",
+      "id": "fm-runtime-processes-supervisor-respawn-loop",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1237",
+      "subsystem": "runtime_processes",
+      "title": "Supervisor respawn loop"
+    },
+    {
+      "autoFixable": false,
+      "description": "Inspect the serving Tantivy index under STORAGE_ROOT/search_index and any configured scoped Search V3 indexes for unreadable or incomplete metadata",
+      "id": "fm-search-index-state-corrupt-index",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1246",
+      "subsystem": "search_index_state",
+      "title": "Corrupt index"
+    },
+    {
+      "autoFixable": true,
+      "description": "Token-shape .env file committed to git OR present untracked with wide permissions (tracked lane is detect-only; untracked lane chmods to 0o600)",
+      "id": "fm-secrets-env-state-committed-env-file-in-repo",
+      "op": "Op::Chmod",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1255",
+      "subsystem": "secrets_env_state",
+      "title": "Committed .env file in repo"
+    },
+    {
+      "autoFixable": false,
+      "description": "HTTP_JWT_ENABLED=true but JWT verifier keys are missing or algorithm family is wrong (every request 401s)",
+      "id": "fm-secrets-env-state-jwt-enabled-without-keys",
+      "op": "detect-only",
+      "severity": "P0",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1264",
+      "subsystem": "secrets_env_state",
+      "title": "JWT enabled without keys"
+    },
+    {
+      "autoFixable": true,
+      "description": "Token-bearing .bak/.tmp/.orig backup with world/group-readable mode (target 0o600)",
+      "id": "fm-secrets_env_state-bak-tokens-readable",
+      "op": "Op::Chmod",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1273",
+      "subsystem": "secrets_env_state",
+      "title": ".bak tokens readable"
+    },
+    {
+      "autoFixable": true,
+      "description": "Share-export temp dirs or partial bundles remain after a crash — auto-fix quarantines each debris directory via directory Op::Rename into `<run-dir>/quarantine/share-debris/` (never deletes; reversible via `am doctor undo`)",
+      "id": "fm-share_export_state-half-finished-bundle-after-crash",
+      "op": "Op::Rename",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1282",
+      "subsystem": "share_export_state",
+      "title": "Half finished bundle after crash"
+    },
+    {
+      "autoFixable": false,
+      "description": "Published share bundle manifest attachment counts disagree with on-disk attachments (manual: re-export, do not patch counts in place)",
+      "id": "fm-share_export_state-scrub-marker-manifest-mismatch",
+      "op": "detect-only",
+      "severity": "P1",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1291",
+      "subsystem": "share_export_state",
+      "title": "Scrub marker manifest mismatch"
+    },
+    {
+      "autoFixable": false,
+      "description": "Share bundle has stale verify-live failure report (manual: re-run verify-live and redeploy or roll back remote target)",
+      "id": "fm-share_export_state-verify-live-failed-deploy",
+      "op": "detect-only",
+      "severity": "P2",
+      "source": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:1300",
+      "subsystem": "share_export_state",
+      "title": "Verify live failed deploy"
+    }
+  ],
+  "sources": {
+    "ids": "pub const FM_ID in crates/mcp-agent-mail-cli/src/doctor/fixers/<module>.rs",
+    "modes": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:718-1310",
+    "title": "derived from the failure-mode id (subsystem prefix removed)",
+    "verbs": "crates/mcp-agent-mail-cli/src/lib.rs:2609"
+  },
+  "subsystems": [
+    {
+      "autoFixable": 7,
+      "id": "archive_state_files",
+      "modes": 17
+    },
+    {
+      "autoFixable": 6,
+      "id": "db_state_files",
+      "modes": 14
+    },
+    {
+      "autoFixable": 1,
+      "id": "runtime_processes",
+      "modes": 7
+    },
+    {
+      "autoFixable": 0,
+      "id": "environment_toolchain",
+      "modes": 6
+    },
+    {
+      "autoFixable": 6,
+      "id": "mcp_config_files",
+      "modes": 6
+    },
+    {
+      "autoFixable": 1,
+      "id": "guard_install",
+      "modes": 5
+    },
+    {
+      "autoFixable": 2,
+      "id": "secrets_env_state",
+      "modes": 3
+    },
+    {
+      "autoFixable": 1,
+      "id": "share_export_state",
+      "modes": 3
+    },
+    {
+      "autoFixable": 2,
+      "id": "doctor_state_files",
+      "modes": 2
+    },
+    {
+      "autoFixable": 1,
+      "id": "identity_contacts_state",
+      "modes": 1
+    },
+    {
+      "autoFixable": 0,
+      "id": "search_index_state",
+      "modes": 1
+    }
+  ],
+  "verbs": [
+    "check",
+    "repair",
+    "backups",
+    "restore",
+    "reconstruct",
+    "drain",
+    "archive-scan",
+    "archive-verify",
+    "archive-normalize",
+    "fix",
+    "fix-orphan-refs",
+    "pack-archive",
+    "artifacts",
+    "reclaim",
+    "vacuum",
+    "support-bundle",
+    "capabilities",
+    "robot-docs",
+    "undo",
+    "ls",
+    "health",
+    "locks",
+    "triage",
+    "explain",
+    "selftest",
+    "write-selftest",
+    "mcp-selftest",
+    "fixers"
+  ]
+}

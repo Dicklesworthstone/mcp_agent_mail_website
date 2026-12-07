@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { siteConfig, getWebSiteJsonLd, getSoftwareApplicationJsonLd } from "@/lib/content";
 import { JsonLd } from "@/components/json-ld";
 import ClientShell from "@/components/client-shell";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,48 +19,24 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Each page sets its own canonical URL; the share images come from the opengraph-image and
+// twitter-image files beside each page, so none are named here.
 export const metadata: Metadata = {
   title: {
     default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: "/",
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-    ],
-  },
+  applicationName: siteConfig.name,
   openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: siteConfig.title,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
     creator: "@doodlestein",
-    images: [
-      {
-        url: "/twitter-image",
-        alt: siteConfig.title,
-      },
-    ],
   },
   robots: {
     index: true,
@@ -67,10 +45,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020a14",
+  themeColor: "#05080d",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
+
+/** Set before the first paint, so the blocks that rise into view start where they rise from. */
+const armMotion = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({
   children,
@@ -78,18 +60,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    // The font variables sit on <html>, where globals.css resolves --sans and --mono from them.
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: armMotion }} />
         <JsonLd data={getWebSiteJsonLd()} />
         <JsonLd data={getSoftwareApplicationJsonLd()} />
       </head>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
-        <a href="#main-content" className="skip-link">
-          Skip to main content
+      <body>
+        <a href="#main-content" className="skip">
+          Skip to content
         </a>
+        <SiteHeader />
         <ClientShell>{children}</ClientShell>
+        <SiteFooter />
       </body>
     </html>
   );

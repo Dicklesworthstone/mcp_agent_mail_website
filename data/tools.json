@@ -1,0 +1,1034 @@
+{
+  "clusters": [
+    {
+      "count": 4,
+      "id": "infrastructure"
+    },
+    {
+      "count": 11,
+      "id": "identity"
+    },
+    {
+      "count": 9,
+      "id": "messaging"
+    },
+    {
+      "count": 4,
+      "id": "contact"
+    },
+    {
+      "count": 5,
+      "id": "file_reservations"
+    },
+    {
+      "count": 2,
+      "id": "search"
+    },
+    {
+      "count": 4,
+      "id": "workflow_macros"
+    },
+    {
+      "count": 5,
+      "id": "product_bus"
+    },
+    {
+      "count": 3,
+      "id": "build_slots"
+    }
+  ],
+  "commandDetails": [
+    {
+      "description": "List pending, stale, or overdue message acknowledgements (nothing is sent)",
+      "name": "acks",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:794",
+      "subcommands": 3
+    },
+    {
+      "description": "First-turn cockpit for agents: identity, project, runtime hints, and next actions",
+      "name": "agent",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:419",
+      "subcommands": 1
+    },
+    {
+      "description": "Register, list, and inspect agent identities",
+      "name": "agents",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:921",
+      "subcommands": 10
+    },
+    {
+      "description": "Run a command while holding a build-slot file reservation",
+      "name": "am-run",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:888",
+      "subcommands": 0
+    },
+    {
+      "description": "Low-level control-plane utilities (build-slot environment inspection)",
+      "name": "amctl",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:882",
+      "subcommands": 1
+    },
+    {
+      "description": "Inspect and maintain the Git-backed message/reservation archive",
+      "name": "archive",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:776",
+      "subcommands": 3
+    },
+    {
+      "description": "ATC maintenance and backfill workflows",
+      "name": "atc",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:969",
+      "subcommands": 3
+    },
+    {
+      "description": "Query beads (issue tracker) status for the current project",
+      "name": "beads",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:945",
+      "subcommands": 4
+    },
+    {
+      "description": "Run native CLI benchmarks",
+      "name": "bench",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:729",
+      "subcommands": 0
+    },
+    {
+      "description": "Print the machine-readable CLI capabilities contract",
+      "name": "capabilities",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:409",
+      "subcommands": 0
+    },
+    {
+      "description": "Run the unified local pre-release quality gate",
+      "name": "check",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:682",
+      "subcommands": 0
+    },
+    {
+      "description": "Check agent inbox for unread messages (for git hooks and editor integrations)",
+      "name": "check-inbox",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:571",
+      "subcommands": 0
+    },
+    {
+      "description": "Run CI quality gates (format, lint, build, test)",
+      "name": "ci",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:701",
+      "subcommands": 0
+    },
+    {
+      "description": "Destructively wipe all Agent Mail state (optionally archiving first)",
+      "name": "clear-and-reset-everything",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:843",
+      "subcommands": 0
+    },
+    {
+      "description": "Inspect and edit Agent Mail configuration (`config atc` lists the `AM_ATC_*` knobs)",
+      "name": "config",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:865",
+      "subcommands": 3
+    },
+    {
+      "description": "Contact request/approve/reject/policy lifecycle",
+      "name": "contacts",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:939",
+      "subcommands": 4
+    },
+    {
+      "description": "Generate and insert Agent Mail documentation blurbs",
+      "name": "docs",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:909",
+      "subcommands": 1
+    },
+    {
+      "description": "Diagnose and repair mailbox, archive, and database health",
+      "name": "doctor",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:915",
+      "subcommands": 28
+    },
+    {
+      "description": "Run E2E test suites",
+      "name": "e2e",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:764",
+      "subcommands": 3
+    },
+    {
+      "description": "Reserve, renew, release, and inspect file reservations",
+      "name": "file_reservations",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:788",
+      "subcommands": 7
+    },
+    {
+      "description": "Feature-flag and tuning-knob registry: effective values, sources, defaults, docs",
+      "name": "flags",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:876",
+      "subcommands": 5
+    },
+    {
+      "description": "Flake triage: scan artifacts, reproduce failures, detect flaky tests",
+      "name": "flake-triage",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:963",
+      "subcommands": 3
+    },
+    {
+      "description": "Capture, verify, and inspect deterministic golden CLI artifacts",
+      "name": "golden",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:957",
+      "subcommands": 3
+    },
+    {
+      "description": "Install, check, and manage the pre-commit file-reservation guard hook",
+      "name": "guard",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:782",
+      "subcommands": 4
+    },
+    {
+      "description": "Direct alias for `am robot health`",
+      "name": "health",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:504",
+      "subcommands": 0
+    },
+    {
+      "description": "Direct alias for `am robot inbox`",
+      "name": "inbox",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:441",
+      "subcommands": 0
+    },
+    {
+      "description": "Read durable, restart-safe inbox delivery events for one recipient",
+      "name": "inbox-events",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:646",
+      "subcommands": 0
+    },
+    {
+      "description": "Legacy Python installation detection, migration/import, and status",
+      "name": "legacy",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:984",
+      "subcommands": 3
+    },
+    {
+      "description": "Run clippy lints across the workspace (`cargo clippy --all-targets -D warnings`)",
+      "name": "lint",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:759",
+      "subcommands": 0
+    },
+    {
+      "description": "List acknowledgement status for an agent's recent messages",
+      "name": "list-acks",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:800",
+      "subcommands": 0
+    },
+    {
+      "description": "List registered projects (optionally including their agents)",
+      "name": "list-projects",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:826",
+      "subcommands": 0
+    },
+    {
+      "description": "Composite workflow macros (session boot, thread prep, reservation cycles, contact handshake)",
+      "name": "macros",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:933",
+      "subcommands": 4
+    },
+    {
+      "description": "Send, read, search, reply to, and replay mailbox messages",
+      "name": "mail",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:897",
+      "subcommands": 11
+    },
+    {
+      "description": "Bulk mark-read for an agent's project inbox (GH#273)",
+      "name": "mark-all-read",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:609",
+      "subcommands": 0
+    },
+    {
+      "description": "Migrate or check the on-disk database format (with backup/rollback)",
+      "name": "migrate",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:810",
+      "subcommands": 0
+    },
+    {
+      "description": "Manage product records and link them to projects",
+      "name": "products",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:903",
+      "subcommands": 6
+    },
+    {
+      "description": "Manage projects: register, adopt, mark identity, and discovery",
+      "name": "projects",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:891",
+      "subcommands": 3
+    },
+    {
+      "description": "Release readiness evidence and operator verdicts",
+      "name": "release",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:723",
+      "subcommands": 1
+    },
+    {
+      "description": "Direct alias for `am robot reservations`",
+      "name": "reservations",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:475",
+      "subcommands": 0
+    },
+    {
+      "description": "Agent-optimized commands with TOON/JSON/Markdown output",
+      "name": "robot",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:975",
+      "subcommands": 19
+    },
+    {
+      "description": "Agent-targeted CLI docs and copy-paste workflow recipes",
+      "name": "robot-docs",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:978",
+      "subcommands": 1
+    },
+    {
+      "description": "Check for updates or self-update the binary",
+      "name": "self-update",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:994",
+      "subcommands": 0
+    },
+    {
+      "description": "Run the Agent Mail MCP server over streamable HTTP (with optional TUI)",
+      "name": "serve-http",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:376",
+      "subcommands": 0
+    },
+    {
+      "description": "Run the Agent Mail MCP server over stdio (for direct MCP client launch)",
+      "name": "serve-stdio",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:406",
+      "subcommands": 0
+    },
+    {
+      "description": "Cross-platform service management (systemd on Linux, launchd on macOS)",
+      "name": "service",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:1007",
+      "subcommands": 5
+    },
+    {
+      "description": "Detect coding agents and configure MCP server connections",
+      "name": "setup",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:951",
+      "subcommands": 2
+    },
+    {
+      "description": "Create, inspect, and import encrypted shareable mailbox bundles",
+      "name": "share",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:770",
+      "subcommands": 8
+    },
+    {
+      "description": "Direct alias for `am robot status`",
+      "name": "status",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:425",
+      "subcommands": 0
+    },
+    {
+      "description": "Direct alias for `am robot thread`",
+      "name": "thread",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:544",
+      "subcommands": 0
+    },
+    {
+      "description": "Inspect the MCP tool directory, schemas, and call metrics",
+      "name": "tooling",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:927",
+      "subcommands": 7
+    },
+    {
+      "description": "Non-interactive TUI snapshot dump — the freeze escape hatch (I6)",
+      "name": "tui-dump",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:528",
+      "subcommands": 0
+    },
+    {
+      "description": "Type-check the workspace without building binaries (`cargo check --all-targets`)",
+      "name": "typecheck",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:761",
+      "subcommands": 0
+    },
+    {
+      "description": "Upgrade helper: detect legacy install, import data, refresh setup",
+      "name": "upgrade",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:987",
+      "subcommands": 0
+    },
+    {
+      "description": "Run a standard verification lane through build-slot admission and rch",
+      "name": "verify",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:720",
+      "subcommands": 0
+    }
+  ],
+  "commands": [
+    "acks",
+    "agent",
+    "agents",
+    "am-run",
+    "amctl",
+    "archive",
+    "atc",
+    "beads",
+    "bench",
+    "capabilities",
+    "check",
+    "check-inbox",
+    "ci",
+    "clear-and-reset-everything",
+    "config",
+    "contacts",
+    "docs",
+    "doctor",
+    "e2e",
+    "file_reservations",
+    "flags",
+    "flake-triage",
+    "golden",
+    "guard",
+    "health",
+    "inbox",
+    "inbox-events",
+    "legacy",
+    "lint",
+    "list-acks",
+    "list-projects",
+    "macros",
+    "mail",
+    "mark-all-read",
+    "migrate",
+    "products",
+    "projects",
+    "release",
+    "reservations",
+    "robot",
+    "robot-docs",
+    "self-update",
+    "serve-http",
+    "serve-stdio",
+    "service",
+    "setup",
+    "share",
+    "status",
+    "thread",
+    "tooling",
+    "tui-dump",
+    "typecheck",
+    "upgrade",
+    "verify"
+  ],
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "macros": [
+    {
+      "description": "Macro helper that boots a project session: ensure project, register agent, optionally file_reservation paths, and fetch the latest inbox snapshot.",
+      "name": "macro_start_session",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:154"
+    },
+    {
+      "description": "Macro helper that aligns an agent with an existing thread by ensuring registration, summarising the thread, and fetching recent inbox context.",
+      "name": "macro_prepare_thread",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:327"
+    },
+    {
+      "description": "Reserve a set of file paths and optionally release them at the end of the workflow.",
+      "name": "macro_file_reservation_cycle",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:550"
+    },
+    {
+      "description": "Request contact permissions and optionally auto-approve plus send a welcome message.",
+      "name": "macro_contact_handshake",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:678"
+    }
+  ],
+  "resources": [
+    {
+      "description": "Inspect the server's current environment and HTTP settings.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:902",
+      "uri": "resource://config/environment"
+    },
+    {
+      "description": "Provide a clustered view of exposed MCP tools to combat option overload.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:1842",
+      "uri": "resource://tooling/directory"
+    },
+    {
+      "description": "Expose JSON-like parameter schemas for tools/macros to prevent drift.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:1908",
+      "uri": "resource://tooling/schemas"
+    },
+    {
+      "description": "Expose aggregated tool call/error counts for analysis.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2091",
+      "uri": "resource://tooling/metrics"
+    },
+    {
+      "description": "Core system metrics (HTTP/DB/Storage)",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2158",
+      "uri": "resource://tooling/metrics_core"
+    },
+    {
+      "description": "Comprehensive diagnostic report with health metrics and recommendations",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2193",
+      "uri": "resource://tooling/diagnostics"
+    },
+    {
+      "description": "Return lock metadata from the shared archive storage.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2295",
+      "uri": "resource://tooling/locks"
+    },
+    {
+      "description": "Tooling capabilities for an agent",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2431",
+      "uri": "resource://tooling/capabilities/{agent}"
+    },
+    {
+      "description": "Recent tool activity",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2495",
+      "uri": "resource://tooling/recent/{window_seconds}"
+    },
+    {
+      "description": "List all projects known to the server in creation order.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2692",
+      "uri": "resource://projects"
+    },
+    {
+      "description": "Fetch a project and its agents by project slug or human key.",
+      "group": "directory",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:2821",
+      "uri": "resource://project/{slug}"
+    },
+    {
+      "description": "List all registered agents in a project for easy agent discovery.",
+      "group": "directory",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:1017",
+      "uri": "resource://agents/{project_key}"
+    },
+    {
+      "description": "Inspect product and list linked projects.",
+      "group": "directory",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:3106",
+      "uri": "resource://product/{key}"
+    },
+    {
+      "description": "Inspect identity resolution for a given project path.",
+      "group": "tooling",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:948",
+      "uri": "resource://identity/{project}"
+    },
+    {
+      "description": "List file_reservations for a project, optionally filtering to active-only.",
+      "group": "directory",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:7394",
+      "uri": "resource://file_reservations/{slug}"
+    },
+    {
+      "description": "Read a single message by id within a project.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:3190",
+      "uri": "resource://message/{message_id}"
+    },
+    {
+      "description": "List messages for a thread within a project.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:3326",
+      "uri": "resource://thread/{thread_id}"
+    },
+    {
+      "description": "Read an agent's inbox for a project.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:3708",
+      "uri": "resource://inbox/{agent}"
+    },
+    {
+      "description": "List recent received and sent messages for an agent, including its cross-project sends, with commit metadata fields.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4368",
+      "uri": "resource://mailbox/{agent}"
+    },
+    {
+      "description": "List recent received and sent messages for an agent, including its cross-project sends, with commit metadata fields.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4395",
+      "uri": "resource://mailbox-with-commits/{agent}"
+    },
+    {
+      "description": "List messages sent by the agent with commit metadata fields, including cross-project deliveries.",
+      "group": "mail",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4452",
+      "uri": "resource://outbox/{agent}"
+    },
+    {
+      "description": "Convenience view listing urgent and high-importance messages that are unread for an agent.",
+      "group": "views",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4542",
+      "uri": "resource://views/urgent-unread/{agent}"
+    },
+    {
+      "description": "Convenience view listing messages requiring acknowledgement for an agent where ack is pending.",
+      "group": "views",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4618",
+      "uri": "resource://views/ack-required/{agent}"
+    },
+    {
+      "description": "List ack-required messages older than a TTL where acknowledgement is still missing.",
+      "group": "views",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4723",
+      "uri": "resource://views/acks-stale/{agent}"
+    },
+    {
+      "description": "List messages requiring acknowledgement older than ttl_minutes without ack.",
+      "group": "views",
+      "source": "crates/mcp-agent-mail-tools/src/resources.rs:4814",
+      "uri": "resource://views/ack-overdue/{agent}"
+    }
+  ],
+  "robot": [
+    {
+      "description": "Dashboard synthesis: health, inbox counts, activity, anomalies, reservations, top threads",
+      "name": "status",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:2994"
+    },
+    {
+      "description": "Non-interactive TUI snapshot dump — the I6 freeze escape hatch",
+      "name": "tui-dump",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3002"
+    },
+    {
+      "description": "Actionable inbox with priority ordering, urgency/ack synthesis",
+      "name": "inbox",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3010"
+    },
+    {
+      "description": "Events since last check with temporal filters",
+      "name": "timeline",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3032"
+    },
+    {
+      "description": "Cross-project unified summary (per-project unread/urgent/ack counts)",
+      "name": "overview",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3046"
+    },
+    {
+      "description": "Full conversation rendering for a thread",
+      "name": "thread",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3056"
+    },
+    {
+      "description": "Full-text search with facets and relevance scores",
+      "name": "search",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3071"
+    },
+    {
+      "description": "Single message with thread position, adjacent messages, sender info",
+      "name": "message",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3092"
+    },
+    {
+      "description": "Resolve any resource:// URI and return in robot format",
+      "name": "navigate",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3101"
+    },
+    {
+      "description": "File reservations with TTL warnings, expiring-soon alerts, conflict detection",
+      "name": "reservations",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3111"
+    },
+    {
+      "description": "Tool performance summary (calls, errors, error%, latency percentiles)",
+      "name": "metrics",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3131"
+    },
+    {
+      "description": "System diagnostics synthesis (probes, DB pool, disk, anomalies)",
+      "name": "health",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3134"
+    },
+    {
+      "description": "Anomaly insights with severity, confidence, remediation commands",
+      "name": "analytics",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3144"
+    },
+    {
+      "description": "Agent roster with activity status, program, model",
+      "name": "agents",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3148"
+    },
+    {
+      "description": "Contact graph with policy surface, pending requests",
+      "name": "contacts",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3164"
+    },
+    {
+      "description": "Project summary with per-project agent/message/reservation counts",
+      "name": "projects",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3167"
+    },
+    {
+      "description": "Attachment inventory: name, storage mode, type, size and provenance (sender, message), from the newest 100 messages that carry attachments",
+      "name": "attachments",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3171"
+    },
+    {
+      "description": "ATC snapshot: live server state with local DB fallback when unavailable",
+      "name": "atc",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3175"
+    },
+    {
+      "description": "Stale bead ownership handoff dashboard with dry-run reopen recommendations",
+      "name": "handoff",
+      "source": "crates/mcp-agent-mail-cli/src/robot_commands.rs:3192"
+    }
+  ],
+  "sources": {
+    "commands": "crates/mcp-agent-mail-cli/src/lib.rs:373",
+    "descriptions": "#[tool(description = …)] attributes in crates/mcp-agent-mail-tools/src (first sentence)",
+    "macros": "tools with cluster workflow_macros",
+    "resources": "crates/mcp-agent-mail-server/src/lib.rs:1014-1046",
+    "robot": "crates/mcp-agent-mail-cli/src/robot_commands.rs:2991",
+    "tools": "crates/mcp-agent-mail-tools/src/lib.rs:4166-4229",
+    "verifyLanes": "crates/mcp-agent-mail-cli/src/lib.rs:2083"
+  },
+  "tools": [
+    {
+      "cluster": "infrastructure",
+      "description": "Return basic readiness information for the Agent Mail server.",
+      "name": "health_check",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:2703"
+    },
+    {
+      "cluster": "infrastructure",
+      "description": "Idempotently create or ensure a project exists for the given human key.",
+      "name": "ensure_project",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:3136"
+    },
+    {
+      "cluster": "infrastructure",
+      "description": "Install the Agent Mail pre-commit guard into a git repository.",
+      "name": "install_precommit_guard",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:4062"
+    },
+    {
+      "cluster": "infrastructure",
+      "description": "Remove the Agent Mail pre-commit guard from a git repository.",
+      "name": "uninstall_precommit_guard",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:4127"
+    },
+    {
+      "cluster": "identity",
+      "description": "Create or update an agent identity within a project and persist its profile to Git.",
+      "name": "register_agent",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:3240"
+    },
+    {
+      "cluster": "identity",
+      "description": "Create a new, unique agent identity and persist its profile to Git.",
+      "name": "create_agent_identity",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:3764"
+    },
+    {
+      "cluster": "identity",
+      "description": "Rotate an agent's bearer credential without changing its profile, activity, retirement status, or session bindings.",
+      "name": "rotate_agent_token",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4165"
+    },
+    {
+      "cluster": "identity",
+      "description": "Revoke an agent's bearer credential without deleting or retiring the identity.",
+      "name": "revoke_agent_token",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4194"
+    },
+    {
+      "cluster": "identity",
+      "description": "Soft-delete an agent: mark it as retired so it stops accepting new messages while preserving message history.",
+      "name": "retire_agent",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4215"
+    },
+    {
+      "cluster": "identity",
+      "description": "Restore a retired agent back to active status.",
+      "name": "unretire_agent",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4301"
+    },
+    {
+      "cluster": "identity",
+      "description": "Remove an agent from a project.",
+      "name": "deregister_agent",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4374"
+    },
+    {
+      "cluster": "identity",
+      "description": "Return enriched profile details for an agent, optionally including recent archive commits.",
+      "name": "whois",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4475"
+    },
+    {
+      "cluster": "identity",
+      "description": "Resolve the agent name for a tmux pane from the canonical per-pane identity file.",
+      "name": "resolve_pane_identity",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4658"
+    },
+    {
+      "cluster": "identity",
+      "description": "Remove stale per-pane identity files for tmux panes that no longer exist.",
+      "name": "cleanup_pane_identities",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4741"
+    },
+    {
+      "cluster": "identity",
+      "description": "List registered agents in a project, most-recently-active first.",
+      "name": "list_agents",
+      "source": "crates/mcp-agent-mail-tools/src/identity.rs:4797"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Send a Markdown message to one or more recipients and persist canonical and mailbox copies to Git.",
+      "name": "send_message",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:3090"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Reply to an existing message, preserving or establishing a thread.",
+      "name": "reply_message",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:4195"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Retrieve recent messages for an agent and mark returned messages read.",
+      "name": "fetch_inbox",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:5196"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Fetch all messages in a project with a given topic tag, regardless of recipient.",
+      "name": "fetch_topic",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:5551"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Read durable recipient inbox delivery events for restart-safe monitors.",
+      "name": "fetch_inbox_events",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:5640"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Mark a specific message as read for the given agent.",
+      "name": "mark_message_read",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:5938"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Mark every unread message in an agent's project inbox as read, in bounded batches.",
+      "name": "mark_all_read",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:6023"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Acknowledge a message addressed to an agent (and mark as read).",
+      "name": "acknowledge_message",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:6485"
+    },
+    {
+      "cluster": "messaging",
+      "description": "Return durable delivery receipt facts for one message ID.",
+      "name": "get_message_delivery_receipt",
+      "source": "crates/mcp-agent-mail-tools/src/messaging.rs:5783"
+    },
+    {
+      "cluster": "contact",
+      "description": "Request contact approval to message another agent.",
+      "name": "request_contact",
+      "source": "crates/mcp-agent-mail-tools/src/contacts.rs:368"
+    },
+    {
+      "cluster": "contact",
+      "description": "Approve or deny a contact request.",
+      "name": "respond_contact",
+      "source": "crates/mcp-agent-mail-tools/src/contacts.rs:732"
+    },
+    {
+      "cluster": "contact",
+      "description": "List contact links for an agent in a project.",
+      "name": "list_contacts",
+      "source": "crates/mcp-agent-mail-tools/src/contacts.rs:941"
+    },
+    {
+      "cluster": "contact",
+      "description": "Set contact policy for an active agent: open | auto | contacts_only | block_all.",
+      "name": "set_contact_policy",
+      "source": "crates/mcp-agent-mail-tools/src/contacts.rs:1060"
+    },
+    {
+      "cluster": "file_reservations",
+      "description": "Check project-relative paths against authoritative active exclusive file reservations without mutating Agent Mail.",
+      "name": "check_file_reservation_conflicts",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:2085"
+    },
+    {
+      "cluster": "file_reservations",
+      "description": "Request advisory file reservations (leases) on project-relative paths/globs.",
+      "name": "file_reservation_paths",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:2332"
+    },
+    {
+      "cluster": "file_reservations",
+      "description": "Release active file reservations held by an agent.",
+      "name": "release_file_reservations",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:3143"
+    },
+    {
+      "cluster": "file_reservations",
+      "description": "Extend expiry for active file reservations held by an agent without reissuing them.",
+      "name": "renew_file_reservations",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:3387"
+    },
+    {
+      "cluster": "file_reservations",
+      "description": "Force-release a stale file reservation held by another agent after inactivity heuristics.",
+      "name": "force_release_file_reservation",
+      "source": "crates/mcp-agent-mail-tools/src/reservations.rs:3551"
+    },
+    {
+      "cluster": "search",
+      "description": "Search over subject and body for a project using the unified Search V3 service.",
+      "name": "search_messages",
+      "source": "crates/mcp-agent-mail-tools/src/search.rs:1154"
+    },
+    {
+      "cluster": "search",
+      "description": "Extract participants, key points, and action items for one or more threads.",
+      "name": "summarize_thread",
+      "source": "crates/mcp-agent-mail-tools/src/search.rs:1572"
+    },
+    {
+      "cluster": "workflow_macros",
+      "description": "Macro helper that boots a project session: ensure project, register agent, optionally file_reservation paths, and fetch the latest inbox snapshot.",
+      "name": "macro_start_session",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:154"
+    },
+    {
+      "cluster": "workflow_macros",
+      "description": "Macro helper that aligns an agent with an existing thread by ensuring registration, summarising the thread, and fetching recent inbox context.",
+      "name": "macro_prepare_thread",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:327"
+    },
+    {
+      "cluster": "workflow_macros",
+      "description": "Reserve a set of file paths and optionally release them at the end of the workflow.",
+      "name": "macro_file_reservation_cycle",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:550"
+    },
+    {
+      "cluster": "workflow_macros",
+      "description": "Request contact permissions and optionally auto-approve plus send a welcome message.",
+      "name": "macro_contact_handshake",
+      "source": "crates/mcp-agent-mail-tools/src/macros.rs:678"
+    },
+    {
+      "cluster": "product_bus",
+      "description": "Ensure a Product exists.",
+      "name": "ensure_product",
+      "source": "crates/mcp-agent-mail-tools/src/products.rs:324"
+    },
+    {
+      "cluster": "product_bus",
+      "description": "Link a project into a product (idempotent).",
+      "name": "products_link",
+      "source": "crates/mcp-agent-mail-tools/src/products.rs:446"
+    },
+    {
+      "cluster": "product_bus",
+      "description": "Search across all projects linked to a product using the unified Search V3 service.",
+      "name": "search_messages_product",
+      "source": "crates/mcp-agent-mail-tools/src/products.rs:573"
+    },
+    {
+      "cluster": "product_bus",
+      "description": "Retrieve recent messages for an agent across all projects linked to a product (non-mutating).",
+      "name": "fetch_inbox_product",
+      "source": "crates/mcp-agent-mail-tools/src/products.rs:841"
+    },
+    {
+      "cluster": "product_bus",
+      "description": "Summarize a thread (by id or thread key) across all projects linked to a product.",
+      "name": "summarize_thread_product",
+      "source": "crates/mcp-agent-mail-tools/src/products.rs:978"
+    },
+    {
+      "cluster": "build_slots",
+      "description": "Acquire a build slot (advisory), optionally exclusive.",
+      "name": "acquire_build_slot",
+      "source": "crates/mcp-agent-mail-tools/src/build_slots.rs:703"
+    },
+    {
+      "cluster": "build_slots",
+      "description": "Extend expiry for an existing build slot lease.",
+      "name": "renew_build_slot",
+      "source": "crates/mcp-agent-mail-tools/src/build_slots.rs:746"
+    },
+    {
+      "cluster": "build_slots",
+      "description": "Mark an active slot lease as released (non-destructive; keeps JSON with released_ts).",
+      "name": "release_build_slot",
+      "source": "crates/mcp-agent-mail-tools/src/build_slots.rs:779"
+    }
+  ],
+  "verifyLanes": [
+    {
+      "command": "rch exec -- cargo fmt --check",
+      "name": "cargo-fmt",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2085"
+    },
+    {
+      "command": "rch exec -- cargo check --workspace --all-targets",
+      "name": "cargo-check",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2087"
+    },
+    {
+      "command": "rch exec -- cargo clippy --workspace --all-targets -- -D warnings",
+      "name": "cargo-clippy",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2089"
+    },
+    {
+      "command": "rch exec -- cargo test --workspace",
+      "name": "cargo-test",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2091"
+    },
+    {
+      "command": "rch exec -- am e2e list",
+      "name": "e2e-list",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2093"
+    },
+    {
+      "command": "rch exec -- bash tests/e2e/test_stdio.sh",
+      "name": "e2e-stdio",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2095"
+    },
+    {
+      "command": "rch exec -- cargo bench -p mcp-agent-mail-cli -- --help",
+      "name": "bench-quick",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2097"
+    },
+    {
+      "command": "rch exec -- cargo test -p mcp-agent-mail-cli --test it reliability_coverage_ci::",
+      "name": "reliability-coverage",
+      "source": "crates/mcp-agent-mail-cli/src/lib.rs:2099"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "repository": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+  "commit": "e90418741ea7c2062492bc48757b0487b32ef25c",
+  "committed": "2026-12-06T22:35:27-05:00",
+  "script": "scripts/sync-spec-docs.ts",
+  "docs": [
+    {
+      "slug": "readme-overview",
+      "filename": "current/README-1-overview.md",
+      "source": "README.md",
+      "bytes": 22196,
+      "sha256": "e11950938d6b43bc3c5fe250374ca403a6d539e0e453684fe25ae18c2831b962"
+    },
+    {
+      "slug": "readme-install",
+      "filename": "current/README-2-install.md",
+      "source": "README.md",
+      "bytes": 24485,
+      "sha256": "02872e4a8baf2f6ddaf46e38d0336271c6f3226533ac94ec5b5ed38970f15289"
+    },
+    {
+      "slug": "readme-server-and-cli",
+      "filename": "current/README-3-server-and-cli.md",
+      "source": "README.md",
+      "bytes": 17969,
+      "sha256": "0539e4d135b827a09355688e4a1f9c5306354911a73fcc187aa82bc23b30fb29"
+    },
+    {
+      "slug": "readme-tools-and-interfaces",
+      "filename": "current/README-4-tools-and-interfaces.md",
+      "source": "README.md",
+      "bytes": 22766,
+      "sha256": "3f22eb1f36d5af0a0577998ac21de0b109c8b915880bd0185a5622f9ad817161"
+    },
+    {
+      "slug": "readme-coordination",
+      "filename": "current/README-5-coordination.md",
+      "source": "README.md",
+      "bytes": 20167,
+      "sha256": "b198e438b379fe10d899ad5a4c2eb3a02c9317573f869a80631fb97aa8b4a00e"
+    },
+    {
+      "slug": "readme-configuration",
+      "filename": "current/README-6-configuration.md",
+      "source": "README.md",
+      "bytes": 14440,
+      "sha256": "76b04003d623b04ed41b83aa2822f2414c9e9f3d4ff2cd5e27fec5c979074d6b"
+    },
+    {
+      "slug": "readme-architecture",
+      "filename": "current/README-7-architecture.md",
+      "source": "README.md",
+      "bytes": 23689,
+      "sha256": "5343681faa64f133023a14b35413080901d4674e650e84194ec7059231f1ed67"
+    },
+    {
+      "slug": "readme-operations",
+      "filename": "current/README-8-operations.md",
+      "source": "README.md",
+      "bytes": 27926,
+      "sha256": "791e4bd6a5ae81e8052f94368aaac84c8c83c6ce901d3aa80e7beed57c41afba"
+    },
+    {
+      "slug": "readme-appendix",
+      "filename": "current/README-9-appendix.md",
+      "source": "README.md",
+      "bytes": 11649,
+      "sha256": "e25af0e06da5270e3e21fe221d675d15d03d7c1118e99c74afa86a06882b7bef"
+    },
+    {
+      "slug": "operator-cookbook",
+      "filename": "current/OPERATOR_COOKBOOK.md",
+      "source": "docs/OPERATOR_COOKBOOK.md",
+      "bytes": 88032,
+      "sha256": "388f2cebc9560f62ccccab36ed63058074db91dbf3adaa2de47ab6f97ffd776d"
+    },
+    {
+      "slug": "operator-runbook",
+      "filename": "current/OPERATOR_RUNBOOK.md",
+      "source": "docs/OPERATOR_RUNBOOK.md",
+      "bytes": 59687,
+      "sha256": "a2b3e9737635b2f31b414d7020ec0c11a2420d1d9d27dfa28cafa1c3414f2a91"
+    },
+    {
+      "slug": "recovery-runbook",
+      "filename": "current/RECOVERY_RUNBOOK.md",
+      "source": "docs/RECOVERY_RUNBOOK.md",
+      "bytes": 20048,
+      "sha256": "eff4baf9577979627f57279009e354ee6b2ae444c2311d5cc3708be18c20b9c5"
+    },
+    {
+      "slug": "legacy-import-runbook",
+      "filename": "current/RUNBOOK_LEGACY_PYTHON_TO_RUST_IMPORT.md",
+      "source": "docs/RUNBOOK_LEGACY_PYTHON_TO_RUST_IMPORT.md",
+      "bytes": 3915,
+      "sha256": "6abf9351ffd8058e3d3cc72257acd0a7f6345e7df6cbb89733621de83aa019cb"
+    },
+    {
+      "slug": "migration-guide",
+      "filename": "current/MIGRATION_GUIDE.md",
+      "source": "docs/MIGRATION_GUIDE.md",
+      "bytes": 9275,
+      "sha256": "59fa63bc1193b46ab20fa5c2f602dbe93023d361150bb8c63c7905af21690719"
+    },
+    {
+      "slug": "security-policy",
+      "filename": "current/SECURITY.md",
+      "source": "SECURITY.md",
+      "bytes": 7550,
+      "sha256": "a3ad18b8ca6ef3ed7b3d5eb9a8569b8c172a207004f5373054660a0b2a752f36"
+    },
+    {
+      "slug": "agent-health-scoring",
+      "filename": "current/AGENT_HEALTH_SCORING.md",
+      "source": "docs/AGENT_HEALTH_SCORING.md",
+      "bytes": 3213,
+      "sha256": "13fcec3fdaa41566d02eb6c0f042da7d1c603e9395a003bf45d998a115a7f1fa"
+    },
+    {
+      "slug": "atc-core-contract",
+      "filename": "current/SPEC-atc-core-contract.md",
+      "source": "docs/SPEC-atc-core-contract.md",
+      "bytes": 5232,
+      "sha256": "f33cab93278ae793cee1c843fef065ba8a64d46c5accf20e9e98badc6409785f"
+    },
+    {
+      "slug": "atc-hot-path-wiring",
+      "filename": "current/ATC_HOT_PATH_WIRING.md",
+      "source": "docs/ATC_HOT_PATH_WIRING.md",
+      "bytes": 2437,
+      "sha256": "ebc080ca4c9df5da2837c5b8eb316e726ce7c43b44f7b39f010c3a6993c56fd5"
+    },
+    {
+      "slug": "atc-policy-simulation",
+      "filename": "current/ATC_POLICY_SIMULATION.md",
+      "source": "docs/ATC_POLICY_SIMULATION.md",
+      "bytes": 3860,
+      "sha256": "d4c1797aa28e94c60eb5754fba87a4c0f05c556a2cd02cb37219fcad0cb2cb9a"
+    },
+    {
+      "slug": "atc-observability",
+      "filename": "current/ATC_OBSERVABILITY.md",
+      "source": "docs/ATC_OBSERVABILITY.md",
+      "bytes": 6557,
+      "sha256": "d6bfe9e9d567abc12eb66754d442a212edd8cf6fcc1657d61e72e84ac42c3886"
+    },
+    {
+      "slug": "atc-perf-budgets",
+      "filename": "current/ATC_PERF_BUDGETS.md",
+      "source": "docs/ATC_PERF_BUDGETS.md",
+      "bytes": 4625,
+      "sha256": "85ff43dd79a1ff6cc9dea759a40c6509f5b1bd22d6f3cf5775c92317cb218a5e"
+    },
+    {
+      "slug": "atc-rollback-runbook",
+      "filename": "current/RUNBOOK-atc-rollback.md",
+      "source": "docs/RUNBOOK-atc-rollback.md",
+      "bytes": 9937,
+      "sha256": "3972e253de6ceb2acb032d28d1254b3d8c264049724a58b4d7d8cf06b4f6062e"
+    },
+    {
+      "slug": "atc-data-minimization",
+      "filename": "current/SPEC-atc-data-minimization.md",
+      "source": "docs/SPEC-atc-data-minimization.md",
+      "bytes": 10774,
+      "sha256": "60ffc24003487ec515d243363dd18ad910dc5888c30fde3e1f6d06c3a270bba3"
+    },
+    {
+      "slug": "atc-privacy-policy",
+      "filename": "current/SPEC-atc-privacy-policy.md",
+      "source": "docs/SPEC-atc-privacy-policy.md",
+      "bytes": 5382,
+      "sha256": "4f742a0f584b64965ca608864946feddab697af694a70478641a5793fd6c35e5"
+    },
+    {
+      "slug": "mailbox-durability-states",
+      "filename": "current/SPEC-mailbox-durability-states.md",
+      "source": "docs/SPEC-mailbox-durability-states.md",
+      "bytes": 17633,
+      "sha256": "a8e1c79f981f9a7502d4f17dfaa60ba24c0a64a5d13ffd1b5b5657325b8a8526"
+    },
+    {
+      "slug": "doctor-report",
+      "filename": "current/SPEC-doctor-report.md",
+      "source": "docs/SPEC-doctor-report.md",
+      "bytes": 11679,
+      "sha256": "4fad24568e0e82978de7461785ca3476de2a1101904c09c8f4ab73cbca644865"
+    },
+    {
+      "slug": "git-lock-design",
+      "filename": "current/DESIGN_git_lock.md",
+      "source": "docs/DESIGN_git_lock.md",
+      "bytes": 14358,
+      "sha256": "ea2c2fb4e41f97593eca0e64d0ec05f85ef29d27ba7784691e4cccbf9d5a78ea"
+    },
+    {
+      "slug": "threat-model",
+      "filename": "current/SPEC-threat-model.md",
+      "source": "docs/SPEC-threat-model.md",
+      "bytes": 12227,
+      "sha256": "59220762e54f156d3ad457f26fb2c172ad32f8f4bd075a632364cd7d8451c8f8"
+    },
+    {
+      "slug": "verify-live-contract",
+      "filename": "current/SPEC-verify-live-contract.md",
+      "source": "docs/SPEC-verify-live-contract.md",
+      "bytes": 12364,
+      "sha256": "5a49eb8c37660d93979280be0266177d3e5d9a5513f1f0e1477ab646aaf3668b"
+    },
+    {
+      "slug": "adr-002-single-binary",
+      "filename": "current/ADR-002-single-binary-cli-opt-in.md",
+      "source": "docs/ADR-002-single-binary-cli-opt-in.md",
+      "bytes": 3399,
+      "sha256": "8222e21c67433bf929096887e3ed5c4aeb5cb6df6cdf862eb9b4cc48cde5dbac"
+    },
+    {
+      "slug": "adr-001-dual-mode",
+      "filename": "current/ADR-001-dual-mode-invariants.md",
+      "source": "docs/ADR-001-dual-mode-invariants.md",
+      "bytes": 6365,
+      "sha256": "02563a9c78fe5490a699bb4aa9f41bedb2d59bb176599a4b122ae06e814c5edf"
+    },
+    {
+      "slug": "adr-003-search-v3",
+      "filename": "current/ADR-003-search-v3-architecture.md",
+      "source": "docs/ADR-003-search-v3-architecture.md",
+      "bytes": 9534,
+      "sha256": "4c876754696b674792cdf1046042bbdcac4309b49304334456250b2c6ebe87ed"
+    },
+    {
+      "slug": "developer-guide",
+      "filename": "current/DEVELOPER_GUIDE.md",
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "bytes": 15447,
+      "sha256": "095b0fa304f7b91fd83ac5dbc702e8a7a8612572c3cb432c8c52ebb47933d955"
+    },
+    {
+      "slug": "flags-registry",
+      "filename": "current/FLAGS_REGISTRY.md",
+      "source": "docs/FLAGS_REGISTRY.md",
+      "bytes": 8912,
+      "sha256": "ad5a507bd982a0d5474247ddc9beef4aa58553eb4412ba7cbe11c2e9873fd41c"
+    },
+    {
+      "slug": "vision",
+      "filename": "current/VISION.md",
+      "source": "docs/VISION.md",
+      "bytes": 19281,
+      "sha256": "f68f281421e7ef228c799f448227e085b6d876634c9e8957b18e78b90a2b5807"
+    }
+  ]
+}

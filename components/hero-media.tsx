@@ -28,14 +28,24 @@ function clampDashboardZoom(zoom: number): number {
   return Math.min(MAX_DASHBOARD_ZOOM, Math.max(MIN_DASHBOARD_ZOOM, Number(zoom.toFixed(2))));
 }
 
-if (typeof window !== "undefined") {
+/**
+ * Starts the verified artifact download the first time a terminal renders in the browser, ahead of
+ * the terminal's own mount effect. It used to start when this module was evaluated, which also
+ * happened on pages that only prefetched the home page, so every page paid for the WebAssembly.
+ * The loader memoizes, so later renders reuse the same download.
+ */
+let artifactsRequested = false;
+function requestArtifactsEarly() {
+  if (artifactsRequested || typeof window === "undefined") return;
+  artifactsRequested = true;
   void loadDashboardArtifacts().catch(() => {
-    // AgentMailTerminal owns the visible fallback and retry path. Starting the
-    // verified fetch here only removes the client-mount delay.
+    // AgentMailTerminal owns the visible fallback and retry path.
+    artifactsRequested = false;
   });
 }
 
 export default function HeroMedia() {
+  requestArtifactsEarly();
   const hostRef = useRef<HTMLDivElement>(null);
   const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
   const wasDashboardFullscreenRef = useRef(false);

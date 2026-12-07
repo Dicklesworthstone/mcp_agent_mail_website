@@ -1,7 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PLAYWRIGHT_PORT = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
-const PLAYWRIGHT_BASE_URL = `http://localhost:${PLAYWRIGHT_PORT}`;
+// PLAYWRIGHT_BASE_URL points the suite at a server that is already running (a shared dev server,
+// a preview deployment); Playwright then starts nothing itself.
+const EXTERNAL_BASE_URL = process.env.PLAYWRIGHT_BASE_URL?.replace(/\/$/, "");
+const PLAYWRIGHT_BASE_URL = EXTERNAL_BASE_URL ?? `http://localhost:${PLAYWRIGHT_PORT}`;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -37,10 +40,12 @@ export default defineConfig({
       use: { ...devices["Pixel 5"] },
     },
   ],
-  webServer: {
-    command: `bun run build && bun run start -- --port ${PLAYWRIGHT_PORT}`,
-    port: PLAYWRIGHT_PORT,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: EXTERNAL_BASE_URL
+    ? undefined
+    : {
+        command: `bun run build && bun run start -- --port ${PLAYWRIGHT_PORT}`,
+        port: PLAYWRIGHT_PORT,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

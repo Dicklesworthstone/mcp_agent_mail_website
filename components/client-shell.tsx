@@ -1,88 +1,120 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "@/components/motion";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import SiteHeader from "@/components/site-header";
-import SiteFooter from "@/components/site-footer";
 import ErrorBoundary from "@/components/error-boundary";
-import ScrollToTop from "@/components/scroll-to-top";
-import CustomCursor from "@/components/custom-cursor";
-import { SiteProvider } from "@/lib/site-state";
 
-function makeQueryClient() {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 1000 * 60 * 60,
-        gcTime: 1000 * 60 * 60 * 12,
-        retry: 1,
-        refetchOnWindowFocus: false,
-        refetchOnReconnect: false,
-      },
-    },
-  });
-}
-
+/**
+ * The page's few behaviours, all on observers rather than scroll handlers:
+ * - `.reveal` blocks rise into place the first time they come into view (the `js` class that
+ *   arms them is set by an inline script in the layout, before the first paint);
+ * - the header's ground fades in once the page has scrolled;
+ * - the header marks the chapter in view;
+ * - the phone menu closes when one of its links is followed;
+ * - `#main-content` takes focus when the skip link is followed.
+ */
 export default function ClientShell({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(makeQueryClient);
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
-  const focusMainFromHash = useCallback(() => {
-    if (window.location.hash !== "#main-content") return;
-    const main = document.getElementById("main-content");
-    if (!(main instanceof HTMLElement)) return;
-    if (!main.hasAttribute("tabindex")) {
-      main.setAttribute("tabindex", "-1");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const cleanups: Array<() => void> = [];
+
+    // A chapter's own page (/mail, /atc, …) opens at that chapter, unless the address names a place.
+    const start = document.querySelector<HTMLElement>("main[data-start]")?.dataset.start;
+    if (start && !window.location.hash) {
+      document.getElementById(start)?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-    main.focus({ preventScroll: true });
-  }, []);
+    // On a page that holds the tour, chapter links ("/#mail") stay in the page instead of loading the home page.
+    if (document.querySelector("section.chapter")) {
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="/#"]')) {
+        a.setAttribute("href", a.getAttribute("href")!.slice(1));
+      }
+    }
 
-  useEffect(() => {
-    focusMainFromHash();
-  }, [pathname, focusMainFromHash]);
+    // Scrolled: a sentinel at the top of the page leaves the view once the page has moved.
+    const sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";
+    document.body.prepend(sentinel);
+    const top = new IntersectionObserver(([e]) => root.classList.toggle("scrolled", !e.isIntersecting));
+    top.observe(sentinel);
+    cleanups.push(() => {
+      top.disconnect();
+      sentinel.remove();
+    });
 
-  useEffect(() => {
-    window.addEventListener("hashchange", focusMainFromHash);
-    return () => {
-      window.removeEventListener("hashchange", focusMainFromHash);
+    // Reveal: each block once, then let go of it.
+    const blocks = [...document.querySelectorAll<HTMLElement>(".reveal:not(.seen)")];
+    if (blocks.length) {
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add("seen");
+            reveal.unobserve(e.target);
+          }
+        },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.02 },
+      );
+      blocks.forEach((b) => reveal.observe(b));
+      cleanups.push(() => reveal.disconnect());
+    }
+
+    // The chapter in view: the one crossing a line a third of the way down the window.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".chapters a[data-chapter]")];
+    const sections = [...document.querySelectorAll<HTMLElement>("section.chapter[id]")];
+    if (links.length && sections.length) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const id = e.target.id;
+            for (const a of links) {
+              if (a.dataset.chapter === id) a.setAttribute("aria-current", "true");
+              else a.removeAttribute("aria-current");
+            }
+          }
+        },
+        { rootMargin: "-33% 0px -66% 0px" },
+      );
+      sections.forEach((s) => spy.observe(s));
+      cleanups.push(() => spy.disconnect());
+      const hero = document.querySelector("#top");
+      if (hero) {
+        const clear = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) links.forEach((a) => a.removeAttribute("aria-current"));
+        });
+        clear.observe(hero);
+        cleanups.push(() => clear.disconnect());
+      }
+    }
+
+    // The phone menu closes once a link inside it is followed.
+    const menu = document.querySelector<HTMLDetailsElement>("details.menu");
+    if (menu) {
+      menu.open = false;
+      const close = (ev: Event) => {
+        if ((ev.target as HTMLElement).closest("a")) menu.open = false;
+      };
+      menu.addEventListener("click", close);
+      cleanups.push(() => menu.removeEventListener("click", close));
+    }
+
+    // The skip link moves focus, not only the scroll position.
+    const focusMain = () => {
+      if (window.location.hash !== "#main-content") return;
+      const main = document.getElementById("main-content");
+      if (!main) return;
+      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
     };
-  }, [focusMainFromHash]);
+    focusMain();
+    window.addEventListener("hashchange", focusMain);
+    cleanups.push(() => window.removeEventListener("hashchange", focusMain));
 
-  return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <SiteProvider>
-          <div className="flex min-h-screen flex-col overflow-x-hidden relative">
-            <CustomCursor />
+    return () => cleanups.forEach((c) => c());
+  }, [pathname]);
 
-            <SiteHeader />
-
-            {/* Exit animations (AnimatePresence mode="wait") are incompatible with the App
-                Router: the outgoing page's children are swapped for the new route mid-exit,
-                and the presence swap can stall, leaving the page stuck at opacity 0 until an
-                unrelated re-render. Enter-only fade, remounted per route via key. */}
-            <motion.div
-              key={pathname}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{
-                opacity: 1,
-                transition: {
-                  duration: prefersReducedMotion ? 0 : 0.4,
-                  ease: "easeOut"
-                }
-              }}
-              className="flex-1 relative"
-            >
-              {children}
-            </motion.div>
-
-            <SiteFooter />
-            <ScrollToTop />
-          </div>
-        </SiteProvider>
-      </QueryClientProvider>
-    </ErrorBoundary>
-  );
+  return <ErrorBoundary>{children}</ErrorBoundary>;
 }

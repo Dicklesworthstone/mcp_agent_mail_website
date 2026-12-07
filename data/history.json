@@ -1,0 +1,1696 @@
+{
+  "caveats": [
+    "Commit counts are inflated by agent swarms and bulk commits; tests, lines and beads closed are steadier measures of progress.",
+    "February's bead numbers reflect up-front planning: hundreds of beads were created and closed within hours.",
+    "beadsCreated excludes tombstoned beads (most from one rebuild on 2026-04-03); beadsClosed counts status == closed by closed_at month.",
+    "rustLines counts every line of tracked .rs files under crates/, tests included.",
+    "The last month is partial (snapshot at the HEAD commit).",
+    "Tags are tag creation dates; some GitHub releases were published a day or more later (changelogDate)."
+  ],
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "milestones": [
+    {
+      "date": "2026-02-05",
+      "detail": "The repo starts as a port of the Python mcp_agent_mail, checked against fixtures generated from the Python reference.",
+      "evidence": "commit 213eac77",
+      "title": "The Rust port begins",
+      "verified": true
+    },
+    {
+      "date": "2026-02-06",
+      "detail": "The parity epic closes with all 26 children done: tools, resources, HTTP and share/export behaviour verified by conformance fixtures.",
+      "evidence": "bead br-2ei (closed 2026-02-06, closed)",
+      "title": "Python parity reached",
+      "verified": true
+    },
+    {
+      "date": "2026-02-08",
+      "detail": "One codebase serves an MCP server by default and an agent-first CLI on demand.",
+      "evidence": "bead br-21gj (closed 2026-02-08, closed)",
+      "title": "Dual-mode interface",
+      "verified": true
+    },
+    {
+      "date": "2026-02-11",
+      "detail": "The live mailbox moves from C SQLite bindings to the pure-Rust FrankenSQLite engine.",
+      "evidence": "commit 53d199f2",
+      "title": "FrankenSQLite replaces C SQLite",
+      "verified": true
+    },
+    {
+      "date": "2026-02-12",
+      "detail": "A dedicated search crate brings Tantivy lexical search with an optional semantic two-tier hybrid.",
+      "evidence": "commit a861ab6f",
+      "title": "Search V3 lands",
+      "verified": true
+    },
+    {
+      "date": "2026-02-16",
+      "detail": "First release: 34 MCP tools, multi-platform binaries and a curl | bash installer.",
+      "evidence": "tag v0.1.0 (1c569d7b)",
+      "title": "v0.1.0",
+      "verified": true
+    },
+    {
+      "date": "2026-02-17",
+      "detail": "am legacy detect/import/status and am upgrade move Python-era installs and data across.",
+      "evidence": "commit 4a998b38",
+      "title": "Python-to-Rust migration tools",
+      "verified": true
+    },
+    {
+      "date": "2026-03-03",
+      "detail": "The doctor gains automatic remediation, starting with six fixable checks.",
+      "evidence": "commit e9a7dbe0",
+      "title": "am doctor fix",
+      "verified": true
+    },
+    {
+      "date": "2026-03-12",
+      "detail": "The SQLite mailbox can be rebuilt from the Git archive, with salvage and merge.",
+      "evidence": "commit dcd2a471",
+      "title": "Archive reconstruction",
+      "verified": true
+    },
+    {
+      "date": "2026-03-14",
+      "detail": "A built-in coordinator watches liveness, reservations and conflicts and decides with expected-loss rules and an evidence ledger.",
+      "evidence": "commit 9ba101f2",
+      "title": "ATC: Agent Traffic Control",
+      "verified": true
+    },
+    {
+      "date": "2026-03-24",
+      "detail": "Registration tokens let the server verify who sent a message.",
+      "evidence": "commit 9b0e9ef7",
+      "title": "Sender identity verification",
+      "verified": true
+    },
+    {
+      "date": "2026-04-02",
+      "detail": "A durability state machine, crash-safe checkpoints, forensic bundles and a chaos harness.",
+      "evidence": "commit 2cf10435",
+      "title": "Mailbox Durability Program",
+      "verified": true
+    },
+    {
+      "date": "2026-04-18",
+      "detail": "A ship-or-retire review retires the first WASM browser front end the same day the ATC learning loop is wired in.",
+      "evidence": "bead br-il53l (closed 2026-04-18, closed)",
+      "title": "Reality check: first browser mirror retired",
+      "verified": true
+    },
+    {
+      "date": "2026-04-20",
+      "detail": "A known-bad git catalog, libgit2 migrations and orphan-ref repair after crashes in git 2.51.0.",
+      "evidence": "bead br-8ujfs (closed 2026-04-20, closed)",
+      "title": "Git 2.51.0 hardening",
+      "verified": true
+    },
+    {
+      "date": "2026-05-10",
+      "detail": "Every doctor write goes through one mutate() chokepoint with hash-witnessed backups and undo.",
+      "evidence": "commit 1b239471",
+      "title": "Reversible doctor",
+      "verified": true
+    },
+    {
+      "date": "2026-05-20",
+      "detail": "The failure-mode registry ships, and Windows becomes a fully built platform in v0.3.1.",
+      "evidence": "tag v0.3.0 (34dcfbbc)",
+      "title": "v0.3.0 and native Windows",
+      "verified": true
+    },
+    {
+      "date": "2026-05-24",
+      "detail": "A multi-stage Dockerfile and a published container image.",
+      "evidence": "commit 28791be1",
+      "title": "Docker image on ghcr.io",
+      "verified": true
+    },
+    {
+      "date": "2026-06-09",
+      "detail": "Fourteen tracks: corruption taxonomy, honest health verdicts, circuit breakers and verified healthy snapshots.",
+      "evidence": "bead br-bvq1x (created 2026-06-09, closed)",
+      "title": "Reliability Hardening Program",
+      "verified": true
+    },
+    {
+      "date": "2026-06-13",
+      "detail": "CSRF guard and security headers on the web UI, a non-loopback warning, and SECURITY.md with private reporting.",
+      "evidence": "commit e44bd71e",
+      "title": "Security review",
+      "verified": true
+    },
+    {
+      "date": "2026-06-25",
+      "detail": "The global allocator switches to mimalloc after serve-http memory grew to several GB.",
+      "evidence": "commit 4c81509b",
+      "title": "mimalloc allocator",
+      "verified": true
+    },
+    {
+      "date": "2026-07-04",
+      "detail": "An optional, off-by-default Ed25519 proof requirement for agent registration.",
+      "evidence": "commit 66d6e3fc",
+      "title": "Registration proof gate",
+      "verified": true
+    },
+    {
+      "date": "2026-08-02",
+      "detail": "The production TUI dashboard compiled to WASM replays a sanitized, deterministic snapshot.",
+      "evidence": "commit c8c90064",
+      "title": "The real dashboard in the browser",
+      "verified": true
+    },
+    {
+      "date": "2026-08-12",
+      "detail": "Durable inbox event cursors, then delivery receipts and idempotency keys on send, reply, ack and reserve.",
+      "evidence": "commit 46a919b6",
+      "title": "Delivery guarantees",
+      "verified": true
+    },
+    {
+      "date": "2026-08-27",
+      "detail": "retire_agent, unretire_agent and deregister_agent arrive with topic-tagged messages and fetch_topic.",
+      "evidence": "commit 3a4fd06e",
+      "title": "Agent lifecycle and message topics",
+      "verified": true
+    },
+    {
+      "date": "2026-08-31",
+      "detail": "The installer verifies every release with minisign and fails closed.",
+      "evidence": "commit a51b358a",
+      "title": "Mandatory minisign",
+      "verified": true
+    },
+    {
+      "date": "2026-09-04",
+      "detail": "A standing epic closes reliability and evidence gaps found under production swarm load.",
+      "evidence": "bead br-kp1in (created 2026-09-04, in_progress)",
+      "title": "Reality-check epic opens",
+      "verified": true
+    },
+    {
+      "date": "2026-09-29",
+      "detail": "After an ADD COLUMN, FrankenSQLite misread pre-existing rows; schema v31 and FrankenSQLite 0.4.9 fixed it in v0.3.37.",
+      "evidence": "bead br-2hpuk (created 2026-09-29, closed)",
+      "title": "v30 schema incident",
+      "verified": true
+    },
+    {
+      "date": "2026-10-08",
+      "detail": "Address project:<slug> to tell every agent in a project once, plus opt-in session-bound identity.",
+      "evidence": "commit 60bbd0e1",
+      "title": "Shared project mailboxes",
+      "verified": true
+    },
+    {
+      "date": "2026-10-26",
+      "detail": "CLI and robot reads come from the live daemon as complete, consistent snapshots.",
+      "evidence": "commit 94230122",
+      "title": "CLI reads served by the running server",
+      "verified": true
+    },
+    {
+      "date": "2026-11-21",
+      "detail": "FrankenSQLite 0.4.13, the no_thp memory fix and bounded inbox, thread and reservation reads.",
+      "evidence": "tag v0.3.41 (6eca1c4d)",
+      "title": "v0.3.41",
+      "verified": true
+    },
+    {
+      "date": "2026-11-22",
+      "detail": "rotate_agent_token and revoke_agent_token bring the tool count to 47.",
+      "evidence": "commit 3552da46",
+      "title": "Credential rotation",
+      "verified": true
+    }
+  ],
+  "monthly": [
+    {
+      "beadsClosed": 1449,
+      "beadsClosedCum": 1449,
+      "beadsCreated": 1527,
+      "commits": 1110,
+      "commitsCum": 1110,
+      "month": "2026-02",
+      "rustLines": 441581,
+      "snapshot": {
+        "date": "2026-02-28",
+        "partial": false,
+        "rev": "aa523df4"
+      },
+      "tags": 1,
+      "tagsCum": 1,
+      "tests": 10901,
+      "tools": 34,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 162,
+      "beadsClosedCum": 1611,
+      "beadsCreated": 114,
+      "commits": 634,
+      "commitsCum": 1744,
+      "month": "2026-03",
+      "rustLines": 572055,
+      "snapshot": {
+        "date": "2026-03-31",
+        "partial": false,
+        "rev": "19540a99"
+      },
+      "tags": 29,
+      "tagsCum": 30,
+      "tests": 13076,
+      "tools": 37,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 297,
+      "beadsClosedCum": 1908,
+      "beadsCreated": 271,
+      "commits": 514,
+      "commitsCum": 2258,
+      "month": "2026-04",
+      "rustLines": 681251,
+      "snapshot": {
+        "date": "2026-04-30",
+        "partial": false,
+        "rev": "f4d59ab5"
+      },
+      "tags": 23,
+      "tagsCum": 53,
+      "tests": 14563,
+      "tools": 37,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 75,
+      "beadsClosedCum": 1983,
+      "beadsCreated": 76,
+      "commits": 475,
+      "commitsCum": 2733,
+      "month": "2026-05",
+      "rustLines": 784012,
+      "snapshot": {
+        "date": "2026-05-31",
+        "partial": false,
+        "rev": "f7e7bfad"
+      },
+      "tags": 8,
+      "tagsCum": 61,
+      "tests": 15986,
+      "tools": 37,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 144,
+      "beadsClosedCum": 2127,
+      "beadsCreated": 153,
+      "commits": 279,
+      "commitsCum": 3012,
+      "month": "2026-06",
+      "rustLines": 835132,
+      "snapshot": {
+        "date": "2026-06-30",
+        "partial": false,
+        "rev": "6cf6be33"
+      },
+      "tags": 12,
+      "tagsCum": 73,
+      "tests": 16643,
+      "tools": 37,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 49,
+      "beadsClosedCum": 2176,
+      "beadsCreated": 41,
+      "commits": 136,
+      "commitsCum": 3148,
+      "month": "2026-07",
+      "rustLines": 857109,
+      "snapshot": {
+        "date": "2026-07-31",
+        "partial": false,
+        "rev": "5efdb8b4"
+      },
+      "tags": 5,
+      "tagsCum": 78,
+      "tests": 16838,
+      "tools": 38,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 66,
+      "beadsClosedCum": 2242,
+      "beadsCreated": 212,
+      "commits": 879,
+      "commitsCum": 4027,
+      "month": "2026-08",
+      "rustLines": 945276,
+      "snapshot": {
+        "date": "2026-08-31",
+        "partial": false,
+        "rev": "6d5d9d19"
+      },
+      "tags": 7,
+      "tagsCum": 85,
+      "tests": 17812,
+      "tools": 45,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 146,
+      "beadsClosedCum": 2388,
+      "beadsCreated": 159,
+      "commits": 867,
+      "commitsCum": 4894,
+      "month": "2026-09",
+      "rustLines": 1034256,
+      "snapshot": {
+        "date": "2026-09-30",
+        "partial": false,
+        "rev": "45dfcc50"
+      },
+      "tags": 5,
+      "tagsCum": 90,
+      "tests": 19164,
+      "tools": 45,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 147,
+      "beadsClosedCum": 2535,
+      "beadsCreated": 78,
+      "commits": 952,
+      "commitsCum": 5846,
+      "month": "2026-10",
+      "rustLines": 1218485,
+      "snapshot": {
+        "date": "2026-10-31",
+        "partial": false,
+        "rev": "6b2a0a9f"
+      },
+      "tags": 4,
+      "tagsCum": 94,
+      "tests": 21406,
+      "tools": 45,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 67,
+      "beadsClosedCum": 2602,
+      "beadsCreated": 62,
+      "commits": 926,
+      "commitsCum": 6772,
+      "month": "2026-11",
+      "rustLines": 1360764,
+      "snapshot": {
+        "date": "2026-11-30",
+        "partial": false,
+        "rev": "c1744975"
+      },
+      "tags": 1,
+      "tagsCum": 95,
+      "tests": 22842,
+      "tools": 47,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    },
+    {
+      "beadsClosed": 1,
+      "beadsClosedCum": 2603,
+      "beadsCreated": 4,
+      "commits": 68,
+      "commitsCum": 6840,
+      "month": "2026-12",
+      "rustLines": 1374200,
+      "snapshot": {
+        "date": "2026-12-06",
+        "partial": true,
+        "rev": "e9041874"
+      },
+      "tags": 0,
+      "tagsCum": 95,
+      "tests": 22969,
+      "tools": 47,
+      "toolsFrom": "TOOL_CLUSTER_MAP"
+    }
+  ],
+  "releases": [
+    {
+      "changelogDate": "2026-02-24",
+      "commit": "1c569d7b",
+      "commits": 803,
+      "date": "2026-02-16",
+      "headlines": [
+        "First release: 34 MCP tools in 9 clusters",
+        "Multi-platform binaries and a curl | bash installer"
+      ],
+      "source": "CHANGELOG.md:5641",
+      "tag": "v0.1.0"
+    },
+    {
+      "commit": "899e0cd2",
+      "commits": 325,
+      "date": "2026-03-02",
+      "headlines": [
+        "Search V3 becomes the only search path (two-tier, incremental Tantivy backfill)",
+        "SQL LIKE fallback removed"
+      ],
+      "source": "CHANGELOG.md:5540",
+      "tag": "v0.2.0"
+    },
+    {
+      "commit": "e9a7dbe0",
+      "commits": 27,
+      "date": "2026-03-03",
+      "headlines": [
+        "am doctor fix repairs 6 fixable checks",
+        "Installer --dry-run"
+      ],
+      "source": "CHANGELOG.md:5499",
+      "tag": "v0.2.1"
+    },
+    {
+      "commit": "2953925e",
+      "commits": 84,
+      "date": "2026-03-07",
+      "headlines": [
+        "Case-insensitive agent resolution",
+        "TUI JSON tree view and search filter presets"
+      ],
+      "source": "CHANGELOG.md:5442",
+      "tag": "v0.2.2"
+    },
+    {
+      "commit": "a8135174",
+      "commits": 93,
+      "date": "2026-03-11",
+      "headlines": [
+        "RAII database connection guard",
+        "Clock-skew-aware timestamps"
+      ],
+      "source": "CHANGELOG.md:5384",
+      "tag": "v0.2.3"
+    },
+    {
+      "commit": "026f3630",
+      "commits": 59,
+      "date": "2026-03-13",
+      "headlines": [
+        "Symlink security audit: O_NOFOLLOW static serving",
+        "SQLite disaster recovery"
+      ],
+      "source": "CHANGELOG.md:5337",
+      "tag": "v0.2.4"
+    },
+    {
+      "changelogDate": "2026-03-14",
+      "commit": "a377a93c",
+      "commits": 3,
+      "date": "2026-03-13",
+      "headlines": [
+        "Project-qualified agent identity",
+        "Dispatch hardening"
+      ],
+      "source": "CHANGELOG.md:5324",
+      "tag": "v0.2.5"
+    },
+    {
+      "commit": "2a3c2cad",
+      "commits": 3,
+      "date": "2026-03-14",
+      "headlines": [
+        "TUI database-snapshot throttling",
+        "Symlink-safe static serving"
+      ],
+      "source": "CHANGELOG.md:5307",
+      "tag": "v0.2.6"
+    },
+    {
+      "changelogDate": "2026-03-16",
+      "commit": "5c7b2c20",
+      "commits": 53,
+      "date": "2026-03-15",
+      "headlines": [
+        "ATC module: decision core, CalibrationGuard, load router, predictive coordination",
+        "am robot atc"
+      ],
+      "source": "CHANGELOG.md:5254",
+      "tag": "v0.2.7"
+    },
+    {
+      "commit": "afaae69a",
+      "commits": 152,
+      "date": "2026-03-21",
+      "headlines": [
+        "Fix for an HTTP server hang under concurrent load"
+      ],
+      "source": "CHANGELOG.md:5157",
+      "tag": "v0.2.8"
+    },
+    {
+      "commit": "ae3d5721",
+      "commits": 4,
+      "date": "2026-03-21",
+      "headlines": [
+        "Glob case-sensitivity and ATC pattern-count fixes"
+      ],
+      "source": "CHANGELOG.md:5143",
+      "tag": "v0.2.9"
+    },
+    {
+      "commit": "6d24212e",
+      "commits": 3,
+      "date": "2026-03-21",
+      "headlines": [
+        "FrankenSQLite BusySnapshot fix on crash recovery",
+        "am doctor repair no longer hangs"
+      ],
+      "source": "CHANGELOG.md:5127",
+      "tag": "v0.2.10"
+    },
+    {
+      "commit": "12d5ed53",
+      "commits": 1,
+      "date": "2026-03-21",
+      "headlines": [
+        "Python database migration checkpoints the WAL (no truncated copies)"
+      ],
+      "source": "CHANGELOG.md:5108",
+      "tag": "v0.2.11"
+    },
+    {
+      "commit": "b6794664",
+      "commits": 2,
+      "date": "2026-03-21",
+      "headlines": [
+        "Workspace dependency order for crates.io publishing"
+      ],
+      "source": "CHANGELOG.md:5095",
+      "tag": "v0.2.12"
+    },
+    {
+      "commit": "4c6626b2",
+      "commits": 8,
+      "date": "2026-03-22",
+      "headlines": [
+        "Installer-managed config beats a cwd .env",
+        "Recoverable snapshot conflicts"
+      ],
+      "source": "CHANGELOG.md:5079",
+      "tag": "v0.2.13"
+    },
+    {
+      "commit": "08e15c65",
+      "commits": 3,
+      "date": "2026-03-22",
+      "headlines": [
+        "Hardened legacy migration recovery"
+      ],
+      "source": "git tag v0.2.14",
+      "tag": "v0.2.14"
+    },
+    {
+      "commit": "d6875a87",
+      "commits": 2,
+      "date": "2026-03-22",
+      "headlines": [
+        "Version bump"
+      ],
+      "source": "git tag v0.2.15",
+      "tag": "v0.2.15"
+    },
+    {
+      "commit": "86e217e7",
+      "commits": 11,
+      "date": "2026-03-23",
+      "headlines": [
+        "Archive drift auto-recovery",
+        "Post-migration archive parity verification"
+      ],
+      "source": "git tag v0.2.16",
+      "tag": "v0.2.16"
+    },
+    {
+      "commit": "be4329bd",
+      "commits": 2,
+      "date": "2026-03-23",
+      "headlines": [
+        "Installer archive recovery fix"
+      ],
+      "source": "git tag v0.2.17",
+      "tag": "v0.2.17"
+    },
+    {
+      "commit": "31cb2818",
+      "commits": 16,
+      "date": "2026-03-23",
+      "headlines": [
+        "reaper_exempt flag for long-lived agents"
+      ],
+      "source": "git tag v0.2.18",
+      "tag": "v0.2.18"
+    },
+    {
+      "commit": "967df0c0",
+      "commits": 25,
+      "date": "2026-03-24",
+      "headlines": [
+        "Sender identity verification with registration tokens",
+        "WAL/SHM sidecar recovery"
+      ],
+      "source": "git tag v0.2.19",
+      "tag": "v0.2.19"
+    },
+    {
+      "commit": "370391b7",
+      "commits": 24,
+      "date": "2026-03-26",
+      "headlines": [
+        "am doctor archive-scan and archive-normalize",
+        "ATC cold-start sync"
+      ],
+      "source": "git tag v0.2.20",
+      "tag": "v0.2.20"
+    },
+    {
+      "commit": "ffbabb86",
+      "commits": 4,
+      "date": "2026-03-27",
+      "headlines": [
+        "Durability-probe fix (first of seven tags that day)"
+      ],
+      "source": "git tag v0.2.21",
+      "tag": "v0.2.21"
+    },
+    {
+      "commit": "91428653",
+      "commits": 2,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes"
+      ],
+      "source": "git tag v0.2.22",
+      "tag": "v0.2.22"
+    },
+    {
+      "commit": "04248c16",
+      "commits": 1,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes"
+      ],
+      "source": "git tag v0.2.23",
+      "tag": "v0.2.23"
+    },
+    {
+      "commit": "f3d3c26e",
+      "commits": 1,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes"
+      ],
+      "source": "git tag v0.2.24",
+      "tag": "v0.2.24"
+    },
+    {
+      "commit": "da15c919",
+      "commits": 1,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes"
+      ],
+      "source": "git tag v0.2.25",
+      "tag": "v0.2.25"
+    },
+    {
+      "commit": "ae539ca8",
+      "commits": 1,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes"
+      ],
+      "source": "git tag v0.2.26",
+      "tag": "v0.2.26"
+    },
+    {
+      "commit": "391999a1",
+      "commits": 2,
+      "date": "2026-03-27",
+      "headlines": [
+        "CI fixes until green"
+      ],
+      "source": "git tag v0.2.27",
+      "tag": "v0.2.27"
+    },
+    {
+      "commit": "257d3058",
+      "commits": 29,
+      "date": "2026-03-31",
+      "headlines": [
+        "Mailbox activity lock for exclusive doctor operations",
+        "Dispatch admission control"
+      ],
+      "source": "git tag v0.2.28",
+      "tag": "v0.2.28"
+    },
+    {
+      "commit": "d975fa55",
+      "commits": 7,
+      "date": "2026-04-01",
+      "headlines": [
+        "Structured health-probe assessments"
+      ],
+      "source": "git tag v0.2.29",
+      "tag": "v0.2.29"
+    },
+    {
+      "commit": "92b4c2f8",
+      "commits": 34,
+      "date": "2026-04-03",
+      "headlines": [
+        "Mailbox Durability Program: state machine, crash-safe checkpoints, forensic bundles",
+        "Chaos harness"
+      ],
+      "source": "git tag v0.2.30",
+      "tag": "v0.2.30"
+    },
+    {
+      "commit": "1bfe7745",
+      "commits": 3,
+      "date": "2026-04-03",
+      "headlines": [
+        "CI test gate"
+      ],
+      "source": "git tag v0.2.31",
+      "tag": "v0.2.31"
+    },
+    {
+      "commit": "2aabd1fb",
+      "commits": 2,
+      "date": "2026-04-03",
+      "headlines": [
+        "Compile fixes"
+      ],
+      "source": "git tag v0.2.32",
+      "tag": "v0.2.32"
+    },
+    {
+      "commit": "38068419",
+      "commits": 8,
+      "date": "2026-04-05",
+      "headlines": [
+        "Startup WAL cleanup"
+      ],
+      "source": "git tag v0.2.33",
+      "tag": "v0.2.33"
+    },
+    {
+      "commit": "05ccc0df",
+      "commits": 2,
+      "date": "2026-04-06",
+      "headlines": [
+        "Snapshot-conflict auto-recovery"
+      ],
+      "source": "git tag v0.2.34",
+      "tag": "v0.2.34"
+    },
+    {
+      "commit": "84d1b425",
+      "commits": 3,
+      "date": "2026-04-06",
+      "headlines": [
+        "Startup and recovery fixes"
+      ],
+      "source": "git tag v0.2.35",
+      "tag": "v0.2.35"
+    },
+    {
+      "commit": "d102ddc4",
+      "commits": 3,
+      "date": "2026-04-06",
+      "headlines": [
+        "Startup and recovery fixes"
+      ],
+      "source": "git tag v0.2.36",
+      "tag": "v0.2.36"
+    },
+    {
+      "commit": "d9fa71fd",
+      "commits": 2,
+      "date": "2026-04-06",
+      "headlines": [
+        "Startup and recovery fixes"
+      ],
+      "source": "git tag v0.2.37",
+      "tag": "v0.2.37"
+    },
+    {
+      "commit": "37fae15a",
+      "commits": 2,
+      "date": "2026-04-06",
+      "headlines": [
+        "Installer false-Python detection fix"
+      ],
+      "source": "git tag v0.2.38",
+      "tag": "v0.2.38"
+    },
+    {
+      "commit": "f547a117",
+      "commits": 84,
+      "date": "2026-04-12",
+      "headlines": [
+        "Symlink-escape prevention across all I/O",
+        "Staged static export with Ed25519 signing"
+      ],
+      "source": "CHANGELOG.md:5013",
+      "tag": "v0.2.39"
+    },
+    {
+      "commit": "d90cbe97",
+      "commits": 8,
+      "date": "2026-04-16",
+      "headlines": [
+        "TUI attachment count badge"
+      ],
+      "source": "CHANGELOG.md:5007",
+      "tag": "v0.2.40"
+    },
+    {
+      "commit": "6dbe819c",
+      "commits": 2,
+      "date": "2026-04-16",
+      "headlines": [
+        "Dependency updates (ftui 0.3.1, frankensearch, toon)"
+      ],
+      "source": "CHANGELOG.md:4991",
+      "tag": "v0.2.41"
+    },
+    {
+      "commit": "3492e62a",
+      "commits": 1,
+      "date": "2026-04-16",
+      "headlines": [
+        "Native Windows serve-http fixed (#93)",
+        "Failed startup no longer rewrites MCP client configs"
+      ],
+      "source": "CHANGELOG.md:4954",
+      "tag": "v0.2.42"
+    },
+    {
+      "changelogDate": "2026-04-17",
+      "commit": "bcfb57eb",
+      "commits": 107,
+      "date": "2026-04-18",
+      "headlines": [
+        "am service install and Claude CLI support",
+        "ATC learning loop wired into the hot path"
+      ],
+      "source": "CHANGELOG.md:4948",
+      "tag": "v0.2.43"
+    },
+    {
+      "commit": "82703451",
+      "commits": 3,
+      "date": "2026-04-18",
+      "headlines": [
+        "asupersync pinned for distribution builds"
+      ],
+      "source": "CHANGELOG.md:4950",
+      "tag": "v0.2.44"
+    },
+    {
+      "commit": "806dfc38",
+      "commits": 8,
+      "date": "2026-04-18",
+      "headlines": [
+        "ATC retention and replay APIs",
+        "am check quality gate"
+      ],
+      "source": "CHANGELOG.md:4941",
+      "tag": "v0.2.45"
+    },
+    {
+      "commit": "68b1acf0",
+      "commits": 95,
+      "date": "2026-04-20",
+      "headlines": [
+        "Git 2.51.0 concurrency hardening: known-bad catalog, libgit2 migration",
+        "am doctor fix-orphan-refs"
+      ],
+      "source": "CHANGELOG.md:4773",
+      "tag": "v0.2.46"
+    },
+    {
+      "commit": "8a5f896c",
+      "commits": 84,
+      "date": "2026-04-22",
+      "headlines": [
+        "Archive git maintenance worker and am doctor pack-archive",
+        "Cooperative cancellation of stuck dispatch"
+      ],
+      "source": "git tag v0.2.47",
+      "tag": "v0.2.47"
+    },
+    {
+      "commit": "9ad6c2db",
+      "commits": 20,
+      "date": "2026-04-24",
+      "headlines": [
+        "Pool coalesce-cache fix (#105)"
+      ],
+      "source": "git tag v0.2.48",
+      "tag": "v0.2.48"
+    },
+    {
+      "commit": "90f30803",
+      "commits": 26,
+      "date": "2026-04-28",
+      "headlines": [
+        "Installer fails hard on a broken MCP HTTP setup",
+        "~/.local/bin shims"
+      ],
+      "source": "git tag v0.2.49",
+      "tag": "v0.2.49"
+    },
+    {
+      "commit": "be9bd75f",
+      "commits": 1,
+      "date": "2026-04-29",
+      "headlines": [
+        "Canonical SQLite integrity fallback"
+      ],
+      "source": "git tag v0.2.50",
+      "tag": "v0.2.50"
+    },
+    {
+      "commit": "4c9c6ab0",
+      "commits": 3,
+      "date": "2026-04-29",
+      "headlines": [
+        "Archive-ahead readiness drift reconcile"
+      ],
+      "source": "git tag v0.2.51",
+      "tag": "v0.2.51"
+    },
+    {
+      "commit": "34dcfbbc",
+      "commits": 427,
+      "date": "2026-05-20",
+      "headlines": [
+        "Self-healing am doctor: failure-mode registry with reversible, hash-witnessed fixes",
+        "Search V3 refactor and schema v24"
+      ],
+      "source": "CHANGELOG.md:4648",
+      "tag": "v0.3.0"
+    },
+    {
+      "commit": "ddeb1755",
+      "commits": 25,
+      "date": "2026-05-20",
+      "headlines": [
+        "Windows is a fully built platform",
+        "Cross-platform doctor"
+      ],
+      "source": "CHANGELOG.md:4636",
+      "tag": "v0.3.1"
+    },
+    {
+      "commit": "bdd865db",
+      "commits": 4,
+      "date": "2026-05-21",
+      "headlines": [
+        "--no-auth write regression fixed for ntm sessions (#131)"
+      ],
+      "source": "CHANGELOG.md:4625",
+      "tag": "v0.3.2"
+    },
+    {
+      "commit": "9f833c5a",
+      "commits": 12,
+      "date": "2026-05-23",
+      "headlines": [
+        "Commit coalescer retry backoff"
+      ],
+      "source": "git tag v0.3.3",
+      "tag": "v0.3.3"
+    },
+    {
+      "commit": "51f9584e",
+      "commits": 1,
+      "date": "2026-05-23",
+      "headlines": [
+        "Managed-service bearer discovery"
+      ],
+      "source": "git tag v0.3.4",
+      "tag": "v0.3.4"
+    },
+    {
+      "commit": "110108b7",
+      "commits": 1,
+      "date": "2026-05-24",
+      "headlines": [
+        "Windows clone failures fixed"
+      ],
+      "source": "git tag v0.3.5",
+      "tag": "v0.3.5"
+    },
+    {
+      "commit": "bf3f633d",
+      "commits": 1,
+      "date": "2026-05-24",
+      "headlines": [
+        "CI provider detection fix"
+      ],
+      "source": "git tag v0.3.6",
+      "tag": "v0.3.6"
+    },
+    {
+      "commit": "f7e7bfad",
+      "commits": 10,
+      "date": "2026-05-26",
+      "headlines": [
+        "Docker image published to ghcr.io (#133)"
+      ],
+      "source": "git tag v0.3.7",
+      "tag": "v0.3.7"
+    },
+    {
+      "commit": "202f8c76",
+      "commits": 4,
+      "date": "2026-06-01",
+      "headlines": [
+        "Doctor tolerates .recover salvage IDs",
+        "A 0-byte WAL is not treated as truncated"
+      ],
+      "source": "git tag v0.3.8",
+      "tag": "v0.3.8"
+    },
+    {
+      "commit": "876a2390",
+      "commits": 2,
+      "date": "2026-06-02",
+      "headlines": [
+        "Archive maintenance runs on macOS (#137)"
+      ],
+      "source": "git tag v0.3.9",
+      "tag": "v0.3.9"
+    },
+    {
+      "commit": "88974972",
+      "commits": 18,
+      "date": "2026-06-03",
+      "headlines": [
+        "Robot inbox routed through the live server"
+      ],
+      "source": "git tag v0.3.10",
+      "tag": "v0.3.10"
+    },
+    {
+      "commit": "9a4a3c62",
+      "commits": 58,
+      "date": "2026-06-13",
+      "headlines": [
+        "Database failure-mode classification",
+        "Non-echoing sender-token UX (#147)"
+      ],
+      "source": "git tag v0.3.11",
+      "tag": "v0.3.11"
+    },
+    {
+      "commit": "aa039d8a",
+      "commits": 11,
+      "date": "2026-06-14",
+      "headlines": [
+        "Security review (#149): CSRF guard, security headers, SECURITY.md",
+        "Corruption circuit breaker"
+      ],
+      "source": "CHANGELOG.md:4598",
+      "tag": "v0.3.12"
+    },
+    {
+      "commit": "d072b474",
+      "commits": 18,
+      "date": "2026-06-15",
+      "headlines": [
+        "Bare am coexists with the systemd/launchd service",
+        "Listener binds before recovery"
+      ],
+      "source": "CHANGELOG.md:4549",
+      "tag": "v0.3.13"
+    },
+    {
+      "commit": "3c992703",
+      "commits": 74,
+      "date": "2026-06-20",
+      "headlines": [
+        "Swarm-load storage.sqlite3 corruption fixed (#152, #156)",
+        "Bounded list_agents"
+      ],
+      "source": "CHANGELOG.md:4464",
+      "tag": "v0.3.14"
+    },
+    {
+      "commit": "fa8eef46",
+      "commits": 46,
+      "date": "2026-06-26",
+      "headlines": [
+        "mimalloc global allocator (GH#161)",
+        "Doctor double-probe cross-check"
+      ],
+      "source": "git tag v0.3.15",
+      "tag": "v0.3.15"
+    },
+    {
+      "commit": "395bca68",
+      "commits": 5,
+      "date": "2026-06-26",
+      "headlines": [
+        "Startup wedge fix",
+        "ATC telemetry sidecar"
+      ],
+      "source": "git tag v0.3.16",
+      "tag": "v0.3.16"
+    },
+    {
+      "commit": "f96f0e17",
+      "commits": 4,
+      "date": "2026-06-27",
+      "headlines": [
+        "Automatic truecolor TUI over ssh"
+      ],
+      "source": "git tag v0.3.17",
+      "tag": "v0.3.17"
+    },
+    {
+      "commit": "f871a88f",
+      "commits": 19,
+      "date": "2026-06-28",
+      "headlines": [
+        "Monotonic message-id allocator (GH#176)"
+      ],
+      "source": "git tag v0.3.18",
+      "tag": "v0.3.18"
+    },
+    {
+      "commit": "7b757935",
+      "commits": 19,
+      "date": "2026-06-29",
+      "headlines": [
+        "Reservation database-archive reconcile (GH#112)",
+        "CLI forwards the tmux pane (GH#177)"
+      ],
+      "source": "git tag v0.3.19",
+      "tag": "v0.3.19"
+    },
+    {
+      "commit": "d3cd99bf",
+      "commits": 29,
+      "date": "2026-07-05",
+      "headlines": [
+        "Optional cryptographic registration proof gate",
+        "Reservation performance (GH#178, GH#180)"
+      ],
+      "source": "git tag v0.3.20",
+      "tag": "v0.3.20"
+    },
+    {
+      "commit": "2677cd1c",
+      "commits": 9,
+      "date": "2026-07-10",
+      "headlines": [
+        "TUI blank-screen fix and predictive tick",
+        "Durable proof-gate nonces"
+      ],
+      "source": "CHANGELOG.md:4428",
+      "tag": "v0.3.21"
+    },
+    {
+      "changelogDate": "2026-07-22",
+      "commit": "02cea7da",
+      "commits": 24,
+      "date": "2026-07-23",
+      "headlines": [
+        "Recovery correctness and portable archives",
+        "Bounded blocking pool for /mail (GH#184)"
+      ],
+      "source": "CHANGELOG.md:4363",
+      "tag": "v0.3.22"
+    },
+    {
+      "commit": "c844f242",
+      "commits": 11,
+      "date": "2026-07-24",
+      "headlines": [
+        "Worker threads off the 2 MiB default stack (#202)",
+        "macOS snapshot fix (#203)"
+      ],
+      "source": "CHANGELOG.md:4283",
+      "tag": "v0.3.23"
+    },
+    {
+      "commit": "dcbb0639",
+      "commits": 7,
+      "date": "2026-07-25",
+      "headlines": [
+        "Lint and sync cleanup (GH#203)"
+      ],
+      "source": "CHANGELOG.md:4276",
+      "tag": "v0.3.24"
+    },
+    {
+      "changelogDate": "2026-07-25",
+      "commit": "884edb32",
+      "commits": 123,
+      "date": "2026-08-07",
+      "headlines": [
+        "Real dashboard replayed in browser WASM",
+        "MCP 2026-07-28 protocol API"
+      ],
+      "source": "CHANGELOG.md:4268",
+      "tag": "v0.3.25"
+    },
+    {
+      "commit": "e5ec16d7",
+      "commits": 203,
+      "date": "2026-08-13",
+      "headlines": [
+        "Idempotency keys, durable inbox events and delivery receipts",
+        "Recovery always converges; loopback RBAC fix (GH#231)"
+      ],
+      "source": "CHANGELOG.md:4132",
+      "tag": "v0.3.26"
+    },
+    {
+      "changelogDate": "2026-08-14",
+      "commit": "18204a29",
+      "commits": 28,
+      "date": "2026-08-15",
+      "headlines": [
+        "Attach-or-takeover prompt when a server is already running",
+        "asupersync 0.4.4"
+      ],
+      "source": "CHANGELOG.md:4063",
+      "tag": "v0.3.27"
+    },
+    {
+      "changelogDate": "2026-08-16",
+      "commit": "307a54a4",
+      "commits": 33,
+      "date": "2026-08-17",
+      "headlines": [
+        "Managed duplicates stand by instead of restart-looping (#246)",
+        "Pool timeout below the MCP deadline"
+      ],
+      "source": "CHANGELOG.md:3901",
+      "tag": "v0.3.28"
+    },
+    {
+      "changelogDate": "2026-08-19",
+      "commit": "ae1183b2",
+      "commits": 51,
+      "date": "2026-08-18",
+      "headlines": [
+        "Cross-project archive restore",
+        "Valid mcp-selftest"
+      ],
+      "source": "CHANGELOG.md:3763",
+      "tag": "v0.3.29"
+    },
+    {
+      "commit": "e99e2890",
+      "commits": 59,
+      "date": "2026-08-23",
+      "headlines": [
+        "Transcript-safe identity creation (GH#255)",
+        "O(n) inbox_stats"
+      ],
+      "source": "CHANGELOG.md:3654",
+      "tag": "v0.3.30"
+    },
+    {
+      "commit": "8a066a34",
+      "commits": 434,
+      "date": "2026-08-31",
+      "headlines": [
+        "Mandatory minisign verification; agent lifecycle tools (GH#255)",
+        "Message topics (GH#259) and Oh My Pi support"
+      ],
+      "source": "CHANGELOG.md:3406",
+      "tag": "v0.3.31"
+    },
+    {
+      "commit": "46b06e31",
+      "commits": 9,
+      "date": "2026-09-01",
+      "headlines": [
+        "doctor reconstruct --reseed-receipt-chain (GH#283)"
+      ],
+      "source": "CHANGELOG.md:3350",
+      "tag": "v0.3.32"
+    },
+    {
+      "commit": "ae59cb4a",
+      "commits": 208,
+      "date": "2026-09-07",
+      "headlines": [
+        "Signed self-update manifest (GH#292)",
+        "FrankenSQLite 0.3.18"
+      ],
+      "source": "CHANGELOG.md:2741",
+      "tag": "v0.3.33"
+    },
+    {
+      "changelogDate": "2026-09-08",
+      "commit": "0125f050",
+      "commits": 11,
+      "date": "2026-09-07",
+      "headlines": [
+        "Six-target binaries and GHCR images",
+        "Windows UNC snapshots"
+      ],
+      "source": "CHANGELOG.md:2626",
+      "tag": "v0.3.34"
+    },
+    {
+      "commit": "56bb26d7",
+      "commits": 34,
+      "date": "2026-09-09",
+      "headlines": [
+        "Lifecycle tools require the registration token over HTTP (PR #310)",
+        "Fail-closed reservations"
+      ],
+      "source": "CHANGELOG.md:2557",
+      "tag": "v0.3.35"
+    },
+    {
+      "commit": "071e1c85",
+      "commits": 173,
+      "date": "2026-09-16",
+      "headlines": [
+        "Windows/WAL recovery, contention and search fixes",
+        "Six signed archives"
+      ],
+      "source": "CHANGELOG.md:2266",
+      "tag": "v0.3.36"
+    },
+    {
+      "commit": "f5df460c",
+      "commits": 453,
+      "date": "2026-10-05",
+      "headlines": [
+        "Safe mailbox upgrades after the v30 incident (schema v31)",
+        "FrankenSQLite 0.4.9"
+      ],
+      "source": "CHANGELOG.md:1953",
+      "tag": "v0.3.37"
+    },
+    {
+      "changelogDate": "2026-10-08",
+      "commit": "f9c68b4e",
+      "commits": 106,
+      "date": "2026-10-07",
+      "headlines": [
+        "Descriptor-leak fix: one bounded read pool (GH#333)",
+        "FrankenSQLite 0.4.10 integrity update"
+      ],
+      "source": "CHANGELOG.md:1784",
+      "tag": "v0.3.38"
+    },
+    {
+      "commit": "a4ec56bc",
+      "commits": 226,
+      "date": "2026-10-13",
+      "headlines": [
+        "Shared project mailboxes (GH#282) and session-bound identity (GH#279)",
+        "Startup survives a small TMPDIR (GH#347)"
+      ],
+      "source": "CHANGELOG.md:1365",
+      "tag": "v0.3.39"
+    },
+    {
+      "changelogDate": "2026-11-01",
+      "commit": "7d94ecf5",
+      "commits": 600,
+      "date": "2026-10-31",
+      "headlines": [
+        "CLI reads served by the local server (GH#368)",
+        "Background archive repair resumes after restarts"
+      ],
+      "source": "CHANGELOG.md:243",
+      "tag": "v0.3.40"
+    },
+    {
+      "commit": "6eca1c4d",
+      "commits": 635,
+      "date": "2026-11-21",
+      "headlines": [
+        "FrankenSQLite 0.4.13 and the no_thp memory fix (GH#372, GH#387)",
+        "Bounded inbox, thread and reservation reads (GH#374–#399)"
+      ],
+      "source": "CHANGELOG.md:40",
+      "tag": "v0.3.41"
+    }
+  ],
+  "sources": {
+    "beads": ".beads/issues.jsonl at HEAD (created_at, closed_at)",
+    "commits": "git log --format=%ad --date=short HEAD (author date, author's timezone)",
+    "milestones": "curated from the project history; each date is read from the cited commit, tag or bead",
+    "releases": "git for-each-ref refs/tags; headlines curated from CHANGELOG.md and the commits in each tag range",
+    "rustLines": "git grep -c '' <month-end rev> -- 'crates/*.rs'",
+    "snapshot": "git rev-list -1 --before=<month end>T23:59:59Z HEAD",
+    "tags": "git for-each-ref refs/tags (v* creatordate)",
+    "tests": "git grep -cE '^[[:space:]]*#\\[test\\]' <month-end rev> -- 'crates/*.rs'",
+    "tools": "TOOL_CLUSTER_MAP entries at the month-end rev (README '## The N MCP Tools' heading before the map existed)"
+  },
+  "weekly": [
+    {
+      "commits": 224,
+      "commitsCum": 224,
+      "week": "2026-02-02"
+    },
+    {
+      "commits": 519,
+      "commitsCum": 743,
+      "week": "2026-02-09"
+    },
+    {
+      "commits": 242,
+      "commitsCum": 985,
+      "week": "2026-02-16"
+    },
+    {
+      "commits": 142,
+      "commitsCum": 1127,
+      "week": "2026-02-23"
+    },
+    {
+      "commits": 129,
+      "commitsCum": 1256,
+      "week": "2026-03-02"
+    },
+    {
+      "commits": 194,
+      "commitsCum": 1450,
+      "week": "2026-03-09"
+    },
+    {
+      "commits": 183,
+      "commitsCum": 1633,
+      "week": "2026-03-16"
+    },
+    {
+      "commits": 90,
+      "commitsCum": 1723,
+      "week": "2026-03-23"
+    },
+    {
+      "commits": 75,
+      "commitsCum": 1798,
+      "week": "2026-03-30"
+    },
+    {
+      "commits": 96,
+      "commitsCum": 1894,
+      "week": "2026-04-06"
+    },
+    {
+      "commits": 210,
+      "commitsCum": 2104,
+      "week": "2026-04-13"
+    },
+    {
+      "commits": 141,
+      "commitsCum": 2245,
+      "week": "2026-04-20"
+    },
+    {
+      "commits": 63,
+      "commitsCum": 2308,
+      "week": "2026-04-27"
+    },
+    {
+      "commits": 192,
+      "commitsCum": 2500,
+      "week": "2026-05-04"
+    },
+    {
+      "commits": 168,
+      "commitsCum": 2668,
+      "week": "2026-05-11"
+    },
+    {
+      "commits": 59,
+      "commitsCum": 2727,
+      "week": "2026-05-18"
+    },
+    {
+      "commits": 6,
+      "commitsCum": 2733,
+      "week": "2026-05-25"
+    },
+    {
+      "commits": 35,
+      "commitsCum": 2768,
+      "week": "2026-06-01"
+    },
+    {
+      "commits": 64,
+      "commitsCum": 2832,
+      "week": "2026-06-08"
+    },
+    {
+      "commits": 94,
+      "commitsCum": 2926,
+      "week": "2026-06-15"
+    },
+    {
+      "commits": 71,
+      "commitsCum": 2997,
+      "week": "2026-06-22"
+    },
+    {
+      "commits": 44,
+      "commitsCum": 3041,
+      "week": "2026-06-29"
+    },
+    {
+      "commits": 14,
+      "commitsCum": 3055,
+      "week": "2026-07-06"
+    },
+    {
+      "commits": 12,
+      "commitsCum": 3067,
+      "week": "2026-07-13"
+    },
+    {
+      "commits": 63,
+      "commitsCum": 3130,
+      "week": "2026-07-20"
+    },
+    {
+      "commits": 65,
+      "commitsCum": 3195,
+      "week": "2026-07-27"
+    },
+    {
+      "commits": 19,
+      "commitsCum": 3214,
+      "week": "2026-08-03"
+    },
+    {
+      "commits": 263,
+      "commitsCum": 3477,
+      "week": "2026-08-10"
+    },
+    {
+      "commits": 119,
+      "commitsCum": 3596,
+      "week": "2026-08-17"
+    },
+    {
+      "commits": 413,
+      "commitsCum": 4009,
+      "week": "2026-08-24"
+    },
+    {
+      "commits": 221,
+      "commitsCum": 4230,
+      "week": "2026-08-31"
+    },
+    {
+      "commits": 159,
+      "commitsCum": 4389,
+      "week": "2026-09-07"
+    },
+    {
+      "commits": 306,
+      "commitsCum": 4695,
+      "week": "2026-09-14"
+    },
+    {
+      "commits": 178,
+      "commitsCum": 4873,
+      "week": "2026-09-21"
+    },
+    {
+      "commits": 42,
+      "commitsCum": 4915,
+      "week": "2026-09-28"
+    },
+    {
+      "commits": 304,
+      "commitsCum": 5219,
+      "week": "2026-10-05"
+    },
+    {
+      "commits": 210,
+      "commitsCum": 5429,
+      "week": "2026-10-12"
+    },
+    {
+      "commits": 195,
+      "commitsCum": 5624,
+      "week": "2026-10-19"
+    },
+    {
+      "commits": 247,
+      "commitsCum": 5871,
+      "week": "2026-10-26"
+    },
+    {
+      "commits": 237,
+      "commitsCum": 6108,
+      "week": "2026-11-02"
+    },
+    {
+      "commits": 243,
+      "commitsCum": 6351,
+      "week": "2026-11-09"
+    },
+    {
+      "commits": 189,
+      "commitsCum": 6540,
+      "week": "2026-11-16"
+    },
+    {
+      "commits": 191,
+      "commitsCum": 6731,
+      "week": "2026-11-23"
+    },
+    {
+      "commits": 109,
+      "commitsCum": 6840,
+      "week": "2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "paletteNote": "Colours are the declared palette values. At runtime ftui harmonizes each palette (background ladder, contrast floors, accent styling), so rendered colours can differ slightly. light = WCAG relative luminance of bg >= 0.45, the same split ftui uses.",
+  "screens": [
+    {
+      "category": "overview",
+      "id": "dashboard",
+      "key": "1",
+      "name": "Dashboard",
+      "short": "Dash",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:254",
+      "summary": "Real-time operational overview with live event stream"
+    },
+    {
+      "category": "communication",
+      "id": "messages",
+      "key": "2",
+      "name": "Messages",
+      "short": "Msg",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:262",
+      "summary": "Search and browse messages with detail panel"
+    },
+    {
+      "category": "communication",
+      "id": "threads",
+      "key": "3",
+      "name": "Threads",
+      "short": "Threads",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:270",
+      "summary": "Thread explorer with conversation view"
+    },
+    {
+      "category": "operations",
+      "id": "agents",
+      "key": "4",
+      "name": "Agents",
+      "short": "Agents",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:278",
+      "summary": "Agent roster with status and activity"
+    },
+    {
+      "category": "communication",
+      "id": "search",
+      "key": "5",
+      "name": "Search",
+      "short": "Find",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:286",
+      "summary": "Unified search across messages, agents, and projects with facet filters"
+    },
+    {
+      "category": "operations",
+      "id": "reservations",
+      "key": "6",
+      "name": "Reservations",
+      "short": "Reserv",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:294",
+      "summary": "File reservation conflicts and status"
+    },
+    {
+      "category": "system",
+      "id": "tool_metrics",
+      "key": "7",
+      "name": "Tool Metrics",
+      "short": "Tools",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:302",
+      "summary": "Per-tool call counts, latency, and error rates"
+    },
+    {
+      "category": "system",
+      "id": "system_health",
+      "key": "8",
+      "name": "System Health",
+      "short": "Health",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:310",
+      "summary": "Database, queue, and connection diagnostics"
+    },
+    {
+      "category": "overview",
+      "id": "timeline",
+      "key": "9",
+      "name": "Timeline",
+      "short": "Time",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:318",
+      "summary": "Chronological event timeline with cursor + inspector"
+    },
+    {
+      "category": "overview",
+      "id": "projects",
+      "key": "0",
+      "name": "Projects",
+      "short": "Proj",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:326",
+      "summary": "Project browser with per-project stats and detail"
+    },
+    {
+      "category": "communication",
+      "id": "contacts",
+      "key": "!",
+      "name": "Contacts",
+      "short": "Links",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:334",
+      "summary": "Cross-agent contact links and policy display"
+    },
+    {
+      "category": "communication",
+      "id": "explorer",
+      "key": "@",
+      "name": "Explorer",
+      "short": "Explore",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:342",
+      "summary": "Unified inbox/outbox explorer with direction, grouping, and ack filters"
+    },
+    {
+      "category": "system",
+      "id": "analytics",
+      "key": "#",
+      "name": "Analytics",
+      "short": "Insight",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:350",
+      "summary": "Anomaly insight feed with confidence scoring and actionable next steps"
+    },
+    {
+      "category": "communication",
+      "id": "attachments",
+      "key": "$",
+      "name": "Attachments",
+      "short": "Attach",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:358",
+      "summary": "Attachment browser with inline preview and source provenance trails"
+    },
+    {
+      "category": "operations",
+      "id": "archive_browser",
+      "key": "%",
+      "name": "Archive Browser",
+      "short": "Archive",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:366",
+      "summary": "Two-pane Git archive browser with directory tree and file content preview"
+    },
+    {
+      "category": "system",
+      "id": "atc",
+      "key": "^",
+      "name": "ATC",
+      "short": "ATC",
+      "source": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:374",
+      "summary": "Air Traffic Controller decision engine with agent liveness, conflict, and evidence ledger"
+    }
+  ],
+  "sources": {
+    "keys": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:68",
+    "palettes": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs (THEMES, declared values before the runtime harmonize_theme_palette pass) and crates/mcp-agent-mail-server/src/tui_theme.rs fn frankenstein",
+    "screens": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:30",
+    "themes": "crates/mcp-agent-mail-server/src/tui_theme.rs:36-79"
+  },
+  "themes": [
+    {
+      "colors": {
+        "accent": "#00aaff",
+        "accent2": "#ff00ff",
+        "bg": "#1a1f29",
+        "error": "#ff5a82",
+        "fg": "#b3f4ff",
+        "info": "#00ffff",
+        "muted": "#8ca0b4",
+        "success": "#39ffb4",
+        "surface": "#1e2430",
+        "warning": "#ffe566"
+      },
+      "id": "default",
+      "light": false,
+      "name": "Cyberpunk Aurora",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:343"
+    },
+    {
+      "colors": {
+        "accent": "#6897bb",
+        "accent2": "#9876aa",
+        "bg": "#323232",
+        "error": "#ff7373",
+        "fg": "#a9b7c6",
+        "info": "#b3d4fc",
+        "muted": "#768493",
+        "success": "#82b46e",
+        "surface": "#3c3f41",
+        "warning": "#ffc66d"
+      },
+      "id": "darcula",
+      "light": false,
+      "name": "Darcula",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:383"
+    },
+    {
+      "colors": {
+        "accent": "#2563eb",
+        "accent2": "#7c3aed",
+        "bg": "#eef1f5",
+        "error": "#b91c1c",
+        "fg": "#1f2933",
+        "info": "#0284c7",
+        "muted": "#7b8794",
+        "success": "#0a642d",
+        "surface": "#e6ebf1",
+        "warning": "#b45309"
+      },
+      "id": "lumen_light",
+      "light": true,
+      "name": "Lumen Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:423"
+    },
+    {
+      "colors": {
+        "accent": "#88c0d0",
+        "accent2": "#81a1c1",
+        "bg": "#3b4252",
+        "error": "#f096a0",
+        "fg": "#eceff4",
+        "info": "#8fbcbb",
+        "muted": "#a3b3c2",
+        "success": "#a3be8c",
+        "surface": "#434c5e",
+        "warning": "#ebcb8b"
+      },
+      "id": "nordic_frost",
+      "light": false,
+      "name": "Nordic Frost",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:463"
+    },
+    {
+      "colors": {
+        "accent": "#b22222",
+        "accent2": "#32cd32",
+        "bg": "#262626",
+        "error": "#8b0000",
+        "fg": "#d3d3d3",
+        "info": "#4169e1",
+        "muted": "#808080",
+        "success": "#32cd32",
+        "surface": "#2f2f2f",
+        "warning": "#ffd700"
+      },
+      "id": "doom",
+      "light": false,
+      "name": "Doom",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:504"
+    },
+    {
+      "colors": {
+        "accent": "#8b4513",
+        "accent2": "#556b2f",
+        "bg": "#282828",
+        "error": "#800000",
+        "fg": "#d2b48c",
+        "info": "#4682b4",
+        "muted": "#8b7355",
+        "success": "#556b2f",
+        "surface": "#2e2722",
+        "warning": "#d2691e"
+      },
+      "id": "quake",
+      "light": false,
+      "name": "Quake",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:545"
+    },
+    {
+      "colors": {
+        "accent": "#66d9ef",
+        "accent2": "#ae81ff",
+        "bg": "#272822",
+        "error": "#f92672",
+        "fg": "#f8f8f2",
+        "info": "#fd971f",
+        "muted": "#75715e",
+        "success": "#a6e22e",
+        "surface": "#2d2e27",
+        "warning": "#e6db74"
+      },
+      "id": "monokai",
+      "light": false,
+      "name": "Monokai",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:586"
+    },
+    {
+      "colors": {
+        "accent": "#268bd2",
+        "accent2": "#6c71c4",
+        "bg": "#073642",
+        "error": "#dc322f",
+        "fg": "#93a1a1",
+        "info": "#2aa198",
+        "muted": "#657b83",
+        "success": "#859900",
+        "surface": "#0b3b49",
+        "warning": "#b58900"
+      },
+      "id": "solarized_dark",
+      "light": false,
+      "name": "Solarized Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:627"
+    },
+    {
+      "colors": {
+        "accent": "#268bd2",
+        "accent2": "#6c71c4",
+        "bg": "#f5efdb",
+        "error": "#dc322f",
+        "fg": "#586e75",
+        "info": "#2aa198",
+        "muted": "#93a1a1",
+        "success": "#859900",
+        "surface": "#eee8d5",
+        "warning": "#b58900"
+      },
+      "id": "solarized_light",
+      "light": true,
+      "name": "Solarized Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:668"
+    },
+    {
+      "colors": {
+        "accent": "#83a598",
+        "accent2": "#d3869b",
+        "bg": "#282828",
+        "error": "#fb4934",
+        "fg": "#ebdbb2",
+        "info": "#8ec07c",
+        "muted": "#a89984",
+        "success": "#b8bb26",
+        "surface": "#32302f",
+        "warning": "#fabd2f"
+      },
+      "id": "gruvbox_dark",
+      "light": false,
+      "name": "Gruvbox Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:709"
+    },
+    {
+      "colors": {
+        "accent": "#076678",
+        "accent2": "#8f3f71",
+        "bg": "#fbf1c7",
+        "error": "#cc241d",
+        "fg": "#3c3836",
+        "info": "#427b58",
+        "muted": "#7c6f64",
+        "success": "#79740e",
+        "surface": "#f2e5bc",
+        "warning": "#b57614"
+      },
+      "id": "gruvbox_light",
+      "light": true,
+      "name": "Gruvbox Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:750"
+    },
+    {
+      "colors": {
+        "accent": "#61afef",
+        "accent2": "#c678dd",
+        "bg": "#282c34",
+        "error": "#e06c75",
+        "fg": "#abb2bf",
+        "info": "#56b6c2",
+        "muted": "#7f848e",
+        "success": "#98c379",
+        "surface": "#2f343f",
+        "warning": "#e5c07b"
+      },
+      "id": "one_dark",
+      "light": false,
+      "name": "One Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:791"
+    },
+    {
+      "colors": {
+        "accent": "#7aa2f7",
+        "accent2": "#bb9af7",
+        "bg": "#1a1b26",
+        "error": "#f7768e",
+        "fg": "#c0caf5",
+        "info": "#7dcfff",
+        "muted": "#737aa2",
+        "success": "#9ece6a",
+        "surface": "#24283b",
+        "warning": "#e0af68"
+      },
+      "id": "tokyo_night",
+      "light": false,
+      "name": "Tokyo Night",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:832"
+    },
+    {
+      "colors": {
+        "accent": "#89b4fa",
+        "accent2": "#cba6f7",
+        "bg": "#1e1e2e",
+        "error": "#f38ba8",
+        "fg": "#cdd6f4",
+        "info": "#89dceb",
+        "muted": "#7f849c",
+        "success": "#a6e3a1",
+        "surface": "#313244",
+        "warning": "#f9e2af"
+      },
+      "id": "catppuccin_mocha",
+      "light": false,
+      "name": "Catppuccin Mocha",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:873"
+    },
+    {
+      "colors": {
+        "accent": "#9ccfd8",
+        "accent2": "#c4a7e7",
+        "bg": "#1f1d2e",
+        "error": "#eb6f92",
+        "fg": "#e0def4",
+        "info": "#9ccfd8",
+        "muted": "#6e6a86",
+        "success": "#31748f",
+        "surface": "#26233a",
+        "warning": "#f6c177"
+      },
+      "id": "rose_pine",
+      "light": false,
+      "name": "Rose Pine",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:914"
+    },
+    {
+      "colors": {
+        "accent": "#82aaff",
+        "accent2": "#c792ea",
+        "bg": "#011627",
+        "error": "#ff5874",
+        "fg": "#d6deeb",
+        "info": "#7fdbca",
+        "muted": "#637777",
+        "success": "#addb67",
+        "surface": "#0b2239",
+        "warning": "#ecc48d"
+      },
+      "id": "night_owl",
+      "light": false,
+      "name": "Night Owl",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:955"
+    },
+    {
+      "colors": {
+        "accent": "#8be9fd",
+        "accent2": "#bd93f9",
+        "bg": "#282a36",
+        "error": "#ff5555",
+        "fg": "#f8f8f2",
+        "info": "#ffb86c",
+        "muted": "#a0a4bc",
+        "success": "#50fa7b",
+        "surface": "#303343",
+        "warning": "#f1fa8c"
+      },
+      "id": "dracula",
+      "light": false,
+      "name": "Dracula",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:996"
+    },
+    {
+      "colors": {
+        "accent": "#82aaff",
+        "accent2": "#c792ea",
+        "bg": "#1a202c",
+        "error": "#f07178",
+        "fg": "#eeffff",
+        "info": "#89ddff",
+        "muted": "#8997aa",
+        "success": "#c3e88d",
+        "surface": "#252c3a",
+        "warning": "#ffcb6b"
+      },
+      "id": "material_ocean",
+      "light": false,
+      "name": "Material Ocean",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1037"
+    },
+    {
+      "colors": {
+        "accent": "#39b8ff",
+        "accent2": "#ff8d66",
+        "bg": "#0f1219",
+        "error": "#ff6666",
+        "fg": "#e6e1dd",
+        "info": "#95e6cb",
+        "muted": "#8290ad",
+        "success": "#bae47f",
+        "surface": "#151a24",
+        "warning": "#ffcc66"
+      },
+      "id": "ayu_dark",
+      "light": false,
+      "name": "Ayu Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1078"
+    },
+    {
+      "colors": {
+        "accent": "#0066cc",
+        "accent2": "#af52de",
+        "bg": "#f5f3f0",
+        "error": "#c62828",
+        "fg": "#5c5852",
+        "info": "#008b8b",
+        "muted": "#8f887f",
+        "success": "#409944",
+        "surface": "#eeebe5",
+        "warning": "#b68000"
+      },
+      "id": "ayu_light",
+      "light": true,
+      "name": "Ayu Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1119"
+    },
+    {
+      "colors": {
+        "accent": "#7dacd8",
+        "accent2": "#957fb8",
+        "bg": "#1f2430",
+        "error": "#c46366",
+        "fg": "#dcd7ba",
+        "info": "#6a93b5",
+        "muted": "#8c8a78",
+        "success": "#769154",
+        "surface": "#2a3242",
+        "warning": "#dfbc6e"
+      },
+      "id": "kanagawa_wave",
+      "light": false,
+      "name": "Kanagawa Wave",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1160"
+    },
+    {
+      "colors": {
+        "accent": "#7daa75",
+        "accent2": "#a67b5b",
+        "bg": "#2d352f",
+        "error": "#e67e80",
+        "fg": "#d3c6aa",
+        "info": "#7fbbb3",
+        "muted": "#968a72",
+        "success": "#a7c080",
+        "surface": "#384038",
+        "warning": "#dbbc7f"
+      },
+      "id": "everforest_dark",
+      "light": false,
+      "name": "Everforest Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1201"
+    },
+    {
+      "colors": {
+        "accent": "#3f7650",
+        "accent2": "#8d7363",
+        "bg": "#f8f0dd",
+        "error": "#bd504e",
+        "fg": "#5c6a51",
+        "info": "#358ca4",
+        "muted": "#8a927a",
+        "success": "#5f8d4e",
+        "surface": "#f2e8cc",
+        "warning": "#a37e3d"
+      },
+      "id": "everforest_light",
+      "light": true,
+      "name": "Everforest Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1242"
+    },
+    {
+      "colors": {
+        "accent": "#2f81f7",
+        "accent2": "#a371f7",
+        "bg": "#161b22",
+        "error": "#f85149",
+        "fg": "#e6edf3",
+        "info": "#79c0ff",
+        "muted": "#8b949e",
+        "success": "#3fb950",
+        "surface": "#21262d",
+        "warning": "#d29922"
+      },
+      "id": "github_dark",
+      "light": false,
+      "name": "GitHub Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1283"
+    },
+    {
+      "colors": {
+        "accent": "#0969da",
+        "accent2": "#8250df",
+        "bg": "#f6f8fa",
+        "error": "#cf222e",
+        "fg": "#1f2328",
+        "info": "#0969da",
+        "muted": "#57606a",
+        "success": "#1a7f37",
+        "surface": "#eaeef2",
+        "warning": "#9a6700"
+      },
+      "id": "github_light",
+      "light": true,
+      "name": "GitHub Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1324"
+    },
+    {
+      "colors": {
+        "accent": "#ff7cf7",
+        "accent2": "#6efffd",
+        "bg": "#241f4c",
+        "error": "#ff557a",
+        "fg": "#f1f5ff",
+        "info": "#7bc2ff",
+        "muted": "#9d9fcf",
+        "success": "#72ffa3",
+        "surface": "#2f2a5c",
+        "warning": "#ffe66d"
+      },
+      "id": "synthwave_84",
+      "light": false,
+      "name": "Synthwave '84",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1365"
+    },
+    {
+      "colors": {
+        "accent": "#82aaff",
+        "accent2": "#c792ea",
+        "bg": "#292d3e",
+        "error": "#ff5370",
+        "fg": "#a6accd",
+        "info": "#89ddff",
+        "muted": "#677094",
+        "success": "#c3e88d",
+        "surface": "#32384b",
+        "warning": "#ffcb6b"
+      },
+      "id": "palenight",
+      "light": false,
+      "name": "Palenight",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1406"
+    },
+    {
+      "colors": {
+        "accent": "#e07a5f",
+        "accent2": "#b294bb",
+        "bg": "#242732",
+        "error": "#ea5455",
+        "fg": "#dcdfe4",
+        "info": "#599ada",
+        "muted": "#9196a3",
+        "success": "#a6da95",
+        "surface": "#2d313f",
+        "warning": "#f2c879"
+      },
+      "id": "horizon_dark",
+      "light": false,
+      "name": "Horizon Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1447"
+    },
+    {
+      "colors": {
+        "accent": "#81a1c1",
+        "accent2": "#b48ead",
+        "bg": "#2e3440",
+        "error": "#bf616a",
+        "fg": "#eceff4",
+        "info": "#8fbcbb",
+        "muted": "#b3bccb",
+        "success": "#a3be8c",
+        "surface": "#3b4252",
+        "warning": "#ebcb8b"
+      },
+      "id": "nord_dark",
+      "light": false,
+      "name": "Nord",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1488"
+    },
+    {
+      "colors": {
+        "accent": "#4078f2",
+        "accent2": "#a052df",
+        "bg": "#f5f6f7",
+        "error": "#e45649",
+        "fg": "#383a42",
+        "info": "#0184bc",
+        "muted": "#787e8a",
+        "success": "#50a14f",
+        "surface": "#eaecef",
+        "warning": "#c4870f"
+      },
+      "id": "one_light",
+      "light": true,
+      "name": "One Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1529"
+    },
+    {
+      "colors": {
+        "accent": "#1e66f5",
+        "accent2": "#8839ef",
+        "bg": "#eff1f5",
+        "error": "#d20f39",
+        "fg": "#4c4f69",
+        "info": "#04a5e5",
+        "muted": "#8c8fa1",
+        "success": "#40a02b",
+        "surface": "#e6e9ef",
+        "warning": "#df8e1d"
+      },
+      "id": "catppuccin_latte",
+      "light": true,
+      "name": "Catppuccin Latte",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1570"
+    },
+    {
+      "colors": {
+        "accent": "#8caaee",
+        "accent2": "#ca9ee6",
+        "bg": "#303446",
+        "error": "#e78284",
+        "fg": "#c6d0f5",
+        "info": "#99d1db",
+        "muted": "#949cbb",
+        "success": "#a6d189",
+        "surface": "#414559",
+        "warning": "#e5c890"
+      },
+      "id": "catppuccin_frappe",
+      "light": false,
+      "name": "Catppuccin Frappe",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1611"
+    },
+    {
+      "colors": {
+        "accent": "#8aadf4",
+        "accent2": "#c6a0f6",
+        "bg": "#24273a",
+        "error": "#ed8796",
+        "fg": "#cad3f5",
+        "info": "#91d7e3",
+        "muted": "#939ab7",
+        "success": "#a6da95",
+        "surface": "#363a4f",
+        "warning": "#eed49f"
+      },
+      "id": "catppuccin_macchiato",
+      "light": false,
+      "name": "Catppuccin Macchiato",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1652"
+    },
+    {
+      "colors": {
+        "accent": "#4d7fa8",
+        "accent2": "#7e5ea7",
+        "bg": "#f1ead7",
+        "error": "#ad4d5b",
+        "fg": "#54493a",
+        "info": "#548c80",
+        "muted": "#8a7d6b",
+        "success": "#5d8b4d",
+        "surface": "#e8e0c9",
+        "warning": "#ae813d"
+      },
+      "id": "kanagawa_lotus",
+      "light": true,
+      "name": "Kanagawa Lotus",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1693"
+    },
+    {
+      "colors": {
+        "accent": "#82aaff",
+        "accent2": "#c084fc",
+        "bg": "#19202d",
+        "error": "#f08f68",
+        "fg": "#cdd6f4",
+        "info": "#86d8ff",
+        "muted": "#838ba7",
+        "success": "#a2d9af",
+        "surface": "#212a3a",
+        "warning": "#f5a97f"
+      },
+      "id": "nightfox",
+      "light": false,
+      "name": "Nightfox",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1734"
+    },
+    {
+      "colors": {
+        "accent": "#286cb8",
+        "accent2": "#975ef2",
+        "bg": "#f8f9fb",
+        "error": "#bc484b",
+        "fg": "#38435a",
+        "info": "#3186be",
+        "muted": "#6f7a93",
+        "success": "#399177",
+        "surface": "#edeff4",
+        "warning": "#c8762a"
+      },
+      "id": "dayfox",
+      "light": true,
+      "name": "Dayfox",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1775"
+    },
+    {
+      "colors": {
+        "accent": "#66d9ef",
+        "accent2": "#c595c5",
+        "bg": "#202e3a",
+        "error": "#ec5f66",
+        "fg": "#ccdeeb",
+        "info": "#5bc4bf",
+        "muted": "#7e91a1",
+        "success": "#99c794",
+        "surface": "#304352",
+        "warning": "#fac863"
+      },
+      "id": "oceanic_next",
+      "light": false,
+      "name": "Oceanic Next",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1816"
+    },
+    {
+      "colors": {
+        "accent": "#ff9d00",
+        "accent2": "#ff628c",
+        "bg": "#102a56",
+        "error": "#ff628c",
+        "fg": "#ffffff",
+        "info": "#40ccff",
+        "muted": "#a9c6eb",
+        "success": "#3ddb86",
+        "surface": "#18376d",
+        "warning": "#ffd666"
+      },
+      "id": "cobalt2",
+      "light": false,
+      "name": "Cobalt2",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1857"
+    },
+    {
+      "colors": {
+        "accent": "#5fafd7",
+        "accent2": "#af5faf",
+        "bg": "#1e1e1e",
+        "error": "#d75f5f",
+        "fg": "#d0d0d0",
+        "info": "#5fafd7",
+        "muted": "#949494",
+        "success": "#5faf5f",
+        "surface": "#262626",
+        "warning": "#d7af5f"
+      },
+      "id": "papercolor_dark",
+      "light": false,
+      "name": "PaperColor Dark",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1898"
+    },
+    {
+      "colors": {
+        "accent": "#005faf",
+        "accent2": "#870087",
+        "bg": "#f8f8f8",
+        "error": "#af0000",
+        "fg": "#444444",
+        "info": "#0087af",
+        "muted": "#767676",
+        "success": "#008700",
+        "surface": "#eeeeee",
+        "warning": "#af5f00"
+      },
+      "id": "papercolor_light",
+      "light": true,
+      "name": "PaperColor Light",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1939"
+    },
+    {
+      "colors": {
+        "accent": "#00ffff",
+        "accent2": "#ffff00",
+        "bg": "#000000",
+        "error": "#ff6464",
+        "fg": "#ffffff",
+        "info": "#64c8ff",
+        "muted": "#b4b4b4",
+        "success": "#00ff00",
+        "surface": "#141414",
+        "warning": "#ffff00"
+      },
+      "id": "high_contrast",
+      "light": false,
+      "name": "High Contrast",
+      "source": "frankentui v0.7.0:crates/ftui-extras/src/theme.rs:1980"
+    },
+    {
+      "colors": {
+        "accent": "#c832ff",
+        "bg": "#050a05",
+        "error": "#ff3232",
+        "fg": "#32ff32",
+        "info": "#32c8ff",
+        "muted": "#286428",
+        "success": "#32ff32",
+        "surface": "#0f190f",
+        "warning": "#ffdc00"
+      },
+      "id": "frankenstein",
+      "light": false,
+      "name": "Frankenstein",
+      "source": "crates/mcp-agent-mail-server/src/tui_theme.rs:382"
+    }
+  ]
+}

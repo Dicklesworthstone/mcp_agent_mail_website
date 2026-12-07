@@ -1,0 +1,302 @@
+{
+  "clusters": [
+    {
+      "count": 4,
+      "id": "infrastructure"
+    },
+    {
+      "count": 11,
+      "id": "identity"
+    },
+    {
+      "count": 9,
+      "id": "messaging"
+    },
+    {
+      "count": 4,
+      "id": "contact"
+    },
+    {
+      "count": 5,
+      "id": "file_reservations"
+    },
+    {
+      "count": 2,
+      "id": "search"
+    },
+    {
+      "count": 4,
+      "id": "workflow_macros"
+    },
+    {
+      "count": 5,
+      "id": "product_bus"
+    },
+    {
+      "count": 3,
+      "id": "build_slots"
+    }
+  ],
+  "counts": {
+    "autoFixable": 27,
+    "beadsClosed": 2603,
+    "beadsTombstoned": 208,
+    "beadsTotal": 2905,
+    "ciWorkflows": 28,
+    "cliCommands": 54,
+    "cliPaths": 214,
+    "clients": 11,
+    "commits": 6840,
+    "commitsSinceRelease": 363,
+    "crateDirs": 14,
+    "crates": 12,
+    "doctorVerbs": 28,
+    "e2eSuites": 156,
+    "failureModes": 65,
+    "failureSubsystems": 11,
+    "flags": 40,
+    "fuzzTargets": 4,
+    "macros": 4,
+    "releases2026": 95,
+    "releasesTotal": 95,
+    "resourceHandlers": 33,
+    "resources": 25,
+    "robotCommands": 19,
+    "rustCode": 1180076,
+    "rustFiles": 651,
+    "rustLines": 1374200,
+    "tests": 22969,
+    "testsRepo": 23099,
+    "testsWorkspace": 22839,
+    "themes": 42,
+    "tools": 47,
+    "tuiScreens": 16,
+    "verifyLanes": 8,
+    "webRoutes": 15
+  },
+  "crates": [
+    {
+      "code": 306589,
+      "files": 147,
+      "lines": 357221,
+      "member": true,
+      "name": "mcp-agent-mail-db",
+      "role": "Database layer for MCP Agent Mail",
+      "tests": 5359
+    },
+    {
+      "code": 277040,
+      "files": 125,
+      "lines": 319849,
+      "member": true,
+      "name": "mcp-agent-mail-server",
+      "role": "MCP server (stdio + HTTP) for MCP Agent Mail",
+      "tests": 6184
+    },
+    {
+      "code": 230127,
+      "files": 132,
+      "lines": 266386,
+      "member": true,
+      "name": "mcp-agent-mail-cli",
+      "role": "CLI tool for MCP Agent Mail (am binary)",
+      "tests": 3597
+    },
+    {
+      "code": 94413,
+      "files": 46,
+      "lines": 107286,
+      "member": true,
+      "name": "mcp-agent-mail-storage",
+      "role": "Git archive storage backend for MCP Agent Mail",
+      "tests": 1342
+    },
+    {
+      "code": 85368,
+      "files": 73,
+      "lines": 106512,
+      "member": true,
+      "name": "mcp-agent-mail-core",
+      "role": "Core types, models, and configuration for MCP Agent Mail",
+      "tests": 2283
+    },
+    {
+      "code": 88899,
+      "files": 40,
+      "lines": 101321,
+      "member": true,
+      "name": "mcp-agent-mail-tools",
+      "role": "MCP tools implementation for MCP Agent Mail",
+      "tests": 1529
+    },
+    {
+      "code": 38685,
+      "files": 19,
+      "lines": 44906,
+      "member": true,
+      "name": "mcp-agent-mail-share",
+      "role": "Share/export pipeline for MCP Agent Mail archives",
+      "tests": 865
+    },
+    {
+      "code": 27675,
+      "files": 34,
+      "lines": 34632,
+      "member": true,
+      "name": "mcp-agent-mail-search-core",
+      "role": "Pluggable search engine traits and types for MCP Agent Mail",
+      "tests": 1367
+    },
+    {
+      "code": 8785,
+      "files": 11,
+      "lines": 9922,
+      "member": false,
+      "name": "mcp-agent-mail-dashboard-wasm",
+      "role": "Portable real Agent Mail dashboard runner for browser WASM",
+      "tests": 127
+    },
+    {
+      "code": 8252,
+      "files": 4,
+      "lines": 9715,
+      "member": true,
+      "name": "mcp-agent-mail-guard",
+      "role": "Pre-commit/pre-push guard for file reservation conflicts",
+      "tests": 172
+    },
+    {
+      "code": 8458,
+      "files": 12,
+      "lines": 9654,
+      "member": true,
+      "name": "mcp-agent-mail-conformance",
+      "role": "Conformance test harness for MCP Agent Mail",
+      "tests": 78
+    },
+    {
+      "code": 4752,
+      "files": 3,
+      "lines": 5432,
+      "member": true,
+      "name": "mcp-agent-mail",
+      "role": "MCP Agent Mail - multi-agent coordination via MCP",
+      "tests": 49
+    },
+    {
+      "code": 685,
+      "files": 4,
+      "lines": 949,
+      "member": true,
+      "name": "mcp-agent-mail-test-helpers",
+      "role": "Shared test helpers (shim builders, repo factories, metrics snapshots) — br-8ujfs.7.6",
+      "tests": 14
+    },
+    {
+      "code": 348,
+      "files": 1,
+      "lines": 415,
+      "member": false,
+      "name": "mcp-agent-mail-agent-detect",
+      "role": "Local coding-agent install detection primitives for MCP Agent Mail",
+      "tests": 3
+    }
+  ],
+  "generated": {
+    "by": "scripts/record-facts.ts",
+    "head": "e90418741ea7c2062492bc48757b0487b32ef25c",
+    "headDate": "2026-12-06T22:35:27-05:00",
+    "repo": "mcp_agent_mail_rust"
+  },
+  "released": "2026-11-21",
+  "releasedTag": "v0.3.41",
+  "rustHead": {
+    "date": "2026-12-06T22:35:27-05:00",
+    "sha": "e90418741ea7c2062492bc48757b0487b32ef25c"
+  },
+  "safety": {
+    "crateRoots": 16,
+    "forbidUnsafeRoots": 16,
+    "note": "Every crate root forbids unsafe code. The unsafe blocks counted are in integration-test crates (tests/*.rs), mostly around environment-variable mutation.",
+    "unsafeBlockFiles": [
+      "crates/mcp-agent-mail-conformance/tests/conformance.rs",
+      "crates/mcp-agent-mail-conformance/tests/contact_enforcement_outage.rs",
+      "crates/mcp-agent-mail-conformance/tests/error_code_parity.rs",
+      "crates/mcp-agent-mail-conformance/tests/resource_description_parity.rs",
+      "crates/mcp-agent-mail-guard/tests/guard_env_tests.rs"
+    ],
+    "unsafeBlocks": 57
+  },
+  "sources": {
+    "counts.autoFixable": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:718-1310 (auto_fixable: true)",
+    "counts.beadsClosed": ".beads/issues.jsonl at HEAD (status == closed)",
+    "counts.beadsTombstoned": ".beads/issues.jsonl at HEAD (status == tombstone)",
+    "counts.beadsTotal": ".beads/issues.jsonl at HEAD (all records)",
+    "counts.ciWorkflows": "git ls-tree HEAD .github/workflows/ (*.yml)",
+    "counts.cliCommands": "crates/mcp-agent-mail-cli/src/lib.rs:373 (enum Commands, visible variants)",
+    "counts.cliPaths": "crates/mcp-agent-mail-cli/src/lib.rs:373 (clap subcommand tree, hidden commands excluded)",
+    "counts.clients": "crates/mcp-agent-mail-core/src/setup.rs:89",
+    "counts.commits": "git rev-list --count HEAD",
+    "counts.commitsSinceRelease": "git rev-list --count v0.3.41..HEAD",
+    "counts.crateDirs": "git ls-tree -d HEAD crates/",
+    "counts.crates": "Cargo.toml:3-16",
+    "counts.doctorVerbs": "crates/mcp-agent-mail-cli/src/lib.rs:2609",
+    "counts.e2eSuites": "git ls-tree HEAD tests/e2e/ (test_*.sh)",
+    "counts.failureModes": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:718-1310",
+    "counts.failureSubsystems": "crates/mcp-agent-mail-cli/src/doctor/fixers/mod.rs:718-1310",
+    "counts.flags": "crates/mcp-agent-mail-core/src/flags.rs:377-1017",
+    "counts.fuzzTargets": "git ls-tree -r HEAD crates/ (*/fuzz/fuzz_targets/*.rs)",
+    "counts.macros": "crates/mcp-agent-mail-tools/src/lib.rs:4166-4229 (cluster workflow_macros)",
+    "counts.releases2026": "git for-each-ref refs/tags (v* tags created in 2026)",
+    "counts.releasesTotal": "git for-each-ref refs/tags (v* tags)",
+    "counts.resourceHandlers": "crates/mcp-agent-mail-server/src/lib.rs:1014-1046",
+    "counts.resources": "crates/mcp-agent-mail-server/src/lib.rs:1014-1046 (registered handlers without the ?{query} variants)",
+    "counts.robotCommands": "crates/mcp-agent-mail-cli/src/robot_commands.rs:2991",
+    "counts.rustCode": "record-facts Rust lexer over the tracked crates/**/*.rs blobs at HEAD with tokei's line rules (code = any code or string content; comment-only and blank lines excluded)",
+    "counts.rustFiles": "git ls-tree -r HEAD crates/ (*.rs)",
+    "counts.rustLines": "git grep -c '' HEAD -- 'crates/*.rs' (all lines of tracked .rs files under crates/)",
+    "counts.tests": "git grep -cE '^[[:space:]]*#\\[test\\]' HEAD -- 'crates/*.rs'",
+    "counts.testsRepo": "git grep -cE '^[[:space:]]*#\\[test\\]' HEAD -- '*.rs'",
+    "counts.testsWorkspace": "git grep -cE '^[[:space:]]*#\\[test\\]' HEAD over the 12 workspace member crates",
+    "counts.themes": "crates/mcp-agent-mail-server/src/tui_theme.rs:36-79",
+    "counts.tools": "crates/mcp-agent-mail-tools/src/lib.rs:4166-4229",
+    "counts.tuiScreens": "crates/mcp-agent-mail-server/src/tui_screen_registry.rs:30-47",
+    "counts.verifyLanes": "crates/mcp-agent-mail-cli/src/lib.rs:2083",
+    "counts.webRoutes": "README.md:1502-1516",
+    "crates.mcp-agent-mail-agent-detect.role": "crates/mcp-agent-mail-agent-detect/Cargo.toml:9",
+    "crates.mcp-agent-mail-cli.role": "crates/mcp-agent-mail-cli/Cargo.toml:9",
+    "crates.mcp-agent-mail-conformance.role": "crates/mcp-agent-mail-conformance/Cargo.toml:9",
+    "crates.mcp-agent-mail-core.role": "crates/mcp-agent-mail-core/Cargo.toml:9",
+    "crates.mcp-agent-mail-dashboard-wasm.role": "crates/mcp-agent-mail-dashboard-wasm/Cargo.toml:9",
+    "crates.mcp-agent-mail-db.role": "crates/mcp-agent-mail-db/Cargo.toml:9",
+    "crates.mcp-agent-mail-guard.role": "crates/mcp-agent-mail-guard/Cargo.toml:9",
+    "crates.mcp-agent-mail-search-core.role": "crates/mcp-agent-mail-search-core/Cargo.toml:9",
+    "crates.mcp-agent-mail-server.role": "crates/mcp-agent-mail-server/Cargo.toml:9",
+    "crates.mcp-agent-mail-share.role": "crates/mcp-agent-mail-share/Cargo.toml:9",
+    "crates.mcp-agent-mail-storage.role": "crates/mcp-agent-mail-storage/Cargo.toml:9",
+    "crates.mcp-agent-mail-test-helpers.role": "crates/mcp-agent-mail-test-helpers/Cargo.toml:9",
+    "crates.mcp-agent-mail-tools.role": "crates/mcp-agent-mail-tools/Cargo.toml:9",
+    "crates.mcp-agent-mail.role": "crates/mcp-agent-mail/Cargo.toml:9",
+    "released": "git for-each-ref refs/tags/v0.3.41 (creatordate)",
+    "rustHead.date": "git show -s --format=%cI HEAD",
+    "rustHead.sha": "git rev-parse HEAD",
+    "safety.forbidUnsafeRoots": "git grep '#![forbid(unsafe_code)]' HEAD -- 'crates/*/src/lib.rs' 'crates/*/src/main.rs'",
+    "safety.unsafeBlocks": "unsafe { … } outside comments and strings in tracked crates/**/*.rs",
+    "stack.asupersync": "Cargo.toml:37",
+    "stack.fastmcp": "Cargo.toml:30",
+    "stack.frankensearch": "Cargo.toml:152",
+    "stack.fsqlite": "Cargo.toml:40",
+    "stack.ftui": "Cargo.toml:52",
+    "stack.sqlmodel": "Cargo.toml:43",
+    "version": "Cargo.toml:20"
+  },
+  "stack": {
+    "asupersync": "0.5.0",
+    "fastmcp": "0.13.0",
+    "frankensearch": "0.6.1",
+    "fsqlite": "0.4.13",
+    "ftui": "0.7.0",
+    "sqlmodel": "0.5.1"
+  },
+  "version": "0.3.41"
+}

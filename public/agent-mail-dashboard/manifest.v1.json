@@ -1,14 +1,14 @@
 {
   "schema": "agent_mail.dashboard_artifacts.v1",
-  "built_at": "2026-08-02T15:23:39Z",
-  "runner_source_revision": "d8ad1f76b8659cf356c5d185705aeafb1030aa4b",
+  "built_at": "2026-12-07T04:38:11Z",
+  "runner_source_revision": "e6db86448f0a559e18df8dc35e3ef18eb4b6dee3",
   "runner_ftui_source_revision": "8aeb72216c3a5e8b03029c9634e607adcc297402",
-  "renderer_source_revision": "98690d5f671985c74deb40a124719e0a5f020f38",
+  "renderer_source_revision": "88b402b8be9c70a4405895d4172e449940cab2fe",
   "artifacts": {
     "demo_pack": {
       "url": "/agent-mail-dashboard/demo_pack.v1.json",
-      "bytes": 334794,
-      "sha256": "57902440a61fd01047e265b34fef52e34dcc6f7e2a76ce2f0252e8dee8da0dde"
+      "bytes": 323115,
+      "sha256": "5f418af04208898e2e382a4afd41747fa4e3c981267508ecf1ef0b8822c6ff5c"
     },
     "dashboard_runner_js": {
       "url": "/agent-mail-dashboard/runner/agent_mail_dashboard.js",
@@ -17,18 +17,18 @@
     },
     "dashboard_runner_wasm": {
       "url": "/agent-mail-dashboard/runner/agent_mail_dashboard_bg.wasm",
-      "bytes": 2880123,
-      "sha256": "65ba33bc9651ea43cb44a63c4f02a15107760863f8ff44e7750470ae40b834d6"
+      "bytes": 2957254,
+      "sha256": "eb041b7c9577deaf2366c9d2c3e7bb966fec5554717cdd5a696c3f88fb6ee724"
     },
     "renderer_js": {
       "url": "/agent-mail-dashboard/renderer/FrankenTerm.js",
-      "bytes": 85668,
-      "sha256": "4cff5619ece81c0a2e6c25aa460c742451ef6a7892aecb081da5afb011f5e33b"
+      "bytes": 110355,
+      "sha256": "b0d2c85803c2a1fc732335839925aecaeed21059c440787aed89ed9364e55907"
     },
     "renderer_wasm": {
       "url": "/agent-mail-dashboard/renderer/FrankenTerm_bg.wasm",
-      "bytes": 394920,
-      "sha256": "26b84220acb8e192480480b40d64bbc30a3d760ce800f97659a37e92136fd64b"
+      "bytes": 625258,
+      "sha256": "a26479ff6e2d387207850707ee08ffa1e1af30a18a0410792cfd2587b8edb6b5"
     },
     "terminal_font": {
       "url": "/agent-mail-dashboard/fonts/pragmasevka-nf-subset.woff2",

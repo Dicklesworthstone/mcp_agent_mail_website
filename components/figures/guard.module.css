@@ -1,0 +1,173 @@
+.root {
+  display: grid;
+  gap: 1rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+}
+.steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.75rem;
+  font-size: 0.82rem;
+}
+.n {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font-size: 0.64rem;
+  color: var(--faint);
+}
+.steps button[aria-pressed="true"] .n {
+  border-color: var(--chapter);
+  background: var(--chapter);
+  color: #04130f;
+}
+.replay {
+  min-height: 2.5rem;
+}
+
+/* ---------- The terminal ---------- */
+.term {
+  background: #03060a;
+  border-color: var(--line-2);
+}
+.term :global(.well-head) {
+  justify-content: flex-start;
+  gap: 0.9rem;
+  letter-spacing: 0.02em;
+}
+.dots {
+  display: flex;
+  gap: 0.35rem;
+}
+.dots i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+.who {
+  color: var(--soft);
+}
+.who b {
+  color: var(--a-blue);
+  font-weight: 600;
+}
+.env {
+  margin-left: auto;
+  color: var(--faint);
+}
+@media (max-width: 640px) {
+  .env {
+    display: none;
+  }
+}
+.term pre {
+  position: relative;
+  height: 25rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  scrollbar-width: thin;
+}
+@media (max-width: 640px) {
+  .term pre {
+    height: 27rem;
+    font-size: 0.72rem;
+  }
+}
+
+.block {
+  display: block;
+  transition: opacity 0.45s var(--ease);
+}
+.past {
+  opacity: 0.5;
+}
+.now {
+  opacity: 1;
+}
+.future {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+}
+
+.cmd {
+  position: relative;
+  display: block;
+  padding-right: 4.2rem;
+  color: #fff;
+}
+.exit {
+  position: absolute;
+  top: 0.12rem;
+  right: 0;
+  padding: 0 0.4rem;
+  border-radius: 0.35rem;
+  font-size: 0.66rem;
+  line-height: 1.45rem;
+}
+.exitOk {
+  background: rgb(95 211 141 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(95 211 141 / 0.32);
+  color: #a6ecc2;
+}
+.exitBad {
+  background: rgb(255 107 129 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 107 129 / 0.38);
+  color: #ffb3bf;
+}
+.event {
+  display: block;
+  margin: 0.2rem 0 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--a-green);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: rgb(95 211 141 / 0.06);
+  color: var(--a-green);
+}
+.elide {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.caption {
+  display: flex;
+  gap: 0.8rem;
+  min-height: 4.6rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.caption code {
+  font-size: 0.82em;
+  color: #e6edf7;
+}
+.capn {
+  flex: none;
+  padding-top: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--chapter);
+}
+@media (max-width: 640px) {
+  .caption {
+    min-height: 7.2rem;
+  }
+}
