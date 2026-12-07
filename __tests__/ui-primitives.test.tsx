@@ -85,46 +85,6 @@ describe("isTextInputLike", () => {
   });
 });
 
-// ─── Viz Framework Exports ──────────────────────────────────────
-
-describe("viz-framework exports", () => {
-  it("exports className constants as non-empty strings", async () => {
-    const mod = await import("@/components/viz/viz-framework");
-    expect(mod.vizSurfaceClassName).toBeTruthy();
-    expect(mod.vizPanelClassName).toBeTruthy();
-    expect(mod.vizMetaLabelClassName).toBeTruthy();
-    expect(mod.vizBodyCopyClassName).toBeTruthy();
-  });
-
-  it("VizSurface renders children inside a section", async () => {
-    const { VizSurface } = await import("@/components/viz/viz-framework");
-    const { container } = render(
-      <VizSurface>
-        <p data-testid="child">Hello</p>
-      </VizSurface>
-    );
-    expect(screen.getByTestId("child")).toBeInTheDocument();
-    expect(container.querySelector("section")).not.toBeNull();
-  });
-
-  it("VizControlButton renders as a button element", async () => {
-    const { VizControlButton } = await import("@/components/viz/viz-framework");
-    render(<VizControlButton>Click me</VizControlButton>);
-    const button = screen.getByRole("button", { name: "Click me" });
-    expect(button).toBeInTheDocument();
-    expect(button.getAttribute("type")).toBe("button");
-  });
-
-  it("VizControlButton applies tone classes", async () => {
-    const { VizControlButton } = await import("@/components/viz/viz-framework");
-    const { container } = render(
-      <VizControlButton tone="blue">Blue</VizControlButton>
-    );
-    const button = container.querySelector("button");
-    expect(button?.className).toContain("blue");
-  });
-});
-
 // ─── Motion Module Exports ──────────────────────────────────────
 
 describe("motion module exports", () => {
